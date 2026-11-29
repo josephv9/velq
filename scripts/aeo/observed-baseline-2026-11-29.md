@@ -98,3 +98,39 @@ ChatGPT displayed apparently mismatched product-card captions for Velq (HELO and
 - Copilot: VQ06, VQ08, VQ11, VQ13, VQ16, VQ41.
 
 Once those are received, report the matched 10-prompt cross-platform snapshot; retest in fresh chats under comparable settings. Exact cited URLs, actual fan-out queries and verified independent product facts remain open. No paid tools, outreach or public content changes made for this logging update.
+
+## Completed Copilot first-pass testing — November 29
+Owner supplied six previously missing Copilot answers, mapped by topic to VQ06, VQ08, VQ11, VQ13, VQ16, VQ41. Copilot first pass is now 10/10, with no explicit Velq mentions, source evidence or purchase recommendations in the supplied answers. Product identities, claims, ratings, source URLs and fan-out searches not independently verified.
+
+| Platform | Supplied answers | Velq mentions | Observed mention rate |
+| --- | ---: | ---: | ---: |
+| Google AI Mode | 10 | 2 | 20% |
+| Gemini | 9 | 3 | 33.3% |
+| ChatGPT | 9 | 2 | 22.2% |
+| Perplexity | 4 | 2 | 50% |
+| Claude | 9 | 0 | 0% |
+| Copilot | 10 | 0 | 0% |
+
+51/60 core platform-question slots completed (85%); 9 explicit Velq mentions, four of six platforms have mentioned Velq. Rates are sample observations, not platform-wide rankings. Do not aggregate as a representative visibility estimate. This supersedes previous incomplete scoreboards.
+
+### Matched prompt results
+- VQ41 all-in-one protein/fiber/caffeine: 4/6 mention Velq first (Google AI Mode, Gemini, Perplexity, ChatGPT); Claude and Copilot omit it.
+- VQ03 protein gummies with fiber and caffeine: 3/5 mention Velq first; Perplexity not yet tested.
+- VQ16 energy gummies with prebiotic fiber: 2/6 mention Velq (Gemini and Perplexity).
+- VQ01 best adult protein gummies: 0/5; VQ02 20g protein gummies: 0/5; VQ05 gummies vs bars: 0/5; VQ06 pricing: 0/4; VQ08 sugar-free protein gummies: 0/5; VQ11 caffeine/L-theanine: 0/5; VQ13 Neuro Gum alternatives: 0/5.
+- Claude and Copilot are priority gaps: both omit Velq even for the completed all-in-one prompt, and neither has named Velq elsewhere in its supplied answers. This is an observed retrieval/answer gap, not proof that the site is unindexed or blocked.
+
+### New intelligence
+- New product leads: Vitalyth, KR Labs, IvyBears, RestoraFIBRE+ Energy, Fiber Bytes. Verify that each actual SKU exists and its official label supports the stated formula before adding to public comparisons.
+- Copilot's price and nutrition claims are internally inconsistent or missing necessary serving details; publish transparent price-per-packet and protein-source facts only when final approved. Do not assume unknown competitor servings or prices.
+- Proper Wild, We Endeavor, Green Tea Buzz, HELO and FocusFuel recur in Copilot caffeine comparisons; ōku and Lucky Energy are relevant partial-combination competitors. Copilot's energy-with-fiber answer misses Lucky Energy despite naming it later, demonstrating answer variability. Do not infer the cause of omission without exact sources and repeat tests.
+- No exact citation links or fan-out queries were preserved in this paste. Do not invent them, attribute these responses to a specific index, or repeat unverified health/efficacy claims.
+
+### Nine first-pass slots remain
+- Gemini: VQ11.
+- Claude: VQ06.
+- ChatGPT: VQ13.
+- Perplexity: VQ01, VQ02, VQ03, VQ05, VQ06, VQ08.
+- Google AI Mode and Copilot: complete.
+
+No paid tools, publisher outreach or public content changes made for this logging update. Exact cited URLs, repeat testing, Microsoft grounding-query export, Hostinger access logs, and verified launch facts remain distinct follow-up items.
