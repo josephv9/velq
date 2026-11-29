@@ -1,0 +1,12 @@
+# Waitlist replacement — DRAFT, not deployable yet
+
+Issue #16. Production routing remains unchanged. Do not merge or enable until all gates pass.
+
+- Recover/export old backend records (including pending signups, consent timestamps and attribution, event IDs and receipts). Preserve original database and existing Klaviyo list; never infer consent from list membership. Reconcile old pending jobs and migrate receipt compatibility or retain old receipt routing. If export cannot be obtained, stop and explicitly resolve preservation before cutover.
+- Private configuration outside public document root: velq-waitlist-private.php returning an array with enabled=false, migration_verified=false, klaviyo_key (least privilege: profiles read, lists read, subscriptions write), hash_secret (random 32+ bytes), db_path (private writable SQLite path). Never commit values. Verify PHP cURL and PDO SQLite. Apply retention/access controls and backups.
+- Candidate implements existing pending/confirmed protocol and strict origin/JSON/consent checks, honeypot, rate limit, opaque receipts, persistent de-duplication, preflight suppression checks, explicit RYn82G list, historical_import=false, and no blind retry after ambiguous dispatch. Confirm exact provider schema, scopes, suppression and pagination behavior in staging. Test concurrency, profile lookup failures, retries, list mismatch, 429/5xx, duplicate signup, receipt replay, and suppression. Add a private reconciliation process for stranded dispatches and stale pending requests.
+- Attribution/event semantics still require reconciliation with production frontend and original backend. Candidate marks a conversion emitted before browser acknowledgement: this prevents repeated dispatch but can lose an event if response delivery fails. Resolve with durable event delivery/deduplication before cutover. A pending receipt is not proof of confirmed subscription.
+- Add automated PHP integration tests using a mock provider (no real emails), lint and run existing browser tests. Verify staging route and private config, then obtain one authorized new QA alias; check exact list and consent, absence of delayed confirmation, one GA4 generate_lead, duplicate replay. No fresh live tests before correction and authorization.
+- Rollback: revert routing to original backend; keep both stores/backups and reconcile any new records before retry. Never remove the old service merely to switch routing.
+
+No credentials or customer records in this public repo. No production routing changes in this draft.
