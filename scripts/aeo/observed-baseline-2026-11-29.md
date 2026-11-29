@@ -35,3 +35,31 @@ Owner-supplied Copilot transcript (4 successive questions, shopping clarificatio
 
 ## Next reporting
 Use existing weekly SEO/AEO task; this is the reference baseline for the next comparable 30-day export. No paid monitoring, no promises of citation growth. Do not interpret future incomplete or absent data as zero.
+
+## Additional owner-supplied consumer-app observations (November 29)
+Platform attribution: the previously logged 10-answer transcript is Google AI Mode, confirmed in the previous turn. The first newly supplied file (Pasted text(3).txt) is Gemini, and the second (Pasted text (2)(1).txt) is Claude. Perplexity text contains one identical four-answer block repeated multiple times; record four unique answers, not repeated independent runs. The first Perplexity prompt heading was absent, but its answer directly addresses VQ11. All other questions are mapped to exact supplied prompts. No raw transcript committed.
+
+| Platform | Unique supplied answers | Velq mentions | Visible Velq source evidence | Purchasable recommendations |
+| --- | ---: | ---: | ---: | ---: |
+| Google AI Mode | 10 | 2 | 1 confirmed; another unknown | 0 |
+| Copilot | 4 | 0 | 0 | 0 |
+| Gemini | 9 | 3 | 3 visible source labels | 0 |
+| Claude | 9 | 0 | 0 | 0 |
+| Perplexity | 4 | 2 | unknown; linked URLs not preserved | 0 |
+
+36 observations, seven mentions, three of five platforms mention Velq. These are not matched, independent repeated trials. Do not pool rates as an industry visibility estimate; answer settings, model versions and session independence unknown. Source labels show attribution but do not establish exact URLs or citation ranks. No fan-out queries captured.
+
+### Matched high-intent observations
+- VQ03 protein gummies with fiber and caffeine: Google AI Mode and Gemini feature Velq first as prelaunch; Copilot and Claude miss Velq; Perplexity not supplied.
+- VQ16 energy gummies with prebiotic fiber: Gemini and Perplexity list Velq third; Google AI Mode and Claude omit it; Copilot not supplied.
+- VQ41 all-in-one protein/fiber/caffeine: Google AI Mode, Gemini and Perplexity feature Velq first as prelaunch; Claude misses Velq; Copilot not supplied.
+- Generic protein buying prompts VQ01 and VQ02: no Velq mention in any of the four supplied platform answers for each (Copilot, Google AI Mode, Gemini, Claude). VQ11 caffeine/L-theanine: no Velq in the three supplied answers (Google AI Mode, Claude, Perplexity).
+- Gemini missing VQ11; Claude missing VQ06; Perplexity missing VQ01, VQ02, VQ03, VQ05, VQ06, VQ08; Copilot missing VQ06, VQ08, VQ11, VQ13, VQ16, VQ41; ChatGPT baseline still pending.
+- The models' assertion that Velq is the sole all-in-one product is not a verified market-wide exclusivity claim. Formula targets remain unconfirmed. Do not adopt efficacy claims or advise consumers to stack caffeinated products on the basis of AI outputs.
+
+### New intelligence / next actions
+- Repeated overlapping brands: Lucky Energy, Good Gummies, GutYa, Bear Fuel, PowerFit Foods, Glÿka, OAKA, Proper Wild and ōku. New competitor leads: Fibetrue, Gammys, Bloom x Tandy Energy Blooms, Shred, Sober(ish). Verify product identity, ingredient source, serving and status before public comparisons.
+- Publisher/retailer leads: The Feed (strong recurring caffeine/fiber source across multiple platforms), Stack3d and Nutrition Insight (Claude energy/fiber coverage), Caffeine Informer, Garage Gym Reviews, Snack Food & Wholesale Bakery. Verify exact source URL, editorial fit, independence and contact before pitching. Proper Wild's roundups, Kuma pricing and Glÿka are brand-owned intelligence; Amazon/Faire/Shop/Target are distribution surfaces rather than independent editorial outlets.
+- Conflicting model data need review: ōku caffeine/fiber per gummy vs per five-gummy serving; Jüced fiber claim corrected by Perplexity; model-reported Lucky Energy fiber amounts and sweeteners vary; Claude's generic listings include unconfirmed product identity and affiliate content. Do not silently turn these into published facts.
+- Improve existing comparison routes after label/source verification: adult protein gummy guide, protein/fiber comparison, caffeine/L-theanine guide, functional gummy hub and pricing calculator. Protect cited all-in-one product page; do not create duplicative pages or publish unverified product facts. Actual final price/label/availability still needed for shopping eligibility.
+- Report Google AI Mode, Gemini, Perplexity, Claude and Copilot separately and repeat ten core prompts in fresh sessions. Exact source links and fan-out queries remain pending. No outreach sent.
