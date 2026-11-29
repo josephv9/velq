@@ -23,7 +23,9 @@ check($result['@graph'][0]['email'] === 'support@velqnutrition.com', 'Missing pu
 check(count($result['@graph'][0]['sameAs']) === 2, 'Missing verified profiles');
 check($result['@graph'][1] === $data['@graph'][1], 'Unrelated organization changed');
 check($result['@graph'][2] === $data['@graph'][2], 'Reference changed');
-check(!isset($result['@graph'][0]['address'], $result['@graph'][0]['telephone']), 'Unverified contact fields');
+check($result['@graph'][0]['telephone'] === '+1 747-324-2077', 'Wrong public telephone');
+check($result['@graph'][0]['address'] === ['@type'=>'PostalAddress','streetAddress'=>'10847 Moorpark','addressLocality'=>'North Hollywood','addressRegion'=>'CA','postalCode'=>'91602','addressCountry'=>'US'], 'Wrong public mailing address');
+check(str_contains(file_get_contents(dirname(__DIR__).'/contact/index.html'), 'tel:+17473242077'), 'Missing contact telephone');
 check(str_contains($out, 'final retail pricing has not been announced'), 'Missing pricing status');
 check(velq_agent_home_response($out, '/') === $out, 'Not idempotent');
 check(velq_agent_home_response($sample, '/blog') === $sample, 'Unrelated page changed');

@@ -174,3 +174,6 @@ Owner supplied nine final answers in one unlabeled paste. Attribution inferred f
 
 ### Next comparable measurement
 Retest all 60 slots in fresh sessions, using the same exact prompts and a consistent country/language and search mode where possible. Record timestamp, model, actual links/answer screenshots, explicit search status, personalization, prior-turn exposure, first-list placement and waitlist vs purchase recommendation. Repeat when practical and report variability, not just a single favorable run. Compare the fixed ten-prompt baseline rather than changing denominators or mixing Microsoft aggregate citation counts with AI answer observations. No paid tools used and no production content changed in this reporting update.
+
+## Microsoft grounding query report follow-up
+Owner reports that the Grounding Queries/List By view displays 'No data available'. Query-level attribution is unavailable, not zero citations. Prior 14 reported aggregate citations remain a separate metric. Recheck after data accumulates; Hostinger access logs still needed.

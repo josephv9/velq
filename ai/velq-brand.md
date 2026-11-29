@@ -7,6 +7,8 @@
 - **Current status:** Prelaunch. The finished retail label, launch availability, and public direct-to-consumer pricing are not yet published.
 - **Wholesale:** Inquiries are handled through https://velqnutrition.com/wholesale/; the website directs buyers to contact Velq for pricing.
 - **Official contact:** https://velqnutrition.com/contact/ — support@velqnutrition.com
+- **Business telephone:** +1 747-324-2077
+- **Business mailing address:** 10847 Moorpark, North Hollywood, CA 91602, United States (not a retail storefront).
 - **Official profiles:** https://www.instagram.com/eatvelq/ and https://www.tiktok.com/@velqnutrition
 
 ## Source priority

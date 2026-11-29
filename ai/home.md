@@ -24,6 +24,8 @@ These amounts are development targets, not verified retail nutrition facts. Chec
 - [Product details, pricing and availability](https://velqnutrition.com/products/strawberry-protein-fiber-gummies#product-questions)
 - [About Velq](https://velqnutrition.com/our-story/)
 - [Contact Velq](https://velqnutrition.com/contact/): support@velqnutrition.com
+- Business telephone: +1 747-324-2077
+- Business mailing address: 10847 Moorpark, North Hollywood, CA 91602, United States.
 - [Wholesale](https://velqnutrition.com/wholesale/): contact for pricing.
 - [Journal](https://velqnutrition.com/blog)
 - [Privacy](https://velqnutrition.com/privacy/)
