@@ -8,6 +8,9 @@ on:
       - 'image-patch.php'
       - 'home-cover.php'
       - 'agent-readiness.php'
+      - 'aeo-evidence-extension.php'
+      - 'scripts/test-aeo-evidence.php'
+      - 'blog/category/functional-gummies/index.html'
       - 'ai/**'
       - 'llms.txt'
       - 'robots.txt'
@@ -73,6 +76,10 @@ jobs:
         run: |
           php -l agent-readiness.php
           php scripts/test-agent-readiness.php
+      - name: Verify AEO evidence routing and source-linked content
+        run: |
+          php -l aeo-evidence-extension.php
+          php scripts/test-aeo-evidence.php
       - name: Validate research routes and response extension
         run: |
           php -l research-content.php
