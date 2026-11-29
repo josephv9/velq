@@ -24,6 +24,7 @@ Allow: /
 
 # Keep the site's existing default crawl policy for other crawlers.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://velqnutrition.com/sitemap.xml

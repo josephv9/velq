@@ -6,7 +6,8 @@
 - **Product category:** Consumer nutrition; protein-and-fiber gummies in development.
 - **Current status:** Prelaunch. The finished retail label, launch availability, and public direct-to-consumer pricing are not yet published.
 - **Wholesale:** Inquiries are handled through https://velqnutrition.com/wholesale/; the website directs buyers to contact Velq for pricing.
-- **Official contact:** https://velqnutrition.com/contact
+- **Official contact:** https://velqnutrition.com/contact/ — support@velqnutrition.com
+- **Official profiles:** https://www.instagram.com/eatvelq/ and https://www.tiktok.com/@velqnutrition
 
 ## Source priority
 
@@ -15,7 +16,7 @@ Use the live product page and current package label as the source of truth for p
 ## Canonical pages
 
 - Home: https://velqnutrition.com/
-- Our story: https://velqnutrition.com/our-story
+- Our story: https://velqnutrition.com/our-story/
 - Product status: https://velqnutrition.com/products/strawberry-protein-fiber-gummies
 - Media facts: https://velqnutrition.com/media
 - Wholesale inquiries: https://velqnutrition.com/wholesale/
