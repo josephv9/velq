@@ -8,5 +8,5 @@ Hostinger scan supplied by owner is dated November 2, 2026; it is not a post-dep
 - Explicit static routes for llms.txt and Markdown documents. Root GET/HEAD with explicit acceptable text/markdown returns the public alternate; HTML remains default. Vary: Accept and Link headers advertise resources. Check deployed behavior, including reverse cache and HEAD.
 - MCP server card: no operational MCP server exists; SEP-1649 was superseded by SEP-2127, and a fabricated endpoint would be misleading. Defer until there is a real agent interaction use case and verified endpoint.
 - Run Hostinger's new scan after deployment; its score is not an AI recommendation measurement.
-- Pending owner confirmation: public business telephone and public business address; final retail pricing, finished label and launch status. No private mailing address published.
+- Owner confirmed public business telephone and mailing address on November 29; Organization schema, contact page, homepage footer and text resources updated consistently. Not represented as a storefront. Pending: final retail pricing, finished label and launch status; live deployment verification.
 - No paid tool, plan change or external dependency.
