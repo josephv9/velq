@@ -134,3 +134,43 @@ Owner supplied six previously missing Copilot answers, mapped by topic to VQ06, 
 - Google AI Mode and Copilot: complete.
 
 No paid tools, publisher outreach or public content changes made for this logging update. Exact cited URLs, repeat testing, Microsoft grounding-query export, Hostinger access logs, and verified launch facts remain distinct follow-up items.
+
+## Complete six-platform first-pass baseline — November 29, 2026
+
+Owner supplied nine final answers in one unlabeled paste. Attribution inferred from the only outstanding prompt slots, answer order and formatting: first six Perplexity (VQ08, VQ06, VQ05, VQ03, VQ02, VQ01), then ChatGPT VQ13, Claude VQ06, Gemini VQ11. Confirm/correct attribution if owner supplies labels. Raw transcripts not committed. Validated one observation per platform/prompt, 60 distinct slots. These are owner-supplied answers, not independent repeated clean-session trials. All conclusions provisional to these samples and platform attribution. This scoreboard supersedes earlier incomplete snapshots.
+
+| Platform | Answers | Explicit Velq mentions | Observed mention rate | Visible Velq source evidence | Velq citation status unknown | Purchase recommendations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Google AI Mode | 10 | 2 | 20% | 1 | 1 | 0 |
+| Gemini | 10 | 3 | 30% | 3 | 0 | 0 |
+| ChatGPT | 10 | 2 | 20% | 2 | 0 | 0 |
+| Perplexity | 10 | 5 | 50% | 0 | 5 | 0 |
+| Claude | 10 | 0 | 0% | 0 | 0 | 0 |
+| Copilot | 10 | 0 | 0% | 0 | 0 | 0 |
+
+12/60 explicit mentions (20% of this fixed sample), four of six platforms mention Velq. Six answers contain visible Velq source evidence/labels; six additional Velq mentions lack enough citation evidence to confirm or rule out a linked citation. Exact cited URLs are not captured for the answer observations. No Velq recommendation as an immediately purchasable product; one Perplexity answer explicitly suggests joining the waitlist. A prelaunch mention, first-listed product, waitlist suggestion, source attribution and purchase recommendation are different outcomes. No estimate of sales, universal rankings or market-wide uniqueness.
+
+### Matched prompts (six platforms each)
+| ID | Buyer prompt | Velq mentions | Platforms |
+| --- | --- | ---: | --- |
+| VQ01 | Best protein gummies for adults | 1/6 | Perplexity |
+| VQ02 | 20g protein gummies | 1/6 | Perplexity |
+| VQ03 | Protein gummies with fiber and caffeine | 4/6 | Google AI Mode, Gemini, ChatGPT, Perplexity |
+| VQ05 | Protein gummies vs. bars | 0/6 | None |
+| VQ06 | Protein gummy cost per serving | 0/6 | None |
+| VQ08 | Best sugar-free protein gummies | 0/6 | None |
+| VQ11 | Best caffeine gummies with L-theanine | 0/6 | None |
+| VQ13 | Neuro Gum gummy alternatives | 0/6 | None |
+| VQ16 | Energy gummies with prebiotic fiber | 2/6 | Gemini, Perplexity |
+| VQ41 | All-in-one protein, fiber and caffeine gummies | 4/6 | Google AI Mode, Gemini, Perplexity, ChatGPT |
+
+### Interpretation and priorities
+- VQ03 and VQ41: 4/6 for each, Velq appears first in the four observed matching answers. Preserve truthful prelaunch positioning. The answers' claims of uniqueness are not proof of global market exclusivity. Prioritize Claude and Copilot misses, but do not assume crawler blocks or one particular index are the cause.
+- Perplexity's additional VQ01 and VQ02 mentions show early broader category discovery; VQ02 explicitly uses Velq's comparison page for competitor information, though the exact linked source was not preserved. VQ03 suggests the waitlist. This is an early discovery/education signal, not a purchasable recommendation.
+- VQ06, VQ08, VQ11, VQ13 and VQ05 have 0/6 mentions. VQ01 and VQ02 each have 1/6. VQ16 has 2/6. Prioritize adult protein, 20g protein, sugar-free and meaningful label comparisons; publish approved price/serving and final retail facts when available. Do not create duplicative articles for every phrasing.
+- Competitor leads from this batch: KR Labs Clear Whey, Welvigor, Sweet Therapy, Cutfruit, Kuma, PowerFit Foods, Glÿka, PROTĒN, More/Less, Proper Wild, HELO, Happy Soul, Bounce, Avantera and Goli. Verify product identity, variant, serving, protein source, fiber, caffeine, total sugars, price and availability before publication.
+- Source-discovery leads: Glÿka's owned zero-sugar roundup, Kuma and PROTĒN pricing pages, More/Less official pricing, Everyday Health, Sarasota Magazine, Garage Gym Reviews, Roon and retailer listings. Verify exact URLs, authors, editorial independence and contact before outreach. The unidentified retailer-label study and dietitian guide must be recovered before relying on their findings. Avantera caffeine-free card vs 95mg claim, ōku serving basis and conflicting price/label figures remain unresolved. No outreach sent.
+- Six-platform ten-prompt first pass complete; all 50-question broader web-discovery work, exact linked sources, actual fan-out queries, controlled repeat runs, Bing grounding query/page data, Hostinger access logs, publisher research/outreach, public site updates, and final product/commerce facts remain separate workstreams. This logging update does not represent completion of those tasks.
+
+### Next comparable measurement
+Retest all 60 slots in fresh sessions, using the same exact prompts and a consistent country/language and search mode where possible. Record timestamp, model, actual links/answer screenshots, explicit search status, personalization, prior-turn exposure, first-list placement and waitlist vs purchase recommendation. Repeat when practical and report variability, not just a single favorable run. Compare the fixed ten-prompt baseline rather than changing denominators or mixing Microsoft aggregate citation counts with AI answer observations. No paid tools used and no production content changed in this reporting update.
