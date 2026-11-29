@@ -13,6 +13,7 @@ require_once __DIR__ . '/ranking-opportunities-extension.php';
 require_once __DIR__ . '/editorial-content-extension.php';
 require_once __DIR__ . '/new-journal-extension.php';
 require_once __DIR__ . '/agent-readiness.php';
+require_once __DIR__ . '/aeo-evidence-extension.php';
 
 // Negotiate only the public homepage, never APIs or signup requests.
 velq_agent_home_headers($_SERVER);
@@ -474,5 +475,6 @@ ob_start(static function (string $html): string {
     }
     $html = velq_ranking_opportunity_response($html, $assetPath);
     $html = velq_editorial_content_response($html, $assetPath);
+    $html = velq_aeo_evidence_response($html, $assetPath);
     return velq_agent_home_response(velq_favicon_response(velq_new_journal_response($html, $assetPath)), $assetPath);
 });
