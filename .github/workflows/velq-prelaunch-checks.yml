@@ -7,6 +7,11 @@ on:
       - 'velq-site.php'
       - 'image-patch.php'
       - 'home-cover.php'
+      - 'agent-readiness.php'
+      - 'ai/**'
+      - 'llms.txt'
+      - 'robots.txt'
+      - 'scripts/test-agent-readiness.php'
       - 'seo-growth-extension.php'
       - 'brand-colors.php'
       - '.htaccess'
@@ -64,6 +69,10 @@ jobs:
           php -l home-cover.php
           php -l seo-growth-extension.php
           php -l conversion-extension.php
+      - name: Validate agent readiness and public contact metadata
+        run: |
+          php -l agent-readiness.php
+          php scripts/test-agent-readiness.php
       - name: Validate research routes and response extension
         run: |
           php -l research-content.php

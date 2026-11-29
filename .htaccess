@@ -78,8 +78,11 @@ php_value auto_prepend_file image-patch.php
   # Serve the consent-based early-access popup while preserving the existing PHP bundle.
   RewriteRule ^(?:app|analytics|velq-waitlist)\.js$ - [END]
 
-  # Serve the version-controlled crawler policy instead of the stale PHP copy.
-  RewriteRule ^robots\.txt$ - [END]
+  # Explicitly serve the checked-in crawler policy and public agent documents.
+  RewriteRule ^(?:robots\.txt|llms\.txt|ai/(?:home|velq-brand|velq-product)\.md)$ - [END]
+
+  # Keep the existing story page canonical while supporting conventional about discovery.
+  RewriteRule ^about(?:/|/index\.html)?$ /our-story/ [R=301,L,NE]
 
   # Route the current Site assets and APIs through its PHP bundle.
   RewriteRule ^(?:index\.html|tools(?:/.*)?|guides(?:/.*)?|blog(?:/.*)?|blogs/journal(?:/.*)?|(?:style|journal)\.css|(?:app|analytics|journal|analytics-config)\.js|api/waitlist|robots\.txt|sitemap\.xml)?$ velq-site.php [END]
