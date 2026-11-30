@@ -28,7 +28,7 @@ function velq_home_cover(string $html, string $path): string {
     $artwork = 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173';
     $hero = '<section id="home-cover" class="hero lifestyle-cover velq-approved-cover" aria-labelledby="hero-title">'
         . '<div class="cover-photo">'
-        . '<div class="cover-shipping" role="note" aria-label="Velq strawberry gummies coming soon"><div class="cover-shipping-track" aria-hidden="true"><span>STRAWBERRY GUMMIES COMING SOON &nbsp; • &nbsp; STRAWBERRY GUMMIES COMING SOON &nbsp; • &nbsp; </span><span>STRAWBERRY GUMMIES COMING SOON &nbsp; • &nbsp; STRAWBERRY GUMMIES COMING SOON &nbsp; • &nbsp; </span></div></div>'
+        . '<div class="cover-shipping" role="note" aria-label="Velq strawberry gummies coming soon"><div class="cover-shipping-track" aria-hidden="true"><span>STRAWBERRY GUMMIES · GET LAUNCH UPDATES &nbsp; • &nbsp; STRAWBERRY GUMMIES · GET LAUNCH UPDATES &nbsp; • &nbsp; </span><span>STRAWBERRY GUMMIES · GET LAUNCH UPDATES &nbsp; • &nbsp; STRAWBERRY GUMMIES · GET LAUNCH UPDATES &nbsp; • &nbsp; </span></div></div>'
         . '<nav class="cover-navigation" aria-label="Main navigation">'
         . '<button class="cover-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>'
         . '<a class="cover-home" href="/" aria-label="Velq home"><img class="velq-bag-logo" src="/assets/velq-bag-wordmark-20261031.svg" alt="Velq" width="455" height="230"></a>'
@@ -39,7 +39,7 @@ function velq_home_cover(string $html, string $path): string {
         . '<div class="cover-conversion" id="waitlist">'
         . '<p class="cover-kicker">STRAWBERRY · COMING SOON</p>'
         . '<h1 id="hero-title">Strawberry Protein + Fiber &amp; Energy Gummies</h1>'
-        . '<p class="cover-tagline">Your daily nutrition. In one little packet.</p>'
+        . '<p class="cover-tagline">More nutrition. Less hassle.</p>'
         . '<p class="cover-benefit">Development targets per packet: 20g protein + 10g prebiotic fiber + 80mg caffeine + 200mg L-theanine. Final label pending.</p>'
         . '<div class="cover-form-container"><!--VELQ_HERO_FORM--></div>'
         . '<p class="cover-no-payment">Free to join · No payment today · Unsubscribe anytime</p>'
@@ -86,9 +86,9 @@ function velq_single_product_layout(string $html): string {
 <section class="cadence-section" id="why-velq" aria-labelledby="why-title">
   <h2 id="why-title">Why <strong>Velq?</strong></h2>
   <div class="benefit-track" tabindex="0" aria-label="Velq formula highlights, swipe to explore">
-    <article class="benefit-card benefit-uniform-card"><div class="benefit-uniform-copy"><h3>Built for your everyday.</h3><p>Protein, fiber and caffeine.<br>One easy gummy routine.</p></div><div class="benefit-uniform-photo"><img class="benefit-gym-photo" src="https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-why-everyday-gym-wide-20261119.jpg?v=1795130463" alt="Velq strawberry protein, fiber and energy gummies 10-pack pouch on a gym bench with a weightlifter and dumbbells" width="1536" height="1024" loading="lazy" decoding="async"></div></article>
-    <article class="benefit-card benefit-uniform-card"><div class="benefit-uniform-copy"><h3>Big on the essentials.</h3><p>Target per packet: 20g protein. 10g fiber. 80mg caffeine.</p></div><div class="benefit-uniform-photo"><svg viewBox="58 486 1154 656" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Red strawberry gummy bears"><image href="/assets/velq-why-essentials-20261020-1200.webp" width="1270" height="1239" preserveAspectRatio="none"/></svg></div></article>
-    <article class="benefit-card benefit-uniform-card"><div class="benefit-uniform-copy"><h3>Ready when you are.</h3><p>Strawberry gummies that fit<br>wherever your day takes you.</p></div><div class="benefit-uniform-photo"><img src="https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-why-ready-blue-car-packet-20261119.jpg?v=1795128335" alt="Woman holding a Velq strawberry gummies packet while leaning out of a blue car" width="1536" height="1024" loading="lazy" decoding="async"></div></article>
+    <article class="benefit-card benefit-uniform-card"><div class="benefit-uniform-copy"><h3>No mixing. No shaker.</h3><p>Protein, prebiotic fiber, caffeine and L-theanine in one packet.</p></div><div class="benefit-uniform-photo"><img class="benefit-gym-photo" src="https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-why-everyday-gym-wide-20261119.jpg?v=1795130463" alt="Velq strawberry protein, fiber and energy gummies 10-pack pouch on a gym bench with a weightlifter and dumbbells" width="1536" height="1024" loading="lazy" decoding="async"></div></article>
+    <article class="benefit-card benefit-uniform-card"><div class="benefit-uniform-copy"><h3>Know what’s inside.</h3><p>Per-packet targets: 20g protein, 10g prebiotic fiber, 80mg caffeine and 200mg L-theanine.</p></div><div class="benefit-uniform-photo"><svg viewBox="58 486 1154 656" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Red strawberry gummy bears"><image href="/assets/velq-why-essentials-20261020-1200.webp" width="1270" height="1239" preserveAspectRatio="none"/></svg></div></article>
+    <article class="benefit-card benefit-uniform-card"><div class="benefit-uniform-copy"><h3>Made to move with you.</h3><p>Your gym bag. Your desk. Wherever your day takes you.</p></div><div class="benefit-uniform-photo"><img src="https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-why-ready-blue-car-packet-20261119.jpg?v=1795128335" alt="Woman holding a Velq strawberry gummies packet while leaning out of a blue car" width="1536" height="1024" loading="lazy" decoding="async"></div></article>
   </div>
   
 </section>
@@ -103,9 +103,9 @@ HTML;
     $html = preg_replace('~<section class="closing">.*?</section>~s', '', $html, 1) ?? $html;
     $footer = $waitlist . <<<'HTML'
 <footer class="velq-club-footer velq-black-footer" data-footer-version="black-20261031">
-<section class="black-footer-signup"><h2>GET LAUNCH UPDATES</h2>
+<section class="black-footer-signup"><h2>BE FIRST TO KNOW</h2>
 <form id="velq-footer-email-form"><label for="velq-footer-email" class="footer-visually-hidden">Email address</label><div class="black-footer-field"><input id="velq-footer-email" type="email" autocomplete="email" placeholder="EMAIL ADDRESS" required><button type="submit" aria-label="Continue to early access signup">→</button></div></form>
-<p>Launches, restocks, and where to find us in store.</p></section>
+<p>Get launch details, product news and restock updates by email.</p></section>
 <div class="black-footer-columns"><nav aria-label="Information"><h3>INFO</h3><a href="/about" aria-label="About Velq — our story">ABOUT VELQ</a><a href="/wholesale/">WHOLESALE</a><a href="/contact/">CONTACT</a><a href="mailto:support@velqnutrition.com">support@velqnutrition.com</a><a href="tel:+17473242077">+1 747-324-2077</a><a href="/blog">OUR JOURNAL</a><a href="#faq">FAQ</a></nav><nav aria-label="Shop"><h3>SHOP</h3><a href="#products">SHOP ALL</a><a href="/products/strawberry-protein-fiber-gummies">STRAWBERRY</a><a href="/products/strawberry-protein-fiber-gummies#product-questions">PRICING &amp; AVAILABILITY</a><a href="#waitlist" data-waitlist-cta="footer">GET EARLY ACCESS</a></nav></div>
 <section class="black-footer-social"><h3>SOCIAL</h3><div><a href="https://www.instagram.com/eatvelq?cplk=dTRtb2luY2tuMDkz&amp;utm_source=qr" aria-label="Velq on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg></a><a href="https://www.tiktok.com/@velqnutrition" aria-label="Velq on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 4 3 6 6 6"/></svg></a></div></section>
 <nav class="black-footer-policies" aria-label="Policies"><a href="/privacy/">PRIVACY POLICY</a><a href="/terms/">TERMS OF SERVICE</a><a href="/shipping/">SHIPPING POLICY</a><a href="/shipping/#refunds">REFUND POLICY</a></nav>
@@ -127,11 +127,11 @@ HTML;
 function velq_compact_product_section(string $html): string {
     $section = <<<'HTML'
 <section class="products section velq-compact-product" id="products" aria-labelledby="products-title">
-  <h2 id="products-title">Meet your daily<br>upgrade.</h2>
+  <h2 id="products-title">Four essentials.<br>One simple routine.</h2>
   <a class="velq-compact-image" href="/products/strawberry-protein-fiber-gummies" data-product-detail-cta="product-image" aria-label="View Velq strawberry gummy details"><img src="https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-daily-upgrade-correct-product-20261123.jpg?v=1795475288" alt="Velq strawberry protein, fiber and energy gummies 10-pack pouch and single packet with strawberries and red gummy bears" width="1254" height="1254" loading="lazy" decoding="async"></a>
-  <p class="velq-compact-flavor">Strawberry · Zero sugar</p>
-  <p class="velq-compact-size">10 packets per box</p>
-  <a class="velq-compact-cta" href="#waitlist" data-waitlist-cta="home" data-interest="strawberry">NOTIFY ME AT LAUNCH</a>
+  <p class="velq-compact-flavor">Strawberry · 0g sugar target</p>
+  <p class="velq-compact-size">10 individually wrapped packets per box</p>
+  <a class="velq-compact-cta" href="#waitlist" data-waitlist-cta="home" data-interest="strawberry">GET EARLY ACCESS</a>
 </section>
 
 HTML;
