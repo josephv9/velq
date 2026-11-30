@@ -56,10 +56,14 @@ if(!preg_match('~^application/json(?:\s*;|$)~i',$_SERVER['CONTENT_TYPE']??''))wl
 $raw=file_get_contents('php://input',false,null,0,4097);
 $b=is_string($raw)&&strlen($raw)<=4096?json_decode($raw,true):null;
 if(!is_array($b))wl_reply(400,'error');
-$private=dirname(__DIR__).'/velq-waitlist-private.php';
-$c=is_file($private)?require $private:[];
+$storage='/home/u747823683/private'; // Expected path; verify before deployment.
+$private=$storage.'/waitlist-config.php';
+$c=is_file($private)&&!is_link($private)?require $private:[];
 if(!is_array($c)||($c['enabled']??false)!==true||($c['migration_verified']??false)!==true||!extension_loaded('pdo_sqlite')||!function_exists('curl_init'))wl_reply(503,'unavailable');
-$key=$c['klaviyo_key']??'';$secret=$c['hash_secret']??'';$file=$c['db_path']??'';
+$credentialFile=$storage.'/api-credentials.php';
+if(!is_file($credentialFile)||is_link($credentialFile)||!is_readable($credentialFile)||(fileperms($credentialFile)&0777)!==0600||(fileperms($storage)&0777)!==0700)wl_reply(503,'unavailable');
+$credentials=require $credentialFile;
+$key=is_array($credentials)?($credentials['klaviyo_key']??''):'';$secret=$c['hash_secret']??'';$file=$storage.'/velqnutrition.sqlite';
 if(!is_string($key)||$key===''||!is_string($secret)||strlen($secret)<32||!is_string($file)||$file==='')wl_reply(503,'unavailable');
 $dir=realpath(dirname($file));$public=realpath($_SERVER['DOCUMENT_ROOT']??__DIR__);
 if(!$dir||!$public||$dir===$public||str_starts_with($dir.'/',$public.'/')||!is_writable($dir)||is_link($file))wl_reply(503,'unavailable');
