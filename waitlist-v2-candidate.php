@@ -109,9 +109,25 @@ try {
     if($member){
         $db->exec('BEGIN IMMEDIATE');
         $q=$db->prepare('SELECT state,emitted FROM waitlist_v2 WHERE email_hash=?');$q->execute([$hash]);$latest=$q->fetch(PDO::FETCH_ASSOC);
-        $new=$latest['state']==='sent'&&(int)$latest['emitted']===0;
-        $db->prepare("UPDATE waitlist_v2 SET state='confirmed',emitted=1 WHERE email_hash=?")->execute([$hash]);$db->exec('COMMIT');
-        wl_reply(200,'confirmed',$new?['newLead'=>true,'eventId'=>$row['event_id']]:['newLead'=>false]);
+        $state = $latest['state'];
+        if ($state === 'dispatching') {
+            $db->exec('COMMIT');
+            $pending();
+        }
+        $new = $state === 'sent' || $state === 'confirmed_new';
+        $db->prepare("UPDATE waitlist_v2 SET state=? WHERE email_hash=?")
+            ->execute([$new ? 'confirmed_new' : 'confirmed', $hash]);
+        $db->exec('COMMIT');
+
+        // Keep conversion delivery retryable for the browser holding the receipt.
+        // The client deduplicates the stable event ID within the same session.
+        if ($state === 'sent' && !isset($b['receipt'])) {
+            $pending();
+        }
+        $deliver = $new && isset($b['receipt']);
+        wl_reply(200, 'confirmed', $deliver
+            ? ['newLead' => true, 'eventId' => $row['event_id']]
+            : ['newLead' => false]);
     }
     // Claim dispatch exactly once. Ambiguous provider outcomes remain pending for manual reconciliation.
     $q=$db->prepare("UPDATE waitlist_v2 SET state='dispatching' WHERE email_hash=? AND state='checking'");$q->execute([$hash]);
