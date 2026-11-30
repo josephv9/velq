@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           curl -fsSL --retry 1 --max-time 25 -H 'Cache-Control: no-cache' \
             'https://velqnutrition.com/wholesale/' -o /tmp/velq-wholesale.html
-          if ! grep -Fq 'Contact us for wholesale pricing' /tmp/velq-wholesale.html; then
+          if ! grep -Fq 'Request wholesale pricing' /tmp/velq-wholesale.html || ! grep -Fq 'id="wholesale-inquiry"' /tmp/velq-wholesale.html; then
             echo 'NOT YET DEPLOYED: public wholesale contact-only page missing'
             exit 1
           fi
