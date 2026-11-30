@@ -44,12 +44,16 @@ function wl_profile(string $key,string $email, ?callable $api = null): array {
     }
     throw new RuntimeException('pagination limit');
 }
+function wl_is_new_receipt(string $receipt): bool { return preg_match('/^v2_[a-f0-9]{64}$/D',$receipt)===1; }
 function wl_payload(string $email): array {
     return ['data'=>['type'=>'profile-subscription-bulk-create-job','attributes'=>['profiles'=>['data'=>[
         ['type'=>'profile','attributes'=>['email'=>$email,'subscriptions'=>['email'=>['marketing'=>['consent'=>'SUBSCRIBED']]]]]
     ]],'historical_import'=>false],'relationships'=>['list'=>['data'=>['type'=>'list','id'=>'RYn82G']]]]];
 }
 if(defined('VELQ_WAITLIST_UNIT_TEST'))return;
+// Only legacy receipt checks (never fresh email submissions) are forwarded after cutover.
+// The public route is not switched until staging verification.
+
 if(($_SERVER['REQUEST_METHOD']??'')!=='POST')wl_reply(405,'error',['error'=>'Method not allowed.']);
 if(!in_array($_SERVER['HTTP_ORIGIN']??'',['https://velqnutrition.com','https://www.velqnutrition.com'],true)
     || !in_array($_SERVER['HTTP_SEC_FETCH_SITE']??'same-origin',['same-origin','none'],true))wl_reply(403,'error',['error'=>'Please use the Velq website.']);
@@ -82,7 +86,7 @@ try {
     $db->prepare('INSERT INTO waitlist_rate VALUES (?,?)')->execute([$ip,time()]);
     $fresh=false;
     if(isset($b['receipt'])){
-        if(!is_string($b['receipt'])||!preg_match('/^[a-f0-9]{64}$/D',$b['receipt'])){$db->exec('COMMIT');wl_reply(400,'error');}
+        if(!is_string($b['receipt'])||!wl_is_new_receipt($b['receipt'])){$db->exec('COMMIT');wl_reply(400,'error');}
         $q=$db->prepare('SELECT * FROM waitlist_v2 WHERE receipt=?');$q->execute([$b['receipt']]);$row=$q->fetch(PDO::FETCH_ASSOC);
         if(!$row){$db->exec('COMMIT');wl_reply(404,'error',['error'=>'Request not found.']);}
     }else{
@@ -92,7 +96,7 @@ try {
         $hash=hash_hmac('sha256',$email,$secret);
         $q=$db->prepare('SELECT * FROM waitlist_v2 WHERE email_hash=?');$q->execute([$hash]);$row=$q->fetch(PDO::FETCH_ASSOC);
         if(!$row){
-            $row=['email_hash'=>$hash,'email'=>$email,'receipt'=>bin2hex(random_bytes(32)),'state'=>'checking','event_id'=>bin2hex(random_bytes(16))];
+            $row=['email_hash'=>$hash,'email'=>$email,'receipt'=>'v2_'.bin2hex(random_bytes(32)),'state'=>'checking','event_id'=>bin2hex(random_bytes(16))];
             $db->prepare('INSERT INTO waitlist_v2(email_hash,email,receipt,state,created,source,ip_hash,event_id) VALUES (?,?,?,?,?,?,?,?)')->execute([$hash,$email,$row['receipt'],'checking',time(),'website_explicit_consent',$ip,$row['event_id']]);
         }
     }
