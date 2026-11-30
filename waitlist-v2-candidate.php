@@ -19,7 +19,8 @@ function wl_api(string $key,string $path,?array $body=null): array {
     curl_setopt_array($ch,$opts); $raw=curl_exec($ch); $http=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);
     return [$http,is_string($raw)?json_decode($raw,true):null];
 }
-function wl_profile(string $key,string $email, callable $api = 'wl_api'): array {
+function wl_profile(string $key,string $email, ?callable $api = null): array {
+    $api ??= 'wl_api';
     [$http,$body]=$api($key,'profiles?'.http_build_query(['filter'=>'equals(email,'.json_encode($email,JSON_THROW_ON_ERROR).')','additional-fields[profile]'=>'subscriptions'],'','&',PHP_QUERY_RFC3986));
     if($http!==200 || !is_array($body['data']??null) || count($body['data'])>1)throw new RuntimeException('lookup');
     if(!$body['data'])return [false,false,false];
