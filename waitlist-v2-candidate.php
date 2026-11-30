@@ -19,22 +19,22 @@ function wl_api(string $key,string $path,?array $body=null): array {
     curl_setopt_array($ch,$opts); $raw=curl_exec($ch); $http=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);
     return [$http,is_string($raw)?json_decode($raw,true):null];
 }
-function wl_profile(string $key,string $email): array {
-    [$http,$body]=wl_api($key,'profiles?'.http_build_query(['filter'=>'equals(email,'.json_encode($email,JSON_THROW_ON_ERROR).')','additional-fields[profile]'=>'subscriptions'],'','&',PHP_QUERY_RFC3986));
+function wl_profile(string $key,string $email, callable $api = 'wl_api'): array {
+    [$http,$body]=$api($key,'profiles?'.http_build_query(['filter'=>'equals(email,'.json_encode($email,JSON_THROW_ON_ERROR).')','additional-fields[profile]'=>'subscriptions'],'','&',PHP_QUERY_RFC3986));
     if($http!==200 || !is_array($body['data']??null) || count($body['data'])>1)throw new RuntimeException('lookup');
     if(!$body['data'])return [false,false,false];
     $p=$body['data'][0];$m=$p['attributes']['subscriptions']['email']['marketing']??null;
     if(!is_array($m)||!isset($m['consent'],$m['suppression'],$m['list_suppressions'])||!is_array($m['suppression'])||!is_array($m['list_suppressions']))throw new RuntimeException('unknown consent');
-    $blocked=$m['consent']==='UNSUBSCRIBED'||!empty($m['suppression'])||!empty($m['list_suppressions']);
+    $blocked=$m['consent']==='UNSUBSCRIBED'||!empty($m['suppression'])||!empty($m['list_suppressions'])||($m['consent']==='SUBSCRIBED'&&($m['can_receive_email_marketing']??false)!==true);
     if($blocked)return [true,false,true];
     if($m['consent']!=='SUBSCRIBED'){
         if($m['consent']!=='NEVER_SUBSCRIBED')throw new RuntimeException('unknown consent');
         return [true,false,false];
     }
-    $id=rawurlencode((string)$p['id']);$path='profiles/'.$id.'/lists?page%5Bsize%5D=100';
+    $id=rawurlencode((string)$p['id']);$path='profiles/'.$id.'/lists';
     // Never treat incomplete pagination as absence.
     for($i=0;$i<20;$i++){
-        [$http,$lists]=wl_api($key,$path);
+        [$http,$lists]=$api($key,$path);
         if($http!==200||!is_array($lists['data']??null))throw new RuntimeException('lists');
         foreach($lists['data'] as $list)if(($list['id']??'')==='RYn82G')return [true,true,false];
         $next=$lists['links']['next']??null;if(!$next)return [true,false,false];
