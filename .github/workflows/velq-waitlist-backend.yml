@@ -1,0 +1,19 @@
+name: Waitlist backend offline QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'waitlist-v2-candidate.php'
+      - 'scripts/test-waitlist-backend.php'
+      - '.github/workflows/velq-waitlist-backend.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -l waitlist-v2-candidate.php
+      - run: php -l scripts/test-waitlist-backend.php
+      - run: php scripts/test-waitlist-backend.php
