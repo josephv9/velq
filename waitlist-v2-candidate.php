@@ -56,7 +56,7 @@ if(!preg_match('~^application/json(?:\s*;|$)~i',$_SERVER['CONTENT_TYPE']??''))wl
 $raw=file_get_contents('php://input',false,null,0,4097);
 $b=is_string($raw)&&strlen($raw)<=4096?json_decode($raw,true):null;
 if(!is_array($b))wl_reply(400,'error');
-$storage='/home/u747823683/private'; // Expected path; verify before deployment.
+$storage='/home/u747823683/domains/velqnutrition.com/private'; // Expected path; verify before deployment.
 $private=$storage.'/waitlist-config.php';
 $c=is_file($private)&&!is_link($private)?require $private:[];
 if(!is_array($c)||($c['enabled']??false)!==true||($c['migration_verified']??false)!==true||!extension_loaded('pdo_sqlite')||!function_exists('curl_init'))wl_reply(503,'unavailable');
