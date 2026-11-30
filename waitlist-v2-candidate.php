@@ -68,7 +68,7 @@ if(!is_array($c)||($c['enabled']??false)!==true||($c['migration_verified']??fals
 $credentialFile=$storage.'/api-credentials.php';
 if(!is_file($credentialFile)||is_link($credentialFile)||!is_readable($credentialFile)||(fileperms($credentialFile)&0777)!==0600||(fileperms($storage)&0777)!==0700)wl_reply(503,'unavailable');
 $credentials=require $credentialFile;
-$key=is_array($credentials)?($credentials['klaviyo_key']??''):'';$secret=$c['hash_secret']??'';$file=$storage.'/velqnutrition.sqlite';
+$key=is_array($credentials)?($credentials['klaviyo_key']??''):'';$secret=$c['hash_secret']??'';$file=$storage.'/velq-waitlist-v2.sqlite';
 if(!is_string($key)||$key===''||!is_string($secret)||strlen($secret)<32||!is_string($file)||$file==='')wl_reply(503,'unavailable');
 $dir=realpath(dirname($file));$public=realpath($_SERVER['DOCUMENT_ROOT']??__DIR__);
 if(!$dir||!$public||$dir===$public||str_starts_with($dir.'/',$public.'/')||!is_writable($dir)||is_link($file))wl_reply(503,'unavailable');
