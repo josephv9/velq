@@ -23,3 +23,13 @@ $failed=false;try{wl_profile('mock',$email,fake([[429,[]]]));}catch(RuntimeExcep
 check(wl_is_new_receipt('v2_'.str_repeat('a',64)),'New receipt namespace');
 check(!wl_is_new_receipt(str_repeat('a',64)),'Legacy opaque receipt remains legacy');
 check(!wl_is_new_receipt('v2_invalid'),'Malformed new receipt rejected');
+
+require __DIR__.'/../waitlist-router.php';
+$legacyReceipt = str_repeat('a', 64);
+$candidateReceipt = 'v2_'.str_repeat('b', 64);
+check(!wl_route_to_candidate(false, null), 'Fresh signup uses legacy while disabled');
+check(wl_route_to_candidate(true, null), 'Fresh signup uses candidate after cutover');
+foreach ([false, true] as $active) {
+    check(!wl_route_to_candidate($active, $legacyReceipt), 'Legacy receipt stays on legacy');
+    check(wl_route_to_candidate($active, $candidateReceipt), 'Candidate receipt stays on candidate');
+}
