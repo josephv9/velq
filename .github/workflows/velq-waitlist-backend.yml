@@ -21,9 +21,10 @@ jobs:
       - run: php scripts/test-waitlist-backend.php
       - run: php -l waitlist-router.php
       - run: php -l scripts/check-waitlist-hostinger.php
-      - name: Verify the diagnostic fails closed without private files
+      - name: Verify the diagnostic fails closed with a non-private directory
         run: |
           empty=$(mktemp -d)
+          chmod 755 "$empty"
           status=0
           php scripts/check-waitlist-hostinger.php "$empty" > "$empty/result" || status=$?
           test "$status" -eq 1
