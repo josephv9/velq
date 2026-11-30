@@ -22,7 +22,7 @@ if (isset($argv[1])) {
     $storage = $argv[1];
 }
 $credentialsPath = $storage . '/api-credentials.php';
-$databasePath = $storage . '/velqnutrition.sqlite';
+$databasePath = $storage . '/velq-waitlist-v2.sqlite';
 $listPassed = false;
 $sqlitePassed = false;
 
@@ -62,6 +62,9 @@ try {
     ]);
     $body = curl_exec($request);
     $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+    if ($status !== 200) {
+        fwrite(STDOUT, 'Klaviyo HTTP ' . $status . ', cURL ' . curl_errno($request) . PHP_EOL);
+    }
     $result = is_string($body) ? json_decode($body, true) : null;
     $listPassed = $status === 200 && ($result['data']['id'] ?? null) === 'RYn82G'
         && ($result['data']['attributes']['opt_in_process'] ?? null) === 'single_opt_in';
@@ -69,10 +72,22 @@ try {
     // Only report the check result. Credentials, provider responses and paths stay private.
 }
 
+$probePath = null;
 try {
-    if (!is_file($databasePath) || is_link($databasePath) || !is_writable($databasePath)
-        || !is_writable($storage) || !extension_loaded('pdo_sqlite')) {
+    if (!is_dir($storage) || is_link($storage) || (fileperms($storage) & 0777) !== 0700
+        || !is_writable($storage) || !extension_loaded('pdo_sqlite') || is_link($databasePath)) {
         throw new RuntimeException('SQLite access check failed');
+    }
+    if (file_exists($databasePath)) {
+        if (!is_file($databasePath) || !is_writable($databasePath)) {
+            throw new RuntimeException('SQLite database is not writable');
+        }
+    } else {
+        $probePath = tempnam($storage, 'waitlist-check-');
+        if ($probePath === false || realpath(dirname($probePath)) !== realpath($storage)) {
+            throw new RuntimeException('Could not create a private SQLite probe');
+        }
+        $databasePath = $probePath;
     }
     $database = new PDO('sqlite:' . $databasePath, null, null, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -84,6 +99,15 @@ try {
     $sqlitePassed = true;
 } catch (Throwable) {
     // No customer rows are read or changed.
+} finally {
+    unset($database);
+    if (is_string($probePath) && is_file($probePath)) {
+        try {
+            unlink($probePath);
+        } catch (Throwable) {
+            $sqlitePassed = false;
+        }
+    }
 }
 
 report('Hostinger Klaviyo credential can read the single-opt-in Waitlist', $listPassed);
