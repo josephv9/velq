@@ -19,3 +19,7 @@ check(wl_profile('mock',$email,fake([[200,profile('NEVER_SUBSCRIBED')]]))===[tru
 check(wl_profile('mock',$email,fake([[200,profile('SUBSCRIBED')],[200,['data'=>[['id'=>'OTHER']], 'links'=>['next'=>null]]]]))===[true,false,false],'Wrong list is not confirmed');
 check(wl_profile('mock',$email,fake([[200,profile('SUBSCRIBED')],[200,['data'=>[['id'=>'RYn82G']], 'links'=>['next'=>null]]]]))===[true,true,false],'Consent plus list membership confirmed');
 $failed=false;try{wl_profile('mock',$email,fake([[429,[]]]));}catch(RuntimeException $e){$failed=true;}check($failed,'Lookup failure fails closed');
+
+check(wl_is_new_receipt('v2_'.str_repeat('a',64)),'New receipt namespace');
+check(!wl_is_new_receipt(str_repeat('a',64)),'Legacy opaque receipt remains legacy');
+check(!wl_is_new_receipt('v2_invalid'),'Malformed new receipt rejected');
