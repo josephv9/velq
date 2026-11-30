@@ -13,7 +13,7 @@ foreach ([
     $out = velq_aeo_evidence_response($seed, $route);
     check(substr_count($out, 'id="velq-aeo-evidence"') === 1, "Missing section: $route");
     check(str_contains($out, $source), "Missing source: $route");
-    check(str_contains($out, 'development targets') || str_contains($out, 'prelaunch') || str_contains($out, 'in development'), "Missing development disclosure: $route");
+    check(str_contains($out, 'provisional formula figures') || str_contains($out, 'prelaunch') || str_contains($out, 'in development'), "Missing development disclosure: $route");
     check(str_contains($out, '<title>Original</title>'), "Title changed");
     check(velq_aeo_evidence_response($out, $route) === $out, "Duplicate section");
     check(velq_aeo_evidence_response($seed, $route . '/') === $out, "Trailing slash mismatch");

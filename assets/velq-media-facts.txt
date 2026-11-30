@@ -10,7 +10,7 @@ Website: https://velqnutrition.com/
 
 CURRENT STATUS
 Velq is prelaunch. Its launch waitlist is free to join.
-Development targets per 10-gummy packet: 20 g protein, 10 g prebiotic fiber, 80 mg caffeine, 200 mg L-theanine, 0 g total sugar.
+Formula preview per 10-gummy packet: 20 g protein, 10 g prebiotic fiber, 80 mg caffeine, 200 mg L-theanine, 0 g total sugar.
 These are targets, not final nutrition facts or independent test results.
 The retail label, price and ordering availability are not yet published.
 Product development details: https://velqnutrition.com/products/strawberry-protein-fiber-gummies
@@ -55,12 +55,12 @@ equivalence or suitability. Read current full product labels and directions.
 EDITORIAL DISCLOSURE
 Velq publishes these tools and comparisons alongside its own product development.
 Founder commentary should not be presented as independent clinical advice.
-Manufacturer-published figures and development targets are not independent
+Manufacturer-published figures and provisional formula figures are not independent
 laboratory results. Consult the linked resource for its methods and limitations.
 
 CONTACT
 Editorial inquiries, creator conversations, corrections and image-use requests:
-support@velqnutrition.com
+hello@velqnutrition.com
 https://velqnutrition.com/contact/
 For a correction, include the resource URL and specific detail to review.
 For a story, include your angle and deadline.

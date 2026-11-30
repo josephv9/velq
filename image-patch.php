@@ -476,5 +476,11 @@ ob_start(static function (string $html): string {
     $html = velq_ranking_opportunity_response($html, $assetPath);
     $html = velq_editorial_content_response($html, $assetPath);
     $html = velq_aeo_evidence_response($html, $assetPath);
-    return velq_agent_home_response(velq_favicon_response(velq_new_journal_response($html, $assetPath)), $assetPath);
+    $html = velq_agent_home_response(velq_favicon_response(velq_new_journal_response($html, $assetPath)), $assetPath);
+    // Keep legacy bundled public HTML contact links and provisional formula wording consistent.
+    return str_replace(
+        ['support@velqnutrition.com', 'support%40velqnutrition.com', 'Development targets', 'development targets', 'Development target', 'development target'],
+        ['hello@velqnutrition.com', 'hello%40velqnutrition.com', 'Provisional formula figures', 'provisional formula figures', 'Provisional formula figure', 'provisional formula figure'],
+        $html
+    );
 });

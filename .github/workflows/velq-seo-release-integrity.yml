@@ -37,7 +37,7 @@ jobs:
             const html = fs.readFileSync(file,'utf8');
             assert(!/\$\s*\d/.test(html), file + ' exposes dollar amounts');
             assert(!/gross profit|volume discount|resale math/i.test(html), file + ' exposes resale figures');
-            assert(html.includes('mailto:support@velqnutrition.com'), file + ' has no direct contact');
+            assert(html.includes('mailto:hello@velqnutrition.com'), file + ' has no direct contact');
           }
           const page = fs.readFileSync('wholesale/index.html','utf8');
           assert(page.includes('id="wholesale-inquiry"'), 'Wholesale inquiry form missing');

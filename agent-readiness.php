@@ -52,7 +52,7 @@ function velq_agent_org_data(array $node): array
         $node['name'] = 'Velq';
         $node['legalName'] = 'Velq Nutrition LLC';
         $node['description'] = 'Velq Nutrition LLC is developing strawberry protein and prebiotic fiber gummies with caffeine and L-theanine for adults. Prelaunch; final label and pricing pending.';
-        $node['email'] = 'support@velqnutrition.com';
+        $node['email'] = 'hello@velqnutrition.com';
         $profiles = array_values(array_filter((array)($node['sameAs'] ?? []), 'is_string'));
         $node['sameAs'] = array_values(array_unique(array_merge($profiles, [
             'https://www.instagram.com/eatvelq/',
@@ -94,7 +94,7 @@ function velq_agent_home_response(string $html, string $path): string
          'Each packet includes 80mg caffeine and 200mg L-theanine. Check the product label for serving directions and caffeine warnings.',
          'Velq creates strawberry protein + fiber gummies designed to fit into your everyday routine.'],
         ['The planned packet contains 10 strawberry gummies. Final serving directions will be published on the finished label.',
-         'The current development targets are 80 mg caffeine and 200 mg L-theanine per packet. Check the finished label for serving directions and warnings.',
+         'The formula preview includes 80 mg caffeine and 200 mg L-theanine per packet. Check the finished label for serving directions and warnings.',
          'Velq is developing strawberry protein and fiber gummies for adults, with caffeine and L-theanine. The finished retail label is pending.'],
         $html
     );

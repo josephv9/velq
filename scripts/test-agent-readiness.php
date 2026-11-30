@@ -19,7 +19,7 @@ $sample = '<html><head><script type="application/ld+json">'.json_encode($data).'
 $out = velq_agent_home_response($sample, '/');
 preg_match('~<script[^>]*>(.*?)</script>~s', $out, $m);
 $result = json_decode($m[1], true, 512, JSON_THROW_ON_ERROR);
-check($result['@graph'][0]['email'] === 'support@velqnutrition.com', 'Missing public email');
+check($result['@graph'][0]['email'] === 'hello@velqnutrition.com', 'Missing public email');
 check(count($result['@graph'][0]['sameAs']) === 2, 'Missing verified profiles');
 check($result['@graph'][1] === $data['@graph'][1], 'Unrelated organization changed');
 check($result['@graph'][2] === $data['@graph'][2], 'Reference changed');
@@ -33,6 +33,6 @@ check(velq_agent_home_response('{"ok":true}', '/api/waitlist') === '{"ok":true}'
 $base = dirname(__DIR__);
 check(str_contains(file_get_contents($base.'/robots.txt'), 'Content-Signal: search=yes, ai-input=yes, ai-train=no'), 'Missing signals');
 check(str_contains(file_get_contents($base.'/llms.txt'), 'https://velqnutrition.com/ai/home.md'), 'Missing resource');
-check(str_contains(file_get_contents($base.'/ai/home.md'), 'development targets'), 'Missing disclaimer');
-check(str_contains(file_get_contents($base.'/home-cover.php'), 'mailto:support@velqnutrition.com'), 'Missing footer contact');
+check(str_contains(file_get_contents($base.'/ai/home.md'), 'not verified retail nutrition facts'), 'Missing disclaimer');
+check(str_contains(file_get_contents($base.'/home-cover.php'), 'mailto:hello@velqnutrition.com'), 'Missing footer contact');
 echo "PASS: agent content negotiation, canonical entity facts, prelaunch price status, resources, isolation and idempotence.\n";
