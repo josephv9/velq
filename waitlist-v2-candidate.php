@@ -51,6 +51,7 @@ function wl_payload(string $email): array {
     ]],'historical_import'=>false],'relationships'=>['list'=>['data'=>['type'=>'list','id'=>'RYn82G']]]]];
 }
 if(defined('VELQ_WAITLIST_UNIT_TEST'))return;
+if (parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) !== '/api/waitlist') wl_reply(404, 'error');
 // Only legacy receipt checks (never fresh email submissions) are forwarded after cutover.
 // The public route is not switched until staging verification.
 
@@ -64,7 +65,7 @@ if(!is_array($b))wl_reply(400,'error');
 $storage='/home/u747823683/domains/velqnutrition.com/private'; // Expected path; verify before deployment.
 $private=$storage.'/waitlist-config.php';
 $c=is_file($private)&&!is_link($private)?require $private:[];
-if(!is_array($c)||($c['enabled']??false)!==true||($c['migration_verified']??false)!==true||!extension_loaded('pdo_sqlite')||!function_exists('curl_init'))wl_reply(503,'unavailable');
+if(!is_array($c)||(($c['enabled']??false)!==true && !(isset($b['receipt']) && is_string($b['receipt']) && wl_is_new_receipt($b['receipt'])))||($c['migration_verified']??false)!==true||!extension_loaded('pdo_sqlite')||!function_exists('curl_init'))wl_reply(503,'unavailable');
 $credentialFile=$storage.'/api-credentials.php';
 if(!is_file($credentialFile)||is_link($credentialFile)||!is_readable($credentialFile)||(fileperms($credentialFile)&0777)!==0600||(fileperms($storage)&0777)!==0700)wl_reply(503,'unavailable');
 $credentials=require $credentialFile;
