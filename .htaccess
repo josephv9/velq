@@ -85,7 +85,9 @@ php_value auto_prepend_file image-patch.php
   RewriteRule ^about(?:/|/index\.html)?$ /our-story/ [R=301,L,NE]
 
   # Route the current Site assets and APIs through its PHP bundle.
-  RewriteRule ^(?:index\.html|tools(?:/.*)?|guides(?:/.*)?|blog(?:/.*)?|blogs/journal(?:/.*)?|(?:style|journal)\.css|(?:app|analytics|journal|analytics-config)\.js|api/waitlist|robots\.txt|sitemap\.xml)?$ velq-site.php [END]
+  RewriteRule ^(?:waitlist-router|waitlist-v2-candidate)\.php$ - [F,END,NC]
+  RewriteRule ^api/waitlist$ waitlist-router.php [END]
+  RewriteRule ^(?:index\.html|tools(?:/.*)?|guides(?:/.*)?|blog(?:/.*)?|blogs/journal(?:/.*)?|(?:style|journal)\.css|(?:app|analytics|journal|analytics-config)\.js|robots\.txt|sitemap\.xml)?$ velq-site.php [END]
 
   # Preserve existing legacy files; unknown URLs must return a real 404.
   RewriteCond %{REQUEST_FILENAME} !-f
