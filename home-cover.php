@@ -64,6 +64,9 @@ function velq_home_cover(string $html, string $path): string {
     ) ?? $html;
     if ($heroForm !== '') {
         $heroForm = str_replace('>GET LAUNCH UPDATES', '>GET EARLY ACCESS', $heroForm);
+        // Keep the homepage cover concise; preserve explicit email consent and footer policy links.
+        $heroForm = str_replace('<p class="signup-privacy" id="waitlist-expectations">Velq is in development. <a href="/privacy/">Privacy details</a></p>', '', $heroForm);
+        $heroForm = str_replace(' aria-describedby="waitlist-expectations"', '', $heroForm);
         $html = preg_replace('~<section\b(?=[^>]*\bid="waitlist")[^>]*>.*?</section>~si', '', $html, 1) ?? $html;
         $html = str_replace('<!--VELQ_HERO_FORM-->', $heroForm, $html);
     } else {
