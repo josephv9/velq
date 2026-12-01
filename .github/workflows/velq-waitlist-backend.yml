@@ -1,0 +1,31 @@
+name: Waitlist backend offline QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'waitlist-v2-candidate.php'
+      - 'scripts/test-waitlist-backend.php'
+      - 'waitlist-router.php'
+      - 'scripts/check-waitlist-hostinger.php'
+      - '.github/workflows/velq-waitlist-backend.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -l waitlist-v2-candidate.php
+      - run: php -l scripts/test-waitlist-backend.php
+      - run: php scripts/test-waitlist-backend.php
+      - run: php -l waitlist-router.php
+      - run: php -l scripts/check-waitlist-hostinger.php
+      - name: Verify the diagnostic fails closed with a non-private directory
+        run: |
+          empty=$(mktemp -d)
+          chmod 755 "$empty"
+          status=0
+          php scripts/check-waitlist-hostinger.php "$empty" > "$empty/result" || status=$?
+          test "$status" -eq 1
+          test "$(grep -c '^FAIL ' "$empty/result")" -eq 2
