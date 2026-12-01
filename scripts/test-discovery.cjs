@@ -184,13 +184,24 @@ for (const [route, record] of Object.entries(pages)) {
     }
     assert.equal(afterAttrs.fetchpriority, 'high');
     assert.equal(afterAttrs.src, 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173', 'Approved cover asset changed');
-    const preload = (head(output).match(/<link\b[^>]*>/gi) || []).find(tag => tag.includes('data-velq-responsive-preload'));
-    assert(preload, 'Homepage hero preload missing');
-    const preloadAttrs = attrs(preload);
-    assert.equal(preloadAttrs.href, afterAttrs.src, 'Hero preload must match current artwork');
-    assert.equal(preloadAttrs.imagesrcset, afterAttrs.srcset, 'Hero preload must match the displayed srcset');
-    assert.equal(preloadAttrs.imagesizes, afterAttrs.sizes, 'Hero preload must match the displayed sizes');
-    assert.equal(preloadAttrs.fetchpriority, 'high');
+    const desktopMedia = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
+    const desktopUrl = 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-bike-desktop-hq-20261201.webp?v=1796150620';
+    const picture = body(output).match(/<picture\b[^>]*>(?:(?!<\/picture>)[\s\S])*<img\b[^>]*class="approved-cover-art"[^>]*>(?:(?!<\/picture>)[\s\S])*<\/picture>/i);
+    assert(picture, 'Desktop hero picture missing');
+    const source = attrs(picture[0].match(/<source\b[^>]*>/i)?.[0] || '');
+    assert.equal(source.srcset, desktopUrl);
+    assert.equal(source.media, desktopMedia);
+    assert.equal(source.type, 'image/webp');
+    const preloads = (head(output).match(/<link\b[^>]*>/gi) || []).filter(tag => tag.includes('data-velq-responsive-preload')).map(attrs);
+    assert.equal(preloads.length, 2, 'Exactly two device-exclusive hero preloads required');
+    const desktopPreload = preloads.find(tag => tag.href === desktopUrl);
+    const mobilePreload = preloads.find(tag => tag.href === afterAttrs.src);
+    assert(desktopPreload && mobilePreload, 'Desktop and mobile hero preloads missing');
+    assert.equal(desktopPreload.media, desktopMedia);
+    assert.equal(desktopPreload.type, 'image/webp');
+    assert.equal(mobilePreload.media, 'not all and ' + desktopMedia);
+    assert.equal(desktopPreload.fetchpriority, 'high');
+    assert.equal(mobilePreload.fetchpriority, 'high');
     expectedBody = expectedBody.replace(before, before.replace(/\bwidth="[^"]*"/, 'width="1122"').replace(/\bheight="[^"]*"/, 'height="1402"'));
   }
   assert.equal(body(output), expectedBody, `${route}: visible content changed beyond the corrected hero dimensions`);
