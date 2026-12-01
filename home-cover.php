@@ -48,7 +48,7 @@ function velq_home_cover(string $html, string $path): string {
         . '<p class="cover-no-payment">Free to join · No payment today · Unsubscribe anytime</p>'
         . '</div>'
         . '</section>'
-        . '<div class="velq-benefit-marquee" role="region" aria-label="Formula preview: 20g Protein, 10g Fiber, 80mg Caffeine, 200mg L-Theanine, 0g Sugar. Final label pending." tabindex="0"><div class="velq-benefit-marquee-track" aria-hidden="true"><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar • Final label pending &nbsp; • &nbsp; </span><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar • Final label pending &nbsp; • &nbsp; </span></div></div>';
+        . '<div class="velq-benefit-marquee" role="region" aria-label="Formula preview: 20g Protein, 10g Fiber, 80mg Caffeine, 200mg L-Theanine, 0g Sugar." tabindex="0"><div class="velq-benefit-marquee-track" aria-hidden="true"><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar &nbsp; • &nbsp; </span><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar &nbsp; • &nbsp; </span></div></div>';
     // Navigation is overlaid on the approved artwork instead of a white floating panel.
     $html = preg_replace('~<header class="header">.*?</header>~s', '', $html, 1) ?? $html;
     $html = preg_replace_callback('~<section class="hero"[^>]*>.*?</section>~s', static fn(array $match): string => $hero, $html, 1) ?? $html;
