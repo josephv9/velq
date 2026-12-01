@@ -27,7 +27,7 @@ function velq_home_cover(string $html, string $path): string {
         '<header class="header"><button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a href="/" class="wordmark" aria-label="Velq home"><img class="velq-rounded-logo" src="/assets/velq-rounded-wordmark-black.png?v=20261020" alt="Velq" width="1652" height="799"></a><a class="button nav-signup" href="#waitlist" data-waitlist-cta="header">Join waitlist</a></header>', $html, 1) ?? $html;
     $artwork = 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173';
     // Use a sharpened, higher-pixel-count version of the same approved artwork on desktop only.
-    $desktopArtwork = 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-bike-desktop-hq-20261201.webp?v=1796150620';
+    $desktopArtwork = '/assets/velq-sunset-ride-desktop-20261201.webp';
     $desktopMedia = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
     $hero = '<section id="home-cover" class="hero lifestyle-cover velq-approved-cover" aria-labelledby="hero-title">'
         . '<div class="cover-photo">'
