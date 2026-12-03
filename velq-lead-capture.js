@@ -143,7 +143,7 @@
       '<form id="velq-lead-form">',
       '<label class="velq-lead-label" for="velq-lead-email">Email address</label>',
       '<input id="velq-lead-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" maxlength="254" required>',
-      '<label class="velq-lead-consent"><input name="consent" type="checkbox" required><span>I agree to receive Velq launch and product updates by email. I can unsubscribe anytime.</span></label>',
+      '<label class="velq-lead-consent"><input name="consent" type="checkbox" required><span>Email me Velq launch and product updates.</span></label>',
       '<details class="velq-tracking-details"><summary>Personalize my updates (optional)</summary><label class="velq-lead-consent velq-tracking-optional"><input name="tracking_consent" type="checkbox"><span>Let Velq recognize repeat visits for relevant launch updates. <a href="/privacy/">Privacy details</a>.</span></label></details>',
       '<input class="velq-lead-honeypot" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">',
       '<button class="velq-lead-submit" type="submit">GET EARLY ACCESS <span aria-hidden="true">&rarr;</span></button>',
