@@ -16,7 +16,7 @@ function velq_conversion_waitlist(): string {
     <input id="waitlist-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" required aria-describedby="signup-feedback">
     <input id="waitlist-interest" name="interest" type="hidden" value="strawberry">
     <div class="signup-trap" aria-hidden="true"><label for="company">Leave this field empty</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-    <label class="consent-label"><input id="waitlist-consent" name="consent" type="checkbox" required><span>Email me Velq launch and product updates. I can unsubscribe anytime.</span></label>
+    <label class="consent-label"><input id="waitlist-consent" name="consent" type="checkbox" required><span>Email me Velq launch and product updates.</span></label>
     <button class="button button-dark" id="waitlist-submit" type="submit">GET EARLY ACCESS <span aria-hidden="true">↗</span></button>
     <p id="signup-feedback" class="signup-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="signup-privacy" id="waitlist-expectations">Velq is in development. <a href="/privacy/">Privacy details</a></p>
@@ -64,7 +64,7 @@ function velq_conversion_response(string $body, string $path): string {
         . '<script src="/analytics.js?v=conversion-20261020" defer></script>';
     $scripts = '<script src="/velq-waitlist.js?v=conversion-20261020" defer></script>'
         . '<script src="/app.js?v=popup-cta-20261020" defer></script>'
-        . '<script src="/velq-lead-capture.js?v=copy-20261130" defer></script>';
+        . '<script src="/velq-lead-capture.js?v=copy-20261202" defer></script>';
     // Preserve current blocks in place when this filter is applied again, so
     // later image/preload metadata stays in its original order. Remove any
     // additional old or duplicated asset tags around the preserved blocks.
