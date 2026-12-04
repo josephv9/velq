@@ -48,6 +48,31 @@ function velq_growth_related_links(string $html, string $path): string
             ['/research/gummy-serving-study-2026', 'Inspect sources and download serving data'],
         ];
     }
+    if ($path === '/blog/sugar-free-gummies-vs-no-added-sugar') {
+        $heading = 'Compare sugar-free gummies before choosing';
+        $intro = 'Check total sugars, sugar alcohols, serving size and other ingredients. Velq is developing an adult gummy snack with caffeine; its final label is pending.';
+        $links = [
+            ['/products/strawberry-protein-fiber-gummies', 'Explore Velq’s prelaunch strawberry gummy formula'],
+            ['/blog/protein-gummies-for-adults', 'Compare protein gummies for adults'],
+            ['/blog/protein-and-fiber-gummies-buying-guide', 'Read the protein and fiber gummy buying guide'],
+        ];
+    } elseif ($path === '/blog/high-protein-snacks-to-buy') {
+        $heading = 'Compare portable protein and fiber snack formats';
+        $intro = 'Compare full serving sizes and ingredients rather than relying on a single front-of-pack number.';
+        $links = [
+            ['/guides/protein-and-fiber-snacks', 'Explore high-fiber and protein snack ideas'],
+            ['/blog/protein-gummies-vs-protein-bars', 'Compare protein gummies and bars'],
+            ['/blog/protein-gummies-for-adults', 'Read the adult protein gummy label guide'],
+        ];
+    } elseif ($path === '/blog/caffeine-gummies-vs-energy-drinks') {
+        $heading = 'Compare energy gummies and other caffeine formats';
+        $intro = 'Check caffeine per complete serving and count caffeine from all sources. Velq is in development and not yet available to order.';
+        $links = [
+            ['/blog/caffeine-gummies-vs-coffee-whats-the-difference', 'Compare caffeine gummies and coffee'],
+            ['/blog/caffeine-l-theanine-vs-caffeine', 'Review caffeine and L-theanine evidence'],
+            ['/products/strawberry-protein-fiber-gummies', 'Explore the Velq prelaunch formula'],
+        ];
+    }
     if ($links === [] || str_contains($html, 'id="velq-seo-related"')) return $html;
     $escape = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $items = '';
