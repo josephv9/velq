@@ -32,7 +32,10 @@ const current='https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-straw
 const hero=(home.match(/<img\b[^>]*class="approved-cover-art"[^>]*>/i)||[])[0];
 assert(hero && hero.includes('src="'+current+'"'),'Current approved homepage lifestyle hero not rendered');
 assert(hero.includes('fetchpriority="high"'),'Approved hero lost its high load priority');
-const desktop='https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-bike-desktop-hq-20261201.webp?v=1796150620';
+const desktop='/assets/velq-sunset-ride-desktop-20261201.webp';
+const desktopBytes = fs.readFileSync(desktop.slice(1)).subarray(0,12);
+assert.equal(desktopBytes.toString('ascii',0,4), 'RIFF', 'Invalid desktop hero RIFF');
+assert.equal(desktopBytes.toString('ascii',8,12), 'WEBP', 'Invalid desktop hero WebP');
 const desktopMedia='(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 const picture=(home.match(/<picture\b[^>]*>(?:(?!<\/picture>)[\s\S])*<img\b[^>]*class="approved-cover-art"[^>]*>(?:(?!<\/picture>)[\s\S])*<\/picture>/i)||[])[0];
 assert(picture && picture.includes('srcset="'+desktop+'"') && picture.includes('media="'+desktopMedia+'"') && picture.includes('type="image/webp"'),'Desktop image source missing or incorrectly scoped');
