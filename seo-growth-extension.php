@@ -238,7 +238,7 @@ function velq_growth_response(string $html, string $requestPath): string
         '/blog/high-protein-high-fiber-snacks-no-refrigeration',
         '/blog/build-muscle-without-protein-shakes'
     ], true)) {
-        $archive = 'https://odphp.health.gov/our-work/nutrition-physical-activity/dietary-guidelines/previous-editions';
+        $archive = 'https://odphp.health.gov/our-work/nutrition-physical-activity/dietary-guidelines/previous-dietary-guidelines/2020';
         $html = str_replace([
             'https://www.myplate.gov/web/web/eat-healthy/protein-foods',
             'https://www.myplate.gov/web/eat-healthy/dairy',
