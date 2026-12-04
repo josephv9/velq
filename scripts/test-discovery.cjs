@@ -185,7 +185,7 @@ for (const [route, record] of Object.entries(pages)) {
     assert.equal(afterAttrs.fetchpriority, 'high');
     assert.equal(afterAttrs.src, 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173', 'Approved cover asset changed');
     const desktopMedia = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
-    const desktopUrl = 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-bike-desktop-hq-20261201.webp?v=1796150620';
+    const desktopUrl = '/assets/velq-sunset-ride-desktop-20261201.webp';
     const picture = body(output).match(/<picture\b[^>]*>(?:(?!<\/picture>)[\s\S])*<img\b[^>]*class="approved-cover-art"[^>]*>(?:(?!<\/picture>)[\s\S])*<\/picture>/i);
     assert(picture, 'Desktop hero picture missing');
     const source = attrs(picture[0].match(/<source\b[^>]*>/i)?.[0] || '');
