@@ -51,3 +51,13 @@ const unrelated=php('$_SERVER["REQUEST_URI"]="/compare";require "image-patch.php
 assert(unrelated.includes('src="/assets/unrelated.png"'),'Unrelated assets should not be rewritten');
 assert(!unrelated.includes('data-velq-responsive-preload'),'No homepage preload on unrelated pages');
 console.log('PASS: six valid responsive WebPs retained; current approved homepage hero, matching preload, priority and waitlist; unrelated images unchanged.');
+
+const auditInput=Buffer.from('<html><head><title>Fixture</title></head><body><main><a href="https://www.myplate.gov/web/web/eat-healthy/protein-foods">MyPlate</a><a href="/guides/">Guides</a></main></body></html>').toString('base64');
+const growth=(path)=>php('require "seo-growth-extension.php";echo velq_growth_response(base64_decode("'+auditInput+'"),'+JSON.stringify(path)+');');
+const audited=growth('/guides/protein-and-fiber-snacks-for-work');
+assert(audited.includes('previous-dietary-guidelines/2020'),'Historical nutrition source missing');
+assert(audited.includes('current-dietary-guidelines'),'Current federal nutrition guidance missing');
+assert(!audited.includes('www.myplate.gov/web/web/'),'Retired malformed source remains');
+assert(growth('/terms/').includes('href="/guides"'),'Canonical guide destination missing');
+assert(growth('/unrelated').includes('www.myplate.gov/web/web/'),'Unrelated source should not be rewritten');
+console.log('PASS: scoped nutrition reference and internal canonical link regression tests.');
