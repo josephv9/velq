@@ -227,6 +227,44 @@ function velq_growth_response(string $html, string $requestPath): string
         return $html;
     }
     if (stripos($html, '<html') === false) return $html;
+
+    // Refresh retired MyPlate links only on the six audited editorial routes.
+    // Keep historic citations historic and link current guidance separately.
+    if (in_array($path, [
+        '/guides/protein-and-fiber-snacks-without-refrigeration',
+        '/guides/protein-and-fiber-snacks-for-work',
+        '/guides/protein-and-fiber-snacks-for-travel',
+        '/guides/plant-based-protein-and-fiber-snacks',
+        '/blog/high-protein-high-fiber-snacks-no-refrigeration',
+        '/blog/build-muscle-without-protein-shakes'
+    ], true)) {
+        $archive = 'https://odphp.health.gov/our-work/nutrition-physical-activity/dietary-guidelines/previous-dietary-guidelines/2020';
+        $html = str_replace([
+            'https://www.myplate.gov/web/web/eat-healthy/protein-foods',
+            'https://www.myplate.gov/web/eat-healthy/dairy',
+            'https://www.myplate.gov/eat-healthy/protein-foods'
+        ], $archive, $html);
+        $html = str_replace(
+            'https://www.myplate.gov/sites/default/files/2024-06/TipSheet-12-Healthy-Snacking-With-MyPlate.pdf',
+            'https://myplate-prod.azureedge.us/sites/default/files/2024-06/TipSheet-12-Healthy-Snacking-With-MyPlate.pdf',
+            $html
+        );
+        $html = str_replace('USDA MyPlate encourages combining food groups', 'The earlier USDA MyPlate guidance encouraged combining food groups', $html);
+        if (!str_contains($html, 'data-velq-current-guidance')) {
+            $note = '<aside data-velq-current-guidance><p>Some references on this page are historical MyPlate materials. For current federal guidance, see <a href="https://odphp.health.gov/our-work/nutrition-physical-activity/dietary-guidelines/current-dietary-guidelines">Dietary Guidelines for Americans, 2025–2030</a>.</p></aside>';
+            $html = preg_replace_callback('~</main>~i', static fn(array $m): string => $note . $m[0], $html, 1) ?? $html;
+        }
+    }
+    // Link directly to canonical destinations, preserving existing anchors and query parameters.
+    if (in_array($path, ['/terms', '/shipping', '/refund', '/privacy'], true)) {
+        $html = str_replace('href="/guides/"', 'href="/guides"', $html);
+    }
+    if (in_array($path, ['/blog/protein-gummies-for-adults', '/blog/fiber-gummies-for-adults-guide'], true)) {
+        $html = str_replace(['href="/privacy"', 'href="/contact"'], ['href="/privacy/"', 'href="/contact/"'], $html);
+    }
+    if ($path === '/blog') $html = str_replace('href="/tools/protein-fiber-calculator/"', 'href="/tools/protein-fiber-calculator"', $html);
+    if ($path === '/') $html = str_replace('href="/about"', 'href="/our-story/"', $html);
+
     $html = velq_growth_related_links($html, $path);
     $html = velq_growth_editorial_link($html, $path);
     $html = velq_growth_search_opportunities($html, $path);
