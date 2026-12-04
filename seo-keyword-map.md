@@ -63,3 +63,22 @@ The research module adds 36 contextual links across 12 active dynamic pages. The
 Measurement: `calculator_complete` records only a successful explicit submission, deduplicating identical calculations. `research_download` records a deliberate CSV/JSON click; `citation_copy` records a successful copy. These engagement events are not signup conversions. The existing primary conversion remains `waitlist_signup_success`, with research landing-page and article context preserved through the homepage journey. Inputs and product names are not added to custom analytics event parameters.
 
 After indexing, compare the new query/page pairs over 14–28 days using nonbranded impressions, clicks, CTR and average position. Assess actual referring domains and citations to the study URL and attributable organic signups separately. Deployment and valid structured data do not establish ranking gains, Google Dataset Search inclusion or earned citations.
+
+
+## December 4, 2026 — Semrush US opportunity refresh
+
+Source: Semrush keyword overview (51 candidate phrases) and individual organic SERP reports. Volumes below are representative keyword estimates, not total cluster demand. Growth compares the first and last of 12 normalized trend points, not actual year-over-year monthly counts. Historical November 2025 snapshots were retrieved separately; their normalized indices cannot be spliced directly into the current indices.
+
+| Primary keyword | US volume | Trend change | Latest MoM | Existing canonical target |
+|---|---:|---:|---:|---|
+| protein gummies | 6,600 | +85.2% | +23.5% | / (brand/product discovery); /blog/protein-gummies-for-adults (education) |
+| sugar free candy | 18,100 | +22.2% | +22.2% | /blog/category/healthy-candy (broad discovery); /blog/sugar-free-gummies-vs-no-added-sugar (label education) |
+| fiber gummies | 27,100 | +50.0% | 0.0% | /blog/fiber-gummies-for-adults-guide |
+| energy gummies | 3,600 | +53.8% | +53.8% | /blog/caffeine-gummies-vs-energy-drinks |
+| high fiber snacks | 27,100 | +80.0% | -18.2% | /guides/protein-and-fiber-snacks |
+| high protein low sugar snacks | 2,400 | +51.7% | +25.7% | /blog/high-protein-snacks-to-buy |
+| fiber candy | 590 | +233.3% | +49.3% | /blog/fiber-gummies-for-adults-guide (supporting terminology only) |
+
+Creatine gummies (60,500 volume, +22.7% trend) is an adjacent category, not a Velq product target. Protein gummies is the strongest directly relevant confirmed SERP opportunity; energy gummies requires its own SERP analysis before a competition rating is assigned. Authority classifications were inferred from ranking pages, not measured Authority Scores.
+
+Prefer updating existing canonical content and contextual links over creating near-duplicate commercial pages. Do not advertise purchase availability, final sugar claims, pricing or clinical benefits before verification. Track organic query/page impressions and server-confirmed waitlist signups after release; no ranking gains are guaranteed.
