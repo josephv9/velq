@@ -12,7 +12,7 @@ Planned format: ten individual packets per larger pack, ten strawberry gummies p
 
 - Protein: 20 g per packet.
 - Prebiotic fiber: 10 g per packet.
-- Caffeine: 80 mg per packet.
+- Caffeine: 80 mg per entire 10-gummy packet, not 175 mg. L-theanine is a separate ingredient.
 - L-theanine: 200 mg per packet.
 - Total sugar: 0 g per packet.
 
