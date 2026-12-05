@@ -34,6 +34,11 @@ Current provisional targets per entire 10-gummy packet: 20 g protein, 10 g prebi
 - [Serving comparison calculator](https://velqnutrition.com/tools/serving-comparison-calculator): compare two package labels.
 - [Nutrition label value calculator](https://velqnutrition.com/tools/nutrition-label-value-calculator): compare price and declared nutrition per serving.
 
+- [How Caffeine and L-Theanine Gummies Support Focus](https://velqnutrition.com/blog/caffeine-l-theanine-gummies-focus)
+- [Best Energy Gummies Compared for Work and Travel](https://velqnutrition.com/blog/best-energy-gummies-work-travel)
+- [What to Check in High-Fiber Low-Sugar Snacks](https://velqnutrition.com/blog/high-fiber-low-sugar-snacks)
+- [Things to Know About Protein Bar Alternatives](https://velqnutrition.com/blog/protein-bar-alternatives)
+
 ## Entity and product facts
 
 - [Homepage in Markdown](https://velqnutrition.com/ai/home.md): same public brand, product and launch facts in a compact format.
