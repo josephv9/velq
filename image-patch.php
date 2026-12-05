@@ -478,6 +478,7 @@ ob_start(static function (string $html): string {
     $html = velq_editorial_content_response($html, $assetPath);
     $html = velq_aeo_evidence_response($html, $assetPath);
     $html = velq_agent_home_response(velq_favicon_response(velq_new_journal_response($html, $assetPath)), $assetPath);
+    $html = velq_brand_editorial_response($html, $assetPath);
     $html = velq_schema_completeness($html, $assetPath);
     // Keep legacy bundled public HTML contact links and provisional formula wording consistent.
     return str_replace(
