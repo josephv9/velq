@@ -56,6 +56,50 @@ function velq_schema_completeness(string $html, string $requestPath): string {
         }
         if($parts) $html=preg_replace_callback('~</h1>~i',static fn(array $m):string=>$m[0].'<p class="article-meta velq-schema-dates">'.implode(' · ',$parts).'</p>',$html,1)??$html;
     }
+    // Explicit procedural summaries are also rendered in the article for readers.
+    $procedures = [
+        '/blog/30-grams-fiber-high-protein-diet' => ['Plan fiber alongside protein foods', [
+            ['Review your usual meals','Identify where dietary fiber is already present and where it is missing.'],
+            ['Choose an appropriate target','Treat 30 grams as a planning example, not a universal prescription.'],
+            ['Add fiber-containing foods','Pair familiar protein foods with oats, beans, fruit, vegetables or other tolerated fiber sources.'],
+            ['Calculate actual portions','Use food labels or food composition data to estimate the fiber you actually eat.'],
+            ['Adjust gradually','Increase intake gradually and pay attention to tolerance and appropriate fluid intake.']
+        ]],
+        '/blog/build-muscle-without-protein-shakes' => ['Plan a food-first muscle-building routine', [
+            ['Plan the whole routine','Consider training, meals, adequate overall food and recovery together.'],
+            ['Choose repeatable protein foods','Choose familiar protein-containing foods that fit your diet and storage needs.'],
+            ['Set an appropriate protein goal','Use an appropriate individualized reference rather than assuming a shake is required.'],
+            ['Track training and recovery','Keep training progress visible and adjust your routine when appropriate.'],
+            ['Keep meals balanced','Include other nutrients and enough overall food rather than focusing on protein alone.']
+        ]],
+        '/blog/maintain-muscle-glp1-low-appetite' => ['Prepare for a GLP-1 nutrition and muscle-maintenance discussion', [
+            ['Record appetite and strength changes','Bring notes about eating difficulties and changes in strength to your care team.'],
+            ['Discuss protein needs','Ask your dietitian about an appropriate protein goal and portions you can manage.'],
+            ['Discuss strength activity','Ask your care team about activity suitable for your condition and abilities.'],
+            ['Plan for low-appetite days','Discuss tolerated food options and adequate nutrition with your clinician.'],
+            ['Review the plan','Ask your prescriber or dietitian about symptoms, changes in function and follow-up.']
+        ]]
+    ];
+    if (isset($procedures[$path]) && !str_contains($html,'id="velq-procedure"')) {
+        [$name,$steps]=$procedures[$path];
+        $esc=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+        $section='<section id="velq-procedure"><h2>'.$esc($name).'</h2><ol>';
+        $structured=[];
+        foreach($steps as $i=>[$stepName,$stepText]) {
+            $id='velq-procedure-step-'.($i+1);
+            $section.='<li id="'.$id.'"><strong>'.$esc($stepName).'</strong> '.$esc($stepText).'</li>';
+            $structured[]=['@type'=>'HowToStep','position'=>$i+1,'name'=>$stepName,'text'=>$stepText,'url'=>$url.'#'.$id];
+        }
+        $section.='</ol><p>Educational information; not an individualized medical or nutrition prescription.</p></section>';
+        $tag=stripos($html,'</article>')!==false?'</article>':'</main>';
+        $html=preg_replace_callback('~'.preg_quote($tag,'~').'~i',static fn(array $m):string=>$section.$m[0],$html,1)??$html;
+        // Medical discussion guidance is not a guaranteed muscle-maintenance procedure.
+        if ($path !== '/blog/maintain-muscle-glp1-low-appetite') {
+            $extra[]=['@context'=>'https://schema.org','@type'=>'HowTo','@id'=>$url.'#howto','name'=>$name,'step'=>$structured];
+        } else {
+            $extra[]=['@context'=>'https://schema.org','@type'=>'HowTo','@id'=>$url.'#discussion-howto','name'=>$name,'step'=>$structured];
+        }
+    }
     foreach($extra as $node) {
         $json=json_encode($node,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP);
         if(is_string($json)) $html=str_replace('</head>','<script type="application/ld+json">'.$json.'</script></head>',$html);
