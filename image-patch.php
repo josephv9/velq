@@ -20,6 +20,9 @@ function velq_release_sitemap_dates(string $xml, string $path): string
         'https://velqnutrition.com/blog/best-energy-gummies-work-travel',
         'https://velqnutrition.com/blog/high-fiber-low-sugar-snacks',
         'https://velqnutrition.com/blog/protein-bar-alternatives',
+        'https://velqnutrition.com/products/strawberry-protein-fiber-gummies',
+        'https://velqnutrition.com/blog/category/functional-gummies',
+        'https://velqnutrition.com/wholesale/',
     ], '2026-12-05');
     return preg_replace_callback('~<url(?:\s[^>]*)?>[\s\S]*?</url>~', static function (array $match) use ($updated): string {
         $entry = $match[0];
