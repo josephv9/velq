@@ -115,3 +115,37 @@ function velq_schema_completeness(string $html, string $requestPath): string {
     }
     return $html;
 }
+
+
+/** Brand attribution in visible content, without rewriting informational search intent. */
+function velq_brand_editorial_response(string $html, string $requestPath): string {
+    $path = rtrim(preg_replace('~/index\.html$~', '', parse_url($requestPath, PHP_URL_PATH) ?: '') ?? '', '/');
+    if (!preg_match('~^/(?:blog|guides|research|tools)(?:/|$)|^/compare$~', $path)
+        || stripos($html, '</main>') === false || stripos($html, '</head>') === false
+        || str_contains($html, 'id="velq-brand-context"')) return $html;
+    $hub = in_array($path, ['/blog','/guides','/research'], true) || str_starts_with($path, '/blog/category/');
+    if ($hub) {
+        $html = preg_replace_callback('~(<h1\b[^>]*>)(.*?)(</h1>)~is', static function(array $m): string {
+            return preg_match('~\bVelq\b~i', strip_tags($m[2])) ? $m[0] : $m[1].$m[2].' <span class="velq-heading-brand">| Velq</span>'.$m[3];
+        }, $html, 1) ?? $html;
+    }
+    if ($path === '/blog/editorial-policy') {
+        $heading = 'Velq Editorial standards';
+        $body = 'Learn how Velq Nutrition LLC prepares educational content, distinguishes evidence from product claims, and handles corrections.';
+    } elseif ($hub) {
+        $heading = 'Explore the Velq Journal and nutrition resources';
+        $body = 'Velq publishes practical guides to help readers compare nutrition labels, understand ingredients and evaluate snack formats. Browse the <a href="/blog">Velq Journal</a> and <a href="/guides">nutrition guides</a>.';
+    } elseif (str_starts_with($path, '/tools/') || $path === '/compare') {
+        $heading = 'How to use Velq comparison resources';
+        $body = 'Velq provides educational comparison tools to help readers evaluate the actual serving and documented label values. These tools do not establish product superiority or provide individualized medical advice.';
+    } elseif (str_contains($path, 'glp1') || str_contains($path, 'glp-1')) {
+        $heading = 'About this Velq nutrition resource';
+        $body = 'Velq Editorial publishes general nutrition education, not personalized medical advice. These resources do not establish the suitability of any Velq product during GLP-1 treatment. Discuss your needs with your care team.';
+    } else {
+        $heading = 'About this Velq nutrition guide';
+        $body = 'Velq Editorial publishes educational resources on nutrition, ingredients and label comparisons. Read the <a href="/blog/editorial-policy">Velq editorial standards</a> for our approach to sourcing and corrections.';
+    }
+    // One meaningful section per page, with visible brand attribution and no keyword quotas.
+    $section = '<section class="growth-related" id="velq-brand-context"><h2>'.$heading.'</h2><p>'.$body.'</p></section>';
+    return preg_replace_callback('~</main>~i', static fn(array $m): string => $section.$m[0], $html, 1) ?? $html;
+}
