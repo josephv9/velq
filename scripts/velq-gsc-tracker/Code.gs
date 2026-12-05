@@ -6,6 +6,7 @@ function onOpen(){
  SpreadsheetApp.getUi().createMenu('VELQ SEO')
  .addItem('Refresh Search Console + GA4','refreshVelqReport')
  .addItem('Refresh GA4 only','refreshVelqGA4')
+ .addItem('Refresh AI referrals','refreshVelqAIReferrals')
  .addItem('Inspect Google indexing','refreshVelqIndexing')
  .addItem('Set up daily refresh','setupVelqTracker').addToUi();
 }
@@ -107,13 +108,15 @@ function refreshVelqGSC(){
 const VELQ_MEASUREMENT_ID = 'G-F93RK1P0H5';
 
 function refreshVelqReport(){
-  const gscResult=refreshVelqGSC();
+  let gscResult='Search Console not refreshed';
+  try{gscResult=refreshVelqGSC();}catch(e){/* Independent GA4 and indexing refreshes still run. */}
   try{refreshVelqGA4();}
   catch(e){
     const setup=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Setup');
     if(setup)setup.getRange('B31').setValue('GA4 needs setup: '+String(e.message||e).slice(0,180));
     // Search Console collection should keep working even if GA4 permission fails.
   }
+  try{refreshVelqAIReferrals();}catch(e){/* AI Referrals tab records error; preserve other reports. */}
   try{refreshVelqIndexing();}
   catch(e){
     const setup=SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Setup');
@@ -267,6 +270,80 @@ function refreshVelqIndexing(){
     }
   }
   fill(ss,'Indexing',results,7);
-  ss.getSheetByName('Setup').getRange('B14').setValue('Inspected '+results.length+' pages '+Utilities.formatDate(checked,TZ,'yyyy-MM-dd HH:mm'));
+  ss.getSheetByName('Setup').getRange('B32').setValue('Inspected '+results.length+' pages '+Utilities.formatDate(checked,TZ,'yyyy-MM-dd HH:mm'));
   return results.map(r=>r[1]);
+}
+
+
+// AI assistant referral reporting using the same read-only Google APIs.
+// Counts observable session-source referrals, not all AI answers or visibility.
+function velqAIPlatform(source){
+  const s=String(source||'').toLowerCase().trim().replace(/^https?:\/\//,'').split(/[\/?#]/)[0];
+  if(/^(?:www\.)?chatgpt\.com$|^chat\.openai\.com$/.test(s))return 'ChatGPT';
+  if(/(^|\.)perplexity\.ai$/.test(s))return 'Perplexity';
+  if(/(^|\.)claude\.ai$/.test(s))return 'Claude';
+  if(/(^|\.)gemini\.google\.com$/.test(s))return 'Gemini';
+  if(/(^|\.)copilot\.microsoft\.com$/.test(s))return 'Copilot';
+  if(/(^|\.)you\.com$/.test(s))return 'You.com';
+  return '';
+}
+function velqAIReferralRows(propertyId,start,end,eventOnly){
+  const host={filter:{fieldName:'hostName',stringFilter:{matchType:'FULL_REGEXP',value:'^(www\\.)?velqnutrition\\.com$',caseSensitive:false}}};
+  const body={dateRanges:[{startDate:start,endDate:end}],
+    dimensions:[{name:'sessionSource'},{name:'hostName'}],
+    metrics:[{name:eventOnly?'eventCount':'sessions'}],limit:'10000',
+    dimensionFilter:host};
+  if(eventOnly){
+    body.dimensions.push({name:'eventName'});
+    body.dimensionFilter={andGroup:{expressions:[host,{filter:{fieldName:'eventName',inListFilter:{values:['generate_lead','purchase'],caseSensitive:true}}}]}};
+  }
+  const result=velqApi('https://analyticsdata.googleapis.com/v1beta/properties/'+propertyId+':runReport',body);
+  if(Number(result.rowCount||0)>(result.rows||[]).length)throw Error('AI referral report truncated; reduce the reporting window.');
+  return result.rows||[];
+}
+function velqAIReferralTotals(id,start,end){
+  const platforms=['ChatGPT','Perplexity','Claude','Gemini','Copilot','You.com'];
+  const totals=Object.fromEntries(platforms.map(p=>[p,{sessions:0,leads:0,purchases:0}]));
+  for(const r of velqAIReferralRows(id,start,end,false)){
+    const p=velqAIPlatform(r.dimensionValues?.[0]?.value);
+    if(p)totals[p].sessions+=Number(r.metricValues?.[0]?.value||0);
+  }
+  for(const r of velqAIReferralRows(id,start,end,true)){
+    const p=velqAIPlatform(r.dimensionValues?.[0]?.value),event=r.dimensionValues?.[2]?.value;
+    if(p&&event==='generate_lead')totals[p].leads+=Number(r.metricValues?.[0]?.value||0);
+    if(p&&event==='purchase')totals[p].purchases+=Number(r.metricValues?.[0]?.value||0);
+  }
+  return totals;
+}
+function refreshVelqAIReferrals(){
+  const ss=SpreadsheetApp.getActiveSpreadsheet();
+  let sh=ss.getSheetByName('AI Referrals');
+  if(!sh)sh=ss.insertSheet('AI Referrals');
+  sh.getRange('A1').setValue('VELQ | OBSERVABLE AI REFERRALS');
+  sh.getRange('A3').setValue('Status');
+  sh.getRange('B3').setValue('Refreshing…');
+  sh.getRange('A5:G5').setValues([['Assistant','Sessions (28d)','Lead events (28d)','Purchase events (28d)','Previous sessions','Previous lead events','Previous purchase events']]);
+  sh.getRange('A5:G5').setFontWeight('bold').setBackground('#20382c').setFontColor('#ffffff');
+  sh.setFrozenRows(5);
+  sh.setColumnWidth(1,155);sh.setColumnWidths(2,6,145);
+  try{
+    const id=velqGA4Property(),end=Utilities.formatDate(new Date(Date.now()-3*86400000),TZ,'yyyy-MM-dd');
+    const start=dateShift(end,-27),pe=dateShift(start,-1),ps=dateShift(pe,-27);
+    const now=velqAIReferralTotals(id,start,end),prev=velqAIReferralTotals(id,ps,pe);
+    const rows=Object.keys(now).map(p=>[p,now[p].sessions,now[p].leads,now[p].purchases,prev[p].sessions,prev[p].leads,prev[p].purchases]);
+    rows.push(['Total',...Array.from({length:6},(_,i)=>rows.reduce((sum,r)=>sum+r[i+1],0))]);
+    sh.getRange('A6:G12').setValues(rows);
+    sh.getRange('A12:G12').setFontWeight('bold');
+    sh.getRange('A2').setValue(start+' to '+end+' | comparison '+ps+' to '+pe);
+    sh.getRange('B3').setValue('Connected — GA4 property '+id);
+    sh.getRange('A14').setValue('Last refresh');sh.getRange('B14').setValue(new Date());
+    sh.getRange('A16').setValue('Lead events are generate_lead event counts, not unique people. Purchase events are only those recorded on the website host.');
+    sh.getRange('A17').setValue('Google AI Overviews/AI Mode, unattributed visits and assistants that hide referrers are not identifiable here.');
+    sh.getRange('A18').setValue('Sources use known referrer domains. Totals may miss aliases; no AI answer visibility is inferred.');
+    return 'AI referrals updated through '+end;
+  }catch(e){
+    sh.getRange('B3').setValue('ERROR — '+String(e.message||e).slice(0,220));
+    sh.getRange('A19').setValue('Any existing values are from the last successful refresh, not a new zero-traffic observation.');
+    throw e;
+  }
 }
