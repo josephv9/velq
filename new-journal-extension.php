@@ -5,6 +5,7 @@ declare(strict_types=1);
 function velq_new_journal_response(string $html, string $requestPath): string {
     $path = rtrim(preg_replace('~/index\\.html$~', '', $requestPath) ?? $requestPath, '/');
     $articles = [
+        '/blog/portable-protein-snacks-glp1-low-appetite' => 'Portable Protein Snacks for Low-Appetite GLP-1 Days',
         '/blog/caffeine-l-theanine-gummies-focus' => 'How Caffeine and L-Theanine Gummies Support Focus',
         '/blog/best-energy-gummies-work-travel' => 'Best Energy Gummies Compared for Work and Travel',
         '/blog/high-fiber-low-sugar-snacks' => 'What to Check in High-Fiber Low-Sugar Snacks',
@@ -24,6 +25,9 @@ function velq_new_journal_response(string $html, string $requestPath): string {
     $targets = [
         '/blog' => array_keys($articles),
         '/blog/category/protein' => ['/blog/high-protein-snacks-to-buy','/blog/protein-bar-alternatives'],
+        '/blog/category/glp-1' => ['/blog/portable-protein-snacks-glp1-low-appetite'],
+        '/blog/glp1-protein-snacks-without-shakes' => ['/blog/portable-protein-snacks-glp1-low-appetite'],
+        '/blog/what-to-eat-glp1-not-hungry' => ['/blog/portable-protein-snacks-glp1-low-appetite'],
         '/blog/category/fiber' => ['/blog/high-fiber-low-sugar-snacks'],
         '/blog/category/energy' => ['/blog/caffeine-l-theanine-gummies-focus','/blog/best-energy-gummies-work-travel'],
         '/blog/caffeine-l-theanine-vs-caffeine' => ['/blog/caffeine-l-theanine-gummies-focus','/blog/best-energy-gummies-work-travel'],
