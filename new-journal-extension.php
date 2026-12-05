@@ -5,6 +5,10 @@ declare(strict_types=1);
 function velq_new_journal_response(string $html, string $requestPath): string {
     $path = rtrim(preg_replace('~/index\\.html$~', '', $requestPath) ?? $requestPath, '/');
     $articles = [
+        '/blog/caffeine-l-theanine-gummies-focus' => 'How Caffeine and L-Theanine Gummies Support Focus',
+        '/blog/best-energy-gummies-work-travel' => 'Best Energy Gummies Compared for Work and Travel',
+        '/blog/high-fiber-low-sugar-snacks' => 'What to Check in High-Fiber Low-Sugar Snacks',
+        '/blog/protein-bar-alternatives' => 'Things to Know About Protein Bar Alternatives',
         '/blog/sugar-free-gummies-vs-no-added-sugar' => 'Sugar-free gummies vs. no added sugar: how to read the label',
         '/blog/high-protein-snacks-to-buy' => 'High-protein snacks to buy: compare six everyday formats',
     ];
@@ -19,7 +23,12 @@ function velq_new_journal_response(string $html, string $requestPath): string {
     if (stripos($html, '<html') === false || stripos($html, '</main>') === false || str_contains($html, 'id="velq-new-journal-guides"')) return $html;
     $targets = [
         '/blog' => array_keys($articles),
-        '/blog/category/protein' => ['/blog/high-protein-snacks-to-buy'],
+        '/blog/category/protein' => ['/blog/high-protein-snacks-to-buy','/blog/protein-bar-alternatives'],
+        '/blog/category/fiber' => ['/blog/high-fiber-low-sugar-snacks'],
+        '/blog/category/energy' => ['/blog/caffeine-l-theanine-gummies-focus','/blog/best-energy-gummies-work-travel'],
+        '/blog/caffeine-l-theanine-vs-caffeine' => ['/blog/caffeine-l-theanine-gummies-focus','/blog/best-energy-gummies-work-travel'],
+        '/blog/protein-gummies-vs-protein-bars' => ['/blog/protein-bar-alternatives'],
+        '/blog/high-protein-high-fiber-snacks-no-refrigeration' => ['/blog/high-fiber-low-sugar-snacks','/blog/protein-bar-alternatives'],
         '/blog/category/functional-gummies' => ['/blog/sugar-free-gummies-vs-no-added-sugar'],
         '/blog/protein-gummies-for-adults' => ['/blog/high-protein-snacks-to-buy'],
         '/blog/protein-and-fiber-gummies-buying-guide' => ['/blog/sugar-free-gummies-vs-no-added-sugar','/blog/high-protein-snacks-to-buy'],
