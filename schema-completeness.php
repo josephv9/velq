@@ -3,9 +3,9 @@ declare(strict_types=1);
 // Enrich only actual public content; never infer original publication dates or ratings.
 function velq_schema_completeness(string $html, string $requestPath): string {
     $path = rtrim(preg_replace('~/index\.html$~', '', parse_url($requestPath, PHP_URL_PATH) ?: '') ?? '', '/');
-    if (!preg_match('~^/(?:blog|guides)/~', $path) || stripos($html, '</head>') === false || stripos($html, '</main>') === false) return $html;
+    if (!preg_match('~^/(?:blog|guides|research)/~', $path) || stripos($html, '</head>') === false || stripos($html, '</main>') === false) return $html;
     $url = 'https://velqnutrition.com' . $path;
-    $author = ['@type'=>'Organization','name'=>'Velq Editorial','url'=>'https://velqnutrition.com/blog/editorial-policy'];
+    $author = ['@type'=>'Organization','name'=>'Velq Editorial','url'=>'https://velqnutrition.com/blog/editorial-policy#velq-editorial-profile'];
     $publisher = ['@type'=>'Organization','name'=>'Velq Nutrition LLC','url'=>'https://velqnutrition.com/','logo'=>['@type'=>'ImageObject','url'=>'https://velqnutrition.com/apple-touch-icon.png']];
     $clean = static fn(string $s): string => trim(html_entity_decode(strip_tags($s), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     preg_match('~<h1\b[^>]*>(.*?)</h1>~is', $html, $heading);
@@ -35,6 +35,15 @@ function velq_schema_completeness(string $html, string $requestPath): string {
         return is_string($json)?$m[1].$json.$m[3]:$m[0];
     },$html)??$html;
     $extra=[];
+    // Link the existing institutional byline; do not invent individual credentials.
+    if (!str_contains($html, 'id="velq-author-profile"')) {
+        $byline = '<p id="velq-author-profile" class="article-meta">Editorial information: <a href="/blog/editorial-policy#velq-editorial-profile">Velq Editorial — authorship, sourcing and review standards</a>.</p>';
+        $html = preg_replace_callback('~</h1>~i', static fn(array $m): string => $m[0].$byline, $html, 1) ?? $html;
+    }
+    if ($policy && !str_contains($html, 'id="velq-editorial-profile"')) {
+        $profile = '<section id="velq-editorial-profile"><h2>About Velq Editorial</h2><p>Velq Editorial is the institutional editorial byline of Velq Nutrition LLC. Our Journal publishes educational nutrition and label-reading content. We distinguish manufacturer statements, illustrative calculations and published research from independently verified findings. This byline does not imply a registered dietitian, physician or independent clinical reviewer authored the article. See the sourcing and correction standards on this page.</p><p>For editorial corrections, contact <a href="mailto:hello@velqnutrition.com">hello@velqnutrition.com</a>.</p></section>';
+        $html = preg_replace_callback('~</main>~i', static fn(array $m): string => $profile.$m[0], $html, 1) ?? $html;
+    }
     if ($collection) {
         preg_match('~<main\b[^>]*>(.*?)</main>~is',$html,$main);
         preg_match_all('~href=["\x27](/blog/[^"\x27?#]+)["\x27]~i',$main[1]??'', $links);
