@@ -10,6 +10,27 @@ require_once __DIR__ . '/bag-wordmark.php';
 require_once __DIR__ . '/brand-colors.php';
 require_once __DIR__ . '/seo-growth-extension.php';
 
+function velq_release_sitemap_dates(string $xml, string $path): string
+{
+    if ($path !== '/sitemap.xml' || strpos($xml, '</urlset>') === false) return $xml;
+    $updated = array_fill_keys([
+        'https://velqnutrition.com/media',
+        'https://velqnutrition.com/blog/protein-gummies-with-fiber-comparison',
+        'https://velqnutrition.com/blog/caffeine-l-theanine-gummies-focus',
+        'https://velqnutrition.com/blog/best-energy-gummies-work-travel',
+        'https://velqnutrition.com/blog/high-fiber-low-sugar-snacks',
+        'https://velqnutrition.com/blog/protein-bar-alternatives',
+    ], '2026-12-05');
+    return preg_replace_callback('~<url(?:\s[^>]*)?>[\s\S]*?</url>~', static function (array $match) use ($updated): string {
+        $entry = $match[0];
+        if (!preg_match('~<loc>\s*([^<]+?)\s*</loc>~', $entry, $loc)) return $entry;
+        $url = trim($loc[1]);
+        if (!isset($updated[$url])) return $entry;
+        $entry = preg_replace('~\s*<lastmod>[^<]*</lastmod>~', '', $entry) ?? $entry;
+        return preg_replace('~</loc>~', '</loc><lastmod>' . $updated[$url] . '</lastmod>', $entry, 1) ?? $entry;
+    }, $xml) ?? $xml;
+}
+
 ob_start(static function (string $html): string {
     // The packed analytics-config.js still contains an obsolete GA4 stream ID.
     // Correct only this script response, before the deferred /analytics.js reads
@@ -36,7 +57,7 @@ ob_start(static function (string $html): string {
     }
     if (substr($assetPath, -4) === '.css') $html = velq_brand_red_css($html);
     if (stripos($html, '<html') === false) {
-        return velq_discovery_response(velq_growth_response($html, $assetPath), $assetPath);
+        return velq_release_sitemap_dates(velq_discovery_response(velq_growth_response($html, $assetPath), $assetPath), $assetPath);
     }
 
     // Remove the Compare labels tab from both header navigation variants.
