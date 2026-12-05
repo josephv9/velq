@@ -64,8 +64,8 @@ php_value auto_prepend_file image-patch.php
 
   # Canonical standalone Journal articles; approved standalone routes.
   RewriteCond %{THE_REQUEST} "\s/+[^?\s]+/(?:index\.html)?(?:[?\s])" [NC]
-  RewriteRule ^blog/(sugar-free-gummies-vs-no-added-sugar|high-protein-snacks-to-buy|caffeine-l-theanine-gummies-focus|best-energy-gummies-work-travel|high-fiber-low-sugar-snacks|protein-bar-alternatives)/(?:index\.html)?$ /blog/$1 [R=301,L,NE]
-  RewriteRule ^blog/(sugar-free-gummies-vs-no-added-sugar|high-protein-snacks-to-buy|caffeine-l-theanine-gummies-focus|best-energy-gummies-work-travel|high-fiber-low-sugar-snacks|protein-bar-alternatives)$ blog/$1/index.html [END]
+  RewriteRule ^blog/(sugar-free-gummies-vs-no-added-sugar|high-protein-snacks-to-buy|caffeine-l-theanine-gummies-focus|best-energy-gummies-work-travel|high-fiber-low-sugar-snacks|protein-bar-alternatives|portable-protein-snacks-glp1-low-appetite)/(?:index\.html)?$ /blog/$1 [R=301,L,NE]
+  RewriteRule ^blog/(sugar-free-gummies-vs-no-added-sugar|high-protein-snacks-to-buy|caffeine-l-theanine-gummies-focus|best-energy-gummies-work-travel|high-fiber-low-sugar-snacks|protein-bar-alternatives|portable-protein-snacks-glp1-low-appetite)$ blog/$1/index.html [END]
 
   # Canonical static category hubs.
   RewriteRule ^blog/category/(healthy-candy|pre-workout|functional-gummies|weight-management)(?:/|/index\.html)$ /blog/category/$1 [R=301,L,NE]
