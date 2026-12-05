@@ -122,13 +122,14 @@ function velq_brand_editorial_response(string $html, string $requestPath): strin
     $path = rtrim(preg_replace('~/index\.html$~', '', parse_url($requestPath, PHP_URL_PATH) ?: '') ?? '', '/');
     if (!preg_match('~^/(?:blog|guides|research|tools)(?:/|$)|^/compare$~', $path)
         || stripos($html, '</main>') === false || stripos($html, '</head>') === false
-        || str_contains($html, 'id="velq-brand-context"')) return $html;
+        ) return $html;
     $hub = in_array($path, ['/blog','/guides','/research'], true) || str_starts_with($path, '/blog/category/');
-    if ($hub) {
+    {
         $html = preg_replace_callback('~(<h1\b[^>]*>)(.*?)(</h1>)~is', static function(array $m): string {
             return preg_match('~\bVelq\b~i', strip_tags($m[2])) ? $m[0] : $m[1].$m[2].' <span class="velq-heading-brand">| Velq</span>'.$m[3];
         }, $html, 1) ?? $html;
     }
+    if (str_contains($html, 'id="velq-brand-context"')) return $html;
     if ($path === '/blog/editorial-policy') {
         $heading = 'Velq Editorial standards';
         $body = 'Learn how Velq Nutrition LLC prepares educational content, distinguishes evidence from product claims, and handles corrections.';
