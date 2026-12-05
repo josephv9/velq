@@ -25,9 +25,9 @@ function velq_home_cover(string $html, string $path): string {
     if ($path !== '/' || strpos($html, 'aria-labelledby="hero-title"') === false) return $html;
     $html = preg_replace('~<header class="header">.*?</header>~s',
         '<header class="header"><button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a href="/" class="wordmark" aria-label="Velq home"><img class="velq-rounded-logo" src="/assets/velq-rounded-wordmark-black.png?v=20261020" alt="Velq" width="1652" height="799"></a><a class="button nav-signup" href="#waitlist" data-waitlist-cta="header">Join waitlist</a></header>', $html, 1) ?? $html;
-    $artwork = 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173';
+    $artwork = 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/d3ef23e7cd30_ea07ba46-057d-481d-9a2f-74c7697b3dd7_1.jpg?v=1796438425';
     // Use a sharpened, higher-pixel-count version of the same approved artwork on desktop only.
-    $desktopArtwork = '/assets/velq-sunset-ride-desktop-20261201.webp';
+    $desktopArtwork = $artwork;
     $desktopMedia = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
     $hero = '<section id="home-cover" class="hero lifestyle-cover velq-approved-cover" aria-labelledby="hero-title">'
         . '<div class="cover-photo">'
@@ -37,7 +37,7 @@ function velq_home_cover(string $html, string $path): string {
         . '<a class="cover-home" href="/" aria-label="Velq home"><img class="velq-bag-logo" src="/assets/velq-bag-wordmark-20261031.svg" alt="Velq" width="455" height="230"></a>'
         . '<a class="cover-bag" href="#waitlist" data-waitlist-cta="header" aria-label="Get early access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l2 14H3L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></a>'
         . '</nav>'
-        . '<div class="cover-image-window"><picture><source media="'.$desktopMedia.'" type="image/webp" srcset="'.$desktopArtwork.'"><img class="approved-cover-art" src="'.$artwork.'" width="1122" height="1402" alt="Woman in a red top next to a cream bicycle at sunset holding a Velq strawberry protein, fiber and energy gummies packet" fetchpriority="high" decoding="async"></picture></div>'
+        . '<div class="cover-image-window"><picture><source media="'.$desktopMedia.'" type="image/jpeg" srcset="'.$desktopArtwork.'"><img class="approved-cover-art" src="'.$artwork.'" width="1122" height="1402" alt="Woman in black sunglasses tasting a red strawberry gummy while holding a Velq protein, fiber and energy gummies 10-pack pouch on a city street" fetchpriority="high" decoding="async"></picture></div>'
         . '</div>'
         . '<div class="cover-conversion" id="waitlist">'
         . '<p class="cover-kicker">STRAWBERRY · COMING SOON</p>'
@@ -76,7 +76,7 @@ function velq_home_cover(string $html, string $path): string {
     }
     $html = str_replace('<body>', '<body class="velq-cover-home">', $html);
     $html = preg_replace('~<link\b[^>]*data-velq-responsive-preload[^>]*>~i', '', $html) ?? $html;
-    $preload = '<link data-velq-responsive-preload rel="preload" as="image" href="'.$desktopArtwork.'" type="image/webp" media="'.$desktopMedia.'" fetchpriority="high">'
+    $preload = '<link data-velq-responsive-preload rel="preload" as="image" href="'.$desktopArtwork.'" type="image/jpeg" media="'.$desktopMedia.'" fetchpriority="high">'
         . '<link data-velq-responsive-preload rel="preload" as="image" href="'.$artwork.'" media="not all and '.$desktopMedia.'" fetchpriority="high">';
     return str_replace('</head>', '<link rel="stylesheet" href="/assets/velq-home-cover.css?v=20261123-clean-cover">'.$preload.'<link rel="stylesheet" href="/assets/velq-cover-layout-20261123-clean.css?v=20261125-desktop-full-bleed"><script defer src="/assets/velq-mobile-signup-placement.js?v=20261123-mobile-signup-banner"></script></head>', $html);
 }
