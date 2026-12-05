@@ -39,6 +39,8 @@ Current provisional targets per entire 10-gummy packet: 20 g protein, 10 g prebi
 - [What to Check in High-Fiber Low-Sugar Snacks](https://velqnutrition.com/blog/high-fiber-low-sugar-snacks)
 - [Things to Know About Protein Bar Alternatives](https://velqnutrition.com/blog/protein-bar-alternatives)
 
+- [Portable Protein Snacks for Low-Appetite GLP-1 Days](https://velqnutrition.com/blog/portable-protein-snacks-glp1-low-appetite)
+
 ## Entity and product facts
 
 - [Homepage in Markdown](https://velqnutrition.com/ai/home.md): same public brand, product and launch facts in a compact format.
