@@ -135,7 +135,7 @@ function velq_compact_product_section(string $html): string {
     $section = <<<'HTML'
 <section class="products section velq-compact-product" id="products" aria-labelledby="products-title">
   <h2 id="products-title">Four essentials.<br>One simple routine.</h2>
-  <a class="velq-compact-image" href="/products/strawberry-protein-fiber-gummies" data-product-detail-cta="product-image" aria-label="View Velq strawberry gummy details"><img src="https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-daily-upgrade-correct-product-20261123.jpg?v=1795475288" alt="Velq strawberry protein, fiber and energy gummies 10-pack pouch and single packet with strawberries and red gummy bears" width="1254" height="1254" loading="lazy" decoding="async"></a>
+  <a class="velq-compact-image" href="/products/strawberry-protein-fiber-gummies" data-product-detail-cta="product-image" aria-label="View Velq strawberry gummy details"><img src="/assets/velq-strawberry-product-white-20261204.jpg" alt="Velq strawberry protein, fiber and energy gummies 10-pack pouch, single packet and red gummy bears on a white background" width="1254" height="1254" loading="lazy" decoding="async"></a>
   <p class="velq-compact-flavor">Strawberry · 0g sugar (preview)</p>
   <p class="velq-compact-size">10 individually wrapped packets per box</p>
   <a class="velq-compact-cta" href="#waitlist" data-waitlist-cta="home" data-interest="strawberry">GET EARLY ACCESS</a>
