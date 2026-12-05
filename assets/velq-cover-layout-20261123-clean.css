@@ -237,3 +237,17 @@ body.velq-cover-home .hero.velq-approved-cover :is(a,button,input):focus-visible
     object-fit:contain!important;object-position:right center!important;
   }
 }
+
+/* Mobile portrait composition — lower face beneath navigation.
+   The original portrait remains unaltered and the pack remains in frame. */
+@media (max-width: 700px) {
+  body.velq-cover-home #home-cover .cover-image-window {
+    background-image: url("https://cdn.shopify.com/s/files/1/0723/8372/5647/files/d3ef23e7cd30_ea07ba46-057d-481d-9a2f-74c7697b3dd7_1.jpg?v=1796438425");
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  body.velq-cover-home #home-cover .cover-image-window img.approved-cover-art {
+    transform: translate3d(0, clamp(20px, 7.5vw, 34px), 0) !important;
+  }
+}
