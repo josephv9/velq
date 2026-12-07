@@ -78,7 +78,7 @@ function velq_home_cover(string $html, string $path): string {
     $html = preg_replace('~<link\b[^>]*data-velq-responsive-preload[^>]*>~i', '', $html) ?? $html;
     $preload = '<link data-velq-responsive-preload rel="preload" as="image" href="'.$desktopArtwork.'" type="image/jpeg" media="'.$desktopMedia.'" fetchpriority="high">'
         . '<link data-velq-responsive-preload rel="preload" as="image" href="'.$artwork.'" media="not all and '.$desktopMedia.'" fetchpriority="high">';
-    return str_replace('</head>', '<link rel="stylesheet" href="/assets/velq-home-cover.css?v=20261123-clean-cover">'.$preload.'<link rel="stylesheet" href="/assets/velq-cover-layout-20261123-clean.css?v=20261207-paint-stable"></head>', $html);
+    return str_replace('</head>', '<link rel="stylesheet" href="/assets/velq-home-cover.css?v=20261123-clean-cover">'.$preload.'<link rel="stylesheet" href="/assets/velq-cover-layout-20261123-clean.css?v=20261207-white-signup"></head>', $html);
 }
 
 /** Single-product layout. Image slots accept ordinary img elements when supplied. */

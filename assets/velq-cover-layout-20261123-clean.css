@@ -290,3 +290,60 @@ body.velq-cover-home .hero.velq-approved-cover :is(a,button,input):focus-visible
     position:absolute;top:100%;left:0;right:0;z-index:3;box-sizing:border-box;
   }
 }
+
+
+/* Mobile waitlist contrast: keep the signup white beneath the red marquee. */
+@media (max-width:700px) {
+  body.velq-cover-home #home-cover.hero.velq-approved-cover {
+    background:#fff!important;
+    color:#111!important;
+  }
+  body.velq-cover-home #home-cover.hero.velq-approved-cover > #waitlist.cover-conversion {
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:28px 6% 32px!important;
+    background:#fff!important;
+    color:#111!important;
+    text-align:center!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  body.velq-cover-home #home-cover > #waitlist .cover-kicker {
+    color:#e4002b!important;
+    text-shadow:none!important;
+  }
+  body.velq-cover-home #home-cover > #waitlist #hero-title {
+    color:#111!important;
+    text-shadow:none!important;
+  }
+  body.velq-cover-home #home-cover > #waitlist .cover-tagline,
+  body.velq-cover-home #home-cover > #waitlist .cover-benefit,
+  body.velq-cover-home #home-cover > #waitlist .cover-no-payment,
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form > label:not(.consent-label),
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form .consent-label,
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form .signup-privacy,
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form .signup-feedback,
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form details,
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form summary,
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form .velq-waitlist-next {
+    color:#333!important;
+    text-shadow:none!important;
+  }
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form input[type=email] {
+    background:#fff!important;
+    color:#111!important;
+    border:1px solid #cfcfcf!important;
+  }
+  body.velq-cover-home #home-cover > #waitlist #waitlist-form .signup-privacy a {
+    color:#e4002b!important;
+  }
+  body.velq-cover-home #home-cover > #waitlist #waitlist-submit {
+    background:#e4002b!important;
+    color:#fff!important;
+    border-color:#e4002b!important;
+  }
+}
