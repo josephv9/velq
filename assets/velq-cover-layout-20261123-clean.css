@@ -251,3 +251,42 @@ body.velq-cover-home .hero.velq-approved-cover :is(a,button,input):focus-visible
     transform: translate3d(0, clamp(20px, 7.5vw, 34px), 0) !important;
   }
 }
+
+
+/* Paint-stable homepage: the single signup form follows the benefit marquee
+   on phones without a deferred DOM-reordering script. */
+@media (max-width:700px) {
+  body.velq-cover-home #home-cover.hero.velq-approved-cover {
+    display:flex!important;flex-direction:column;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;
+  }
+  body.velq-cover-home #home-cover .cover-photo {
+    position:relative!important;inset:auto!important;display:block;
+    flex:0 0 auto;width:100%!important;
+    height:clamp(500px,68svh,590px)!important;
+  }
+  body.velq-cover-home #home-cover > .velq-benefit-marquee {
+    position:relative;flex:0 0 auto;width:100%;z-index:1;
+  }
+  body.velq-cover-home #home-cover > #waitlist.cover-conversion {
+    position:relative!important;inset:auto!important;flex:0 0 auto;
+    width:100%!important;
+  }
+}
+@media (max-width:390px) {
+  body.velq-cover-home #home-cover .cover-photo {
+    height:clamp(480px,66svh,560px)!important;
+  }
+}
+/* Larger screens retain the original photo-overlay signup and full-width
+   marquee, with its space explicitly reserved below the photo. */
+@media (min-width:701px) {
+  body.velq-cover-home #home-cover.hero.velq-approved-cover {
+    overflow:visible!important;
+    margin-bottom:calc(44px + clamp(20.8px,2.86vw,29.9px))!important;
+  }
+  body.velq-cover-home #home-cover > .velq-benefit-marquee {
+    position:absolute;top:100%;left:0;right:0;z-index:3;box-sizing:border-box;
+  }
+}

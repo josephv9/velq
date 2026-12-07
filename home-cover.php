@@ -39,6 +39,7 @@ function velq_home_cover(string $html, string $path): string {
         . '</nav>'
         . '<div class="cover-image-window"><picture><source media="'.$desktopMedia.'" type="image/jpeg" srcset="'.$desktopArtwork.'"><img class="approved-cover-art" src="'.$artwork.'" width="1122" height="1402" alt="Woman in black sunglasses tasting a red strawberry gummy while holding a Velq protein, fiber and energy gummies 10-pack pouch on a city street" fetchpriority="high" decoding="async"></picture></div>'
         . '</div>'
+        . '<div class="velq-benefit-marquee" role="region" aria-label="Formula preview: 20g Protein, 10g Fiber, 80mg Caffeine, 200mg L-Theanine, 0g Sugar." tabindex="0"><div class="velq-benefit-marquee-track" aria-hidden="true"><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar &nbsp; • &nbsp; </span><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar &nbsp; • &nbsp; </span></div></div>'
         . '<div class="cover-conversion" id="waitlist">'
         . '<p class="cover-kicker">STRAWBERRY · COMING SOON</p>'
         . '<h1 id="hero-title">Strawberry Protein + Fiber &amp; Energy Gummies</h1>'
@@ -47,8 +48,7 @@ function velq_home_cover(string $html, string $path): string {
         . '<div class="cover-form-container"><!--VELQ_HERO_FORM--></div>'
         . '<p class="cover-no-payment">Free to join · No payment today · Unsubscribe anytime</p>'
         . '</div>'
-        . '</section>'
-        . '<div class="velq-benefit-marquee" role="region" aria-label="Formula preview: 20g Protein, 10g Fiber, 80mg Caffeine, 200mg L-Theanine, 0g Sugar." tabindex="0"><div class="velq-benefit-marquee-track" aria-hidden="true"><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar &nbsp; • &nbsp; </span><span>Formula preview • 20g Protein • 10g Fiber • 80mg Caffeine • 200mg L-Theanine • 0g Sugar &nbsp; • &nbsp; </span></div></div>';
+        . '</section>';
     // Navigation is overlaid on the approved artwork instead of a white floating panel.
     $html = preg_replace('~<header class="header">.*?</header>~s', '', $html, 1) ?? $html;
     $html = preg_replace_callback('~<section class="hero"[^>]*>.*?</section>~s', static fn(array $match): string => $hero, $html, 1) ?? $html;
@@ -78,7 +78,7 @@ function velq_home_cover(string $html, string $path): string {
     $html = preg_replace('~<link\b[^>]*data-velq-responsive-preload[^>]*>~i', '', $html) ?? $html;
     $preload = '<link data-velq-responsive-preload rel="preload" as="image" href="'.$desktopArtwork.'" type="image/jpeg" media="'.$desktopMedia.'" fetchpriority="high">'
         . '<link data-velq-responsive-preload rel="preload" as="image" href="'.$artwork.'" media="not all and '.$desktopMedia.'" fetchpriority="high">';
-    return str_replace('</head>', '<link rel="stylesheet" href="/assets/velq-home-cover.css?v=20261123-clean-cover">'.$preload.'<link rel="stylesheet" href="/assets/velq-cover-layout-20261123-clean.css?v=20261204-lower-mobile-portrait"><script defer src="/assets/velq-mobile-signup-placement.js?v=20261123-mobile-signup-banner"></script></head>', $html);
+    return str_replace('</head>', '<link rel="stylesheet" href="/assets/velq-home-cover.css?v=20261123-clean-cover">'.$preload.'<link rel="stylesheet" href="/assets/velq-cover-layout-20261123-clean.css?v=20261207-paint-stable"></head>', $html);
 }
 
 /** Single-product layout. Image slots accept ordinary img elements when supplied. */
