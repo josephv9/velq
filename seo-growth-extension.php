@@ -110,13 +110,17 @@ function velq_growth_search_opportunities(string $html, string $path): string
 <caption>Manufacturer label examples per full serving</caption>
 <thead><tr><th scope="col">Product</th><th scope="col">Full serving</th><th scope="col">Calories</th><th scope="col">Protein</th><th scope="col">Fiber</th><th scope="col">Example price per serving</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://kumasupps.com/">Kuma Berry Fusion</a> (<a href="https://www.kumasupps.com/images/gallery-facts.jpg">label</a>)</th><td>1 pouch (10 gummies, 30 g)</td><td>85</td><td>20 g</td><td>3.5 g</td><td>Check the current pack and purchase terms</td></tr>
+<tr><th scope="row"><a href="https://kumasupps.com/">Kuma Berry Fusion</a> (<a href="https://www.kumasupps.com/images/gallery-facts.jpg">archived label</a>)</th><td>1 pouch (10 gummies, 30 g)</td><td>85</td><td>20 g</td><td>3.5 g</td><td>Check the current pack and purchase terms</td></tr>
 <tr><th scope="row"><a href="https://cutfruit.co/">Cutfruit Wild Berry</a></th><td>1 pouch (12 gummies, 60 g)</td><td>140</td><td>20 g</td><td>5 g</td><td>Check current pouch offer</td></tr>
 <tr><th scope="row"><a href="https://www.questnutrition.com/collections/protein-bars/products/chocolate-chip-cookie-dough-protein-bar">Quest Chocolate Chip Cookie Dough</a></th><td>1 bar (60 g)</td><td>190</td><td>21 g</td><td>12 g</td><td>$3.12 (4 bars for $12.49)</td></tr>
 </tbody>
 </table>
 </div>
-<p>Example online prices exclude taxes and shipping and may change. For everyday snacking, choose the portion and texture you prefer, then compare fiber, protein source, allergens and cost. For value, use the <a href="/tools/nutrition-label-value-calculator">label-value calculator</a> to compare cost per serving and per 10 g of protein across package sizes. For a matched comparison, see the <a href="/research/gummy-serving-study-2026#per-20g-protein">calories and cost per 20 g of protein</a>.</p>
+<h3>Why choose protein gummies or bars for everyday snacking?</h3>
+<p>Choose a pouch if you prefer smaller chewy pieces you can eat without mixing. Choose a bar if you prefer a single wrapped snack. Compare the amount you actually plan to eat, then check protein source, fiber, allergens and whether the product lists added caffeine.</p>
+<h3>How do protein gummies compare with protein bars for value?</h3>
+<p>Divide package price by the number of servings, then multiply that result by 10 and divide by grams of protein per serving. At $12.49 for four bars, the Quest example costs about $3.12 per serving and $1.49 per 10 g of labeled protein. Prices exclude taxes and shipping. Use the <a href="/tools/nutrition-label-value-calculator">label-value calculator</a> with current prices, or see the <a href="/research/gummy-serving-study-2026#per-20g-protein">comparison per 20 g of protein</a>.</p>
+<p>Shopping for gummies? See the <a href="/blog/protein-gummies-for-adults">adult protein gummy buying guide</a>.</p>
 </section>
 HTML;
             $html = preg_replace_callback(
@@ -247,6 +251,16 @@ function velq_growth_response(string $html, string $requestPath): string
     }
     if (stripos($html, '<html') === false) return $html;
     $html = preg_replace('~(src="/analytics\.js)(?:\?[^"]*)?"~', '$1?v=product-journey-20261209"', $html, 1) ?? $html;
+
+    if (in_array($path, ['/blog/category/protein', '/blog/category/fitness'], true)
+        && !str_contains($html, 'aria-label="Protein gummy buying resources"')) {
+        $resources = '<nav aria-label="Protein gummy buying resources"><ul>'
+            . '<li><a href="/blog/protein-gummies-vs-protein-bars">Compare protein gummies and bars by calories and cost</a></li>'
+            . '<li><a href="/blog/protein-gummies-for-adults">Read the high-protein gummy buying guide for adults</a></li>'
+            . ($path === '/blog/category/fitness' ? '<li><a href="/wholesale/">Request wholesale information for your gym or studio</a></li>' : '')
+            . '</ul></nav>';
+        $html = preg_replace_callback('~</main\s*>~i', static fn(array $m): string => $resources . $m[0], $html, 1) ?? $html;
+    }
 
     $barsGuide = '/blog/protein-gummies-vs-protein-bars';
     $study = '/research/gummy-serving-study-2026';
@@ -449,15 +463,16 @@ function velq_growth_consumer_page(string $html, string $path): string
 {
     $pages = [
         '/blog/protein-gummies-for-adults' => [
-            'title' => 'Protein Gummies for Adults: Serving Sizes & Labels | Velq',
+            'title' => 'High-Protein Gummies for Adults: What to Compare | Velq',
             'description' => 'How to compare protein gummies for adults by protein per full serving, source, sugar, caffeine and cost. Learn about Velq’s prelaunch protein + fiber gummies.',
             'question' => 'Are protein gummies a good source of protein?',
-            'answer' => 'That depends on the grams of protein in the complete labeled serving and the protein source. Count all gummies required for a serving; a front-package number alone does not establish protein quality. Compare protein gummies with regular foods, shakes and bars rather than assuming they are interchangeable.',
+            'answer' => 'Start with protein grams and protein source per labeled serving. Then compare calories, fiber, sugar, allergens and added caffeine. Divide the pack price by the number of servings to compare costs. If you want a caffeine-free snack, check the ingredient list and the label for added caffeine.',
             'detail' => 'Velq’s development concept contains 10 strawberry gummies per packet with a proposed 20 g protein and 10 g prebiotic fiber. It also includes caffeine. The final product label and availability are not confirmed.',
             'related' => [
                 ['/blog/protein-gummies-with-fiber-comparison', 'Compare protein gummies with fiber using manufacturer labels'],
                 ['/blog/protein-and-fiber-gummies-buying-guide', 'Read the complete protein + fiber buying guide'],
-                ['/products/strawberry-protein-fiber-gummies', 'See Velq’s prelaunch gummy packet']
+                ['/blog/protein-gummies-vs-protein-bars', 'Compare gummies and bars by calories and cost'],
+                ['/products/strawberry-protein-fiber-gummies#waitlist', 'Get launch updates for Velq strawberry gummies']
             ]
         ],
         '/blog/fiber-gummies-for-adults-guide' => [
