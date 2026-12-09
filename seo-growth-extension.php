@@ -346,13 +346,6 @@ function velq_growth_response(string $html, string $requestPath): string
             'How to compare protein and fiber gummies by complete serving, protein source, sugar, caffeine and cost. See the checklist and Velq’s free launch waitlist.'
         );
     }
-    if ($path === '/blog/protein-gummies-with-fiber-comparison') {
-        return velq_growth_snippet(
-            $html,
-            'Protein Gummies With Fiber: Compare Labels & Servings | Velq',
-            'Compare protein gummies with fiber by protein, fiber, serving size, calories and sugar. Review Cutfruit, Kuma and OAKA label details with source notes.'
-        );
-    }
     if ($path === '/blog/best-fiber-gummies-2026') {
         // The published Journal uses a compressed PHP content bundle. Normalize
         // Velq's packet size in that rendered version, not competitor servings.
@@ -364,10 +357,9 @@ function velq_growth_response(string $html, string $requestPath): string
             $html,
             1
         ) ?? $html;
-        return $html;
     }
 
-    return $html;
+    return velq_growth_ctr_pages($html, $path);
 }
 
 
@@ -449,4 +441,36 @@ function velq_growth_consumer_page(string $html, string $path): string
         $html = preg_replace('~</head>~i', '<link rel="stylesheet" href="/assets/velq-consumer-search.css"></head>', $html, 1) ?? $html;
     }
     return $html;
+}
+
+/** Apply metadata and related resources to the rendered comparison and research pages. */
+function velq_growth_ctr_pages(string $html, string $path): string
+{
+    $pages = [
+        '/blog/best-fiber-gummies-2026' => [
+            'Best Fiber Gummies for Adults: Compare 5 Options (2026) | Velq',
+            'Compare five fiber gummy options by fiber per serving, ingredients and cost. Learn how to read labels, check serving sizes and assess the Velq prelaunch concept.',
+            'related-fiber-resources',
+            '<section id="related-fiber-resources"><h2>More ways to compare fiber gummies</h2><p>Read the <a href="/blog/fiber-gummies-for-adults-guide">adult fiber gummy label guide</a> to understand fiber types and serving sizes, or see our <a href="/research/gummy-serving-study-2026">dated gummy label research</a> for the underlying serving-size methodology and downloadable data.</p></section>',
+        ],
+        '/blog/protein-gummies-with-fiber-comparison' => [
+            'Protein Gummies With Fiber: Compare Protein, Fiber & Sugar | Velq',
+            'Compare protein and fiber gummies by grams per serving, sugar, calories and serving size. See Cutfruit, Kuma and OAKA label details and a shopping checklist.',
+            'related-buying-resources',
+            '<section id="related-buying-resources"><h2>Compare gummies before you buy</h2><p>Start with the <a href="/blog/fiber-gummies-for-adults-guide">fiber gummies for adults label guide</a> if your main goal is fiber, or use the <a href="/tools/protein-fiber-calculator">protein and fiber intake calculator</a> to put serving amounts in the context of your daily intake. Neither tool replaces product directions or individual nutrition advice.</p></section>',
+        ],
+        '/research/gummy-serving-study-2026' => [
+            'Protein & Fiber Gummies: 7-Product Label Study (2026) | Velq',
+            'Compare seven protein and fiber gummy labels by serving size and nutrient amounts. Explore source labels, calculation methods and downloadable CSV data.',
+            'related-label-resources',
+            '<section class="research-section" id="related-label-resources"><h2>Apply the label data to your own routine</h2><p>Use the <a href="/tools/protein-fiber-calculator">daily protein and fiber intake calculator</a> for context, then read the <a href="/blog/fiber-gummies-for-adults-guide">guide to fiber gummies for adults</a> to understand what to check on a label. This descriptive label study does not establish clinical effectiveness.</p></section>',
+        ],
+    ];
+    if (!isset($pages[$path])) return $html;
+
+    [$title, $description, $id, $section] = $pages[$path];
+    $html = velq_growth_snippet($html, $title, $description);
+    if (str_contains($html, 'id="' . $id . '"')) return $html;
+
+    return preg_replace_callback('~</main\s*>~i', static fn(array $match): string => $section . "\n" . $match[0], $html, 1) ?? $html;
 }
