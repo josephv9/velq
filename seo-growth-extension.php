@@ -110,13 +110,13 @@ function velq_growth_search_opportunities(string $html, string $path): string
 <caption>Manufacturer label examples per full serving</caption>
 <thead><tr><th scope="col">Product</th><th scope="col">Full serving</th><th scope="col">Calories</th><th scope="col">Protein</th><th scope="col">Fiber</th><th scope="col">Example price per serving</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://kumasupps.com/">Kuma Berry Fusion</a> (<a href="https://www.kumasupps.com/images/gallery-facts.jpg">label</a>)</th><td>1 pouch (10 gummies, 30 g)</td><td>85</td><td>20 g</td><td>3.5 g</td><td>From $6.25 (4 pouches from $24.99)</td></tr>
+<tr><th scope="row"><a href="https://kumasupps.com/">Kuma Berry Fusion</a> (<a href="https://www.kumasupps.com/images/gallery-facts.jpg">label</a>)</th><td>1 pouch (10 gummies, 30 g)</td><td>85</td><td>20 g</td><td>3.5 g</td><td>Check the current pack and purchase terms</td></tr>
 <tr><th scope="row"><a href="https://cutfruit.co/">Cutfruit Wild Berry</a></th><td>1 pouch (12 gummies, 60 g)</td><td>140</td><td>20 g</td><td>5 g</td><td>Check current pouch offer</td></tr>
 <tr><th scope="row"><a href="https://www.questnutrition.com/collections/protein-bars/products/chocolate-chip-cookie-dough-protein-bar">Quest Chocolate Chip Cookie Dough</a></th><td>1 bar (60 g)</td><td>190</td><td>21 g</td><td>12 g</td><td>$3.12 (4 bars for $12.49)</td></tr>
 </tbody>
 </table>
 </div>
-<p>Example online prices exclude taxes and shipping and may change. For everyday snacking, choose the portion and texture you prefer, then compare fiber, protein source, allergens and cost. For value, use the <a href="/tools/nutrition-label-value-calculator">label-value calculator</a> to compare cost per serving and per 10 g of protein across package sizes.</p>
+<p>Example online prices exclude taxes and shipping and may change. For everyday snacking, choose the portion and texture you prefer, then compare fiber, protein source, allergens and cost. For value, use the <a href="/tools/nutrition-label-value-calculator">label-value calculator</a> to compare cost per serving and per 10 g of protein across package sizes. For a matched comparison, see the <a href="/research/gummy-serving-study-2026#per-20g-protein">calories and cost per 20 g of protein</a>.</p>
 </section>
 HTML;
             $html = preg_replace_callback(
@@ -247,6 +247,36 @@ function velq_growth_response(string $html, string $requestPath): string
     }
     if (stripos($html, '<html') === false) return $html;
     $html = preg_replace('~(src="/analytics\.js)(?:\?[^"]*)?"~', '$1?v=product-journey-20261209"', $html, 1) ?? $html;
+
+    $barsGuide = '/blog/protein-gummies-vs-protein-bars';
+    $study = '/research/gummy-serving-study-2026';
+    if (in_array($path, ['/compare', $study, '/blog/high-protein-high-fiber-snacks-no-refrigeration'], true)
+        && !str_contains($html, 'href="' . $barsGuide . '"')) {
+        $link = '<p><a href="' . $barsGuide . '">Compare protein gummies and bars for calories, fiber and value</a>.</p>';
+        $html = preg_replace_callback('~</main\s*>~i', static fn(array $m): string => $link . $m[0], $html, 1) ?? $html;
+    }
+    if ($path === $study && !str_contains($html, 'id="per-20g-protein"')) {
+        $normalized = <<<'HTML'
+<section class="research-section" id="per-20g-protein">
+<h2>Protein gummies vs. bars per 20 g of protein</h2>
+<p>Among these three examples, manufacturer-published values work out to about 85–181 calories per 20 g of protein. Normalizing to the same amount of protein makes the comparison easier across different serving sizes.</p>
+<div class="article-table-wrap">
+<table>
+<caption>Three label examples, shown by full serving and normalized to 20 g of protein</caption>
+<thead><tr><th scope="col">Product and source</th><th scope="col">Full serving</th><th scope="col">Protein per serving</th><th scope="col">Calories per serving</th><th scope="col">Calories per 20 g protein</th><th scope="col">Example cost per 20 g protein</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.kumasupps.com/images/gallery-facts.jpg">Kuma Berry Fusion, archived label version</a></th><td>1 pouch</td><td>20 g</td><td>85</td><td>85</td><td>—</td></tr>
+<tr><th scope="row"><a href="https://cutfruit.co/">Cutfruit Wild Berry</a></th><td>1 pouch</td><td>20 g</td><td>140</td><td>140</td><td>—</td></tr>
+<tr><th scope="row"><a href="https://www.questnutrition.com/collections/protein-bars/products/chocolate-chip-cookie-dough-protein-bar">Quest Chocolate Chip Cookie Dough</a></th><td>1 bar</td><td>21 g</td><td>190</td><td>181</td><td>$2.97</td></tr>
+</tbody>
+</table>
+</div>
+<p>Multiply calories or price per full serving by 20 ÷ grams of protein per serving. The Quest example uses the manufacturer's $12.49 four-bar listing observed December 9, 2026, before taxes or shipping. Dashes indicate that a comparable price was omitted. The gummy rows use the dated study labels above. This companion comparison leaves the original seven-product dataset intact.</p>
+<p>Use the <a href="/tools/nutrition-label-value-calculator">label-value calculator</a> to plug in current package prices and servings.</p>
+</section>
+HTML;
+        $html = str_replace('<section class="research-section" id="cite">', $normalized . '<section class="research-section" id="cite">', $html);
+    }
 
     // Refresh retired MyPlate links only on the six audited editorial routes.
     // Keep historic citations historic and link current guidance separately.
