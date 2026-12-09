@@ -246,6 +246,7 @@ function velq_growth_response(string $html, string $requestPath): string
         return $html;
     }
     if (stripos($html, '<html') === false) return $html;
+    $html = preg_replace('~(src="/analytics\.js)(?:\?[^"]*)?"~', '$1?v=product-journey-20261209"', $html, 1) ?? $html;
 
     // Refresh retired MyPlate links only on the six audited editorial routes.
     // Keep historic citations historic and link current guidance separately.
@@ -341,7 +342,13 @@ function velq_growth_response(string $html, string $requestPath): string
             'across Cutfruit, Kuma, OAKA and prelaunch Velq',
             $html
         );
-        return $html;
+        return preg_replace_callback(
+            '~(<h2>Meet strawberry protein \+ fiber gummies\.</h2>\s*<p>.*?</p>)~s',
+            static fn(array $match): string => $match[1]
+                . '<p><a href="/products/strawberry-protein-fiber-gummies">See Velq strawberry gummy product details</a></p>',
+            $html,
+            1
+        ) ?? $html;
     }
     if ($path === '/blog/protein-and-fiber-gummies-buying-guide') {
         // The newer October 20 label review could not reverify PROTEDY; do not present outdated figures as current.
@@ -482,7 +489,7 @@ function velq_growth_ctr_pages(string $html, string $path): string
             'Protein & Fiber Gummies: 7-Product Label Study (2026) | Velq',
             'Compare seven protein and fiber gummy labels by serving size and nutrient amounts. Explore source labels, calculation methods and downloadable CSV data.',
             'related-label-resources',
-            '<section class="research-section" id="related-label-resources"><h2>Apply the label data to your own routine</h2><p>Use the <a href="/tools/protein-fiber-calculator">daily protein and fiber intake calculator</a> for context, then read the <a href="/blog/fiber-gummies-for-adults-guide">guide to fiber gummies for adults</a> to understand what to check on a label. This descriptive label study does not establish clinical effectiveness.</p></section>',
+            '<section class="research-section" id="related-label-resources"><h2>Apply the label data to your own routine</h2><p>Use the <a href="/tools/protein-fiber-calculator">daily protein and fiber intake calculator</a> for context, then read the <a href="/blog/fiber-gummies-for-adults-guide">guide to fiber gummies for adults</a> to understand what to check on a label. This descriptive label study does not establish clinical effectiveness.</p><p>See the <a href="/products/strawberry-protein-fiber-gummies">Velq strawberry gummy product page</a> for the planned formula and launch details.</p></section>',
         ],
     ];
     if (!isset($pages[$path])) return $html;
