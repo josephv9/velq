@@ -278,6 +278,7 @@ function velq_growth_response(string $html, string $requestPath): string
 </g>
 <g fill="#b51d36"><rect x="22" y="112" width="255" height="16"/><rect x="22" y="168" width="420" height="16"/><rect x="22" y="224" width="543" height="16"/></g>
 </svg>
+<p><a href="/assets/velq-calories-per-20g-protein.svg" download>Download the chart</a></p>
 <figcaption>Source: Velq Nutrition, <a href="https://velqnutrition.com/research/gummy-serving-study-2026#per-20g-protein">Protein &amp; Fiber Gummies: 2026 Serving-Size Study, matched-protein comparison</a> (December 9, 2026). Bars start at zero. Multiply labeled calories by 20 and divide by labeled grams of protein per serving. The table below links to the manufacturer sources.</figcaption>
 </figure>
 <div class="article-table-wrap">
