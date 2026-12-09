@@ -1,0 +1,126 @@
+body.velq-cover-home #home-cover.hero.velq-approved-cover {
+  --cover-nav-height: clamp(64px, 5vw, 84px);
+  --cover-strip-height: 50px;
+  --cover-gutter: clamp(48px, 5vw, 110px);
+  height: calc(100svh - var(--cover-strip-height)) !important;
+  min-height: 560px !important;
+  margin-bottom: var(--cover-strip-height) !important;
+}
+
+body.velq-cover-home #home-cover .cover-photo {
+  background: linear-gradient(110deg, #080708 30%, #280710 64%);
+}
+
+body.velq-cover-home #home-cover .cover-photo::before,
+body.velq-cover-home #home-cover .cover-photo::after {
+  display: none;
+}
+
+body.velq-cover-home #home-cover .cover-photo .cover-navigation {
+  height: var(--cover-nav-height);
+  background: #111;
+}
+
+body.velq-cover-home #home-cover .cover-image-window {
+  inset: var(--cover-nav-height) 0 0 55%;
+  width: 45%;
+  height: auto;
+  background: #141517;
+}
+
+body.velq-cover-home #home-cover .cover-image-window::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: url("https://cdn.shopify.com/s/files/1/0723/8372/5647/files/d3ef23e7cd30_ea07ba46-057d-481d-9a2f-74c7697b3dd7_1.jpg?v=1796438425") center / cover;
+  filter: blur(20px) brightness(.55);
+}
+
+body.velq-cover-home #home-cover .cover-image-window img.approved-cover-art {
+  left: 50%;
+  width: min(100%, max(440px, calc(100svh - var(--cover-nav-height) - var(--cover-strip-height)))) !important;
+  transform: translateX(-50%) !important;
+  object-fit: cover !important;
+  object-position: center 50% !important;
+}
+
+body.velq-cover-home #home-cover #waitlist.cover-conversion {
+  top: var(--cover-nav-height);
+  bottom: 0;
+  left: var(--cover-gutter);
+  width: calc(55% - var(--cover-gutter) - 32px);
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.velq-cover-home #home-cover .cover-kicker {
+  font-size: clamp(12px, 1vw, 17px);
+  margin-bottom: 18px;
+}
+
+body.velq-cover-home #home-cover #hero-title {
+  max-width: none;
+  font-size: clamp(46px, 4.7vw, 94px);
+  font-weight: 700;
+  line-height: 1.02;
+  text-wrap: initial;
+}
+
+body.velq-cover-home #home-cover :is(.cover-standard-title, .cover-tagline),
+body.velq-cover-home #home-cover #waitlist-form > .velq-tracking-details,
+body.velq-cover-home #home-cover .velq-benefit-marquee-track {
+  display: none !important;
+}
+
+body.velq-cover-home #home-cover :is(.cover-wide-title, .cover-wide-specs, .cover-wide-strip) {
+  display: block !important;
+}
+
+body.velq-cover-home #home-cover .cover-wide-specs {
+  margin: 14px 0 0;
+  color: #fff;
+  font: 600 clamp(16px, 1.45vw, 26px)/1.35 Arial, sans-serif;
+}
+
+body.velq-cover-home #home-cover .cover-form-container {
+  max-width: 760px;
+  margin-top: clamp(24px, 3vw, 46px);
+}
+
+body.velq-cover-home #home-cover #waitlist-form {
+  column-gap: 12px;
+}
+
+body.velq-cover-home #home-cover #waitlist-form input[type=email],
+body.velq-cover-home #home-cover #waitlist-submit {
+  height: clamp(52px, 4vw, 68px);
+  min-height: 0;
+  margin: 0 !important;
+  align-self: stretch;
+}
+
+body.velq-cover-home #home-cover #waitlist-submit {
+  gap: 12px;
+  font-size: clamp(13px, 1.05vw, 19px);
+}
+
+body.velq-cover-home #home-cover #waitlist-form .consent-label {
+  margin-top: 12px;
+  font-size: clamp(12px, .95vw, 16px);
+}
+
+body.velq-cover-home #home-cover > .velq-benefit-marquee {
+  display: grid;
+  place-items: center;
+  min-height: var(--cover-strip-height);
+  padding: 8px 24px;
+  text-align: center;
+  font-size: clamp(15px, 1.45vw, 26px);
+}
+
+@media (min-aspect-ratio: 19/10) {
+  body.velq-cover-home #home-cover .cover-image-window img.approved-cover-art {
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+}
