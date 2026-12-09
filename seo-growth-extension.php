@@ -96,16 +96,35 @@ function velq_growth_search_opportunities(string $html, string $path): string
     if ($path === '/blog/protein-gummies-vs-protein-bars') {
         $html = velq_growth_snippet(
             $html,
-            'Protein Gummies vs Protein Bars: Calories & Labels | Velq',
-            'Compare protein gummies and bars by calories, protein per full serving, fiber, sugar and ingredients. Check real labels and calculate cost per serving.'
+            'Protein Gummies vs. Protein Bars: Calories, Protein & Cost',
+            'Compare protein gummies and protein bars by calories, protein, fiber, and cost per serving. See which option fits your everyday snack.'
         );
         if (!str_contains($html, 'data-velq-query-answer="protein-bars"')) {
-            $answer = '<section data-velq-query-answer="protein-bars" class="velq-search-answer" aria-labelledby="velq-protein-bar-answer">'
-                . '<h2 id="velq-protein-bar-answer">How do protein gummies compare with protein bars for calories?</h2>'
-                . '<p>There is no standard calorie difference between the two formats. Compare calories and protein for each product’s complete labeled serving, then check fiber, sugar, protein source and allergens. A gummy pouch is not automatically a meal replacement or nutritionally equivalent to a bar.</p>'
-                . '<p>Use the <a href="/tools/nutrition-label-value-calculator">free label-value calculator</a> to compare cost per serving, and see <a href="/blog/protein-gummies-with-fiber-comparison">manufacturer-published protein gummy labels</a> for dated serving examples.</p>'
-                . '</section>';
-            $html = preg_replace('~</h1\s*>~i', '$0' . $answer, $html, 1) ?? $html;
+            $heading = 'Protein Gummies vs. Protein Bars: Which Is Better for Everyday Snacking?';
+            $answer = <<<'HTML'
+<section data-velq-query-answer="protein-bars" class="velq-search-answer" aria-labelledby="velq-protein-bar-answer">
+<h2 id="velq-protein-bar-answer">How do protein gummies compare with protein bars for calories?</h2>
+<p>Compare one full pouch of gummies with one full bar. In the examples below, the bar has more calories and fiber, while all three servings provide 20–21 g of protein. The numbers vary by product, so check the full serving before choosing a snack.</p>
+<div class="article-table-wrap" style="overflow-x:auto">
+<table>
+<caption>Manufacturer label examples per full serving</caption>
+<thead><tr><th scope="col">Product</th><th scope="col">Full serving</th><th scope="col">Calories</th><th scope="col">Protein</th><th scope="col">Fiber</th><th scope="col">Example price per serving</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://kumasupps.com/">Kuma Berry Fusion</a> (<a href="https://www.kumasupps.com/images/gallery-facts.jpg">label</a>)</th><td>1 pouch (10 gummies, 30 g)</td><td>85</td><td>20 g</td><td>3.5 g</td><td>From $6.25 (4 pouches from $24.99)</td></tr>
+<tr><th scope="row"><a href="https://cutfruit.co/">Cutfruit Wild Berry</a></th><td>1 pouch (12 gummies, 60 g)</td><td>140</td><td>20 g</td><td>5 g</td><td>Check current pouch offer</td></tr>
+<tr><th scope="row"><a href="https://www.questnutrition.com/collections/protein-bars/products/chocolate-chip-cookie-dough-protein-bar">Quest Chocolate Chip Cookie Dough</a></th><td>1 bar (60 g)</td><td>190</td><td>21 g</td><td>12 g</td><td>$3.12 (4 bars for $12.49)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Example online prices exclude taxes and shipping and may change. For everyday snacking, choose the portion and texture you prefer, then compare fiber, protein source, allergens and cost. For value, use the <a href="/tools/nutrition-label-value-calculator">label-value calculator</a> to compare cost per serving and per 10 g of protein across package sizes.</p>
+</section>
+HTML;
+            $html = preg_replace_callback(
+                '~(<h1[^>]*>).*?(</h1\s*>)~is',
+                static fn(array $match): string => $match[1] . $heading . $match[2] . $answer,
+                $html,
+                1
+            ) ?? $html;
         }
         return $html;
     }
