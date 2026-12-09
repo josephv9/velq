@@ -35,6 +35,7 @@ Current provisional targets per entire 10-gummy packet: 20 g protein, 10 g prebi
 - [Fiber gummies versus psyllium](https://velqnutrition.com/blog/fiber-gummies-vs-psyllium-husk): fiber type, directions, and label comparison.
 - [Research and tools](https://velqnutrition.com/research): source notes, studies, and calculators.
 - [Gummy serving-size study](https://velqnutrition.com/research/gummy-serving-study-2026): source-backed serving comparisons.
+- [Matched-protein label analysis](https://velqnutrition.com/research/gummy-serving-study-2026#per-20g-protein): three selected manufacturer-label examples normalized to 20 g protein; not laboratory findings or a market-wide ranking. Velq is excluded.
 - [Serving comparison calculator](https://velqnutrition.com/tools/serving-comparison-calculator): compare two package labels.
 - [Nutrition label value calculator](https://velqnutrition.com/tools/nutrition-label-value-calculator): compare price and declared nutrition per serving.
 
