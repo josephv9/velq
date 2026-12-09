@@ -260,6 +260,26 @@ function velq_growth_response(string $html, string $requestPath): string
 <section class="research-section" id="per-20g-protein">
 <h2>Protein gummies vs. bars per 20 g of protein</h2>
 <p>Among these three examples, manufacturer-published values work out to about 85–181 calories per 20 g of protein. Normalizing to the same amount of protein makes the comparison easier across different serving sizes.</p>
+<figure id="protein-calorie-chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" style="display:block;width:100%;height:auto" role="img" aria-labelledby="protein-calorie-title protein-calorie-desc">
+<title id="protein-calorie-title">Calories per 20 g protein across three snack labels</title>
+<desc id="protein-calorie-desc">Kuma Berry Fusion gummies, 85 calories. Cutfruit Wild Berry gummies, 140 calories. Quest Chocolate Chip Cookie Dough bar, 181 calories.</desc>
+<rect width="640" height="280" fill="#fff8f1"/>
+<g font-family="system-ui,sans-serif" fill="#262022">
+<text x="22" y="36" font-size="24" font-weight="700">Calories per 20 g protein</text>
+<text x="22" y="61" font-size="14">Three manufacturer label examples · rounded to whole calories</text>
+<text x="22" y="102" font-size="17">Kuma Berry Fusion · 1 pouch</text>
+<text x="22" y="158" font-size="17">Cutfruit Wild Berry · 1 pouch</text>
+<text x="22" y="214" font-size="17">Quest Chocolate Chip Cookie Dough · 1 bar</text>
+<text x="280" y="126" font-size="16" font-weight="700">85</text>
+<text x="445" y="182" font-size="16" font-weight="700">140</text>
+<text x="568" y="238" font-size="16" font-weight="700">181</text>
+<text x="22" y="267" font-size="14">Velq Nutrition · Sources and calculation below</text>
+</g>
+<g fill="#b51d36"><rect x="22" y="112" width="255" height="16"/><rect x="22" y="168" width="420" height="16"/><rect x="22" y="224" width="543" height="16"/></g>
+</svg>
+<figcaption>Source: Velq Nutrition, <a href="https://velqnutrition.com/research/gummy-serving-study-2026#per-20g-protein">Protein &amp; Fiber Gummies: 2026 Serving-Size Study, matched-protein comparison</a> (December 9, 2026). Bars start at zero. Multiply labeled calories by 20 and divide by labeled grams of protein per serving. The table below links to the manufacturer sources.</figcaption>
+</figure>
 <div class="article-table-wrap">
 <table>
 <caption>Three label examples, shown by full serving and normalized to 20 g of protein</caption>
