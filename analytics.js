@@ -85,15 +85,34 @@
   // Capture CTA attribution before the lead-popup handler stops propagation.
   // Delegation also covers CTAs inserted after DOMContentLoaded.
   window.addEventListener('click',event=>{
-    const link=event.target instanceof Element ? event.target.closest('[data-waitlist-cta]') : null;
+    const target=event.target instanceof Element ? event.target : null;
+    const productLink=target?.closest('a[href]');
+    const productPath='/products/strawberry-protein-fiber-gummies';
+    const current=cleanPath(location.pathname);
+    if(productLink && [
+      '/compare',
+      '/blog/best-fiber-gummies-2026',
+      '/blog/protein-gummies-with-fiber-comparison',
+      '/research/gummy-serving-study-2026'
+    ].includes(current)){
+      const destination=new URL(productLink.href,location.href);
+      if(destination.origin===location.origin&&cleanPath(destination.pathname)===productPath){
+        let landing=current;
+        try{landing=cleanPath(sessionStorage.getItem('velq_landing_page'))||current;}catch{}
+        const context={article_path:current,landing_page:landing,cta_position:'product-link',clicked_at:Date.now()};
+        try{sessionStorage.setItem('velq_journal_signup',JSON.stringify(context));}catch{}
+        if(config.ga4)window.gtag('event','product_cta_click',{article_path:current,landing_page:landing,product_path:productPath});
+        return;
+      }
+    }
+    const link=target?.closest('[data-waitlist-cta]');
     if(!link)return;
     const previous=readContext();
     const now=Date.now();
-    const current=cleanPath(location.pathname);
     const recentPrevious=Number.isFinite(previous.clicked_at)&&now-previous.clicked_at<30*60*1000;
     // A buyer who follows an article CTA to the homepage must retain that article attribution.
     const prior=recentPrevious?cleanPath(previous.article_path):'';
-    const article=current==='/'&&prior&&prior!=='/'?prior:current;
+    const article=(current==='/'||current===productPath)&&prior&&prior!=='/'?prior:current;
     let entry='';
     try{entry=cleanPath(sessionStorage.getItem('velq_landing_page')||location.pathname);}catch{entry=current;}
     const context={article_path:article,landing_page:entry,cta_position:link.dataset.waitlistCta,clicked_at:now};
@@ -124,7 +143,7 @@
     const landing=cleanPath(initialPath)||cleanPath(location.pathname)||'/';
     const sourcePath=recent?cleanPath(context.article_path):'';
     const isPopup=event.detail?.source==='popup';
-    const position=isPopup?'popup':recent&&['intro','end','home','header','hero','sticky','finder','calculator','article-intro','article-end','commercial-journey','product-hero','product-footer'].includes(context.cta_position)?context.cta_position:'direct';
+    const position=isPopup?'popup':recent&&['intro','end','home','header','hero','sticky','finder','calculator','article-intro','article-end','commercial-journey','product-hero','product-footer','product-link'].includes(context.cta_position)?context.cta_position:'direct';
     const intentPath=sourcePath||landing;
     const topic=/protein/.test(intentPath)&&/fiber/.test(intentPath)?'protein_fiber':/fiber|psyllium/.test(intentPath)?'fiber':/caffeine|theanine|energy/.test(intentPath)?'energy':/protein|powder/.test(intentPath)?'protein':/calculator|compare/.test(intentPath)?'comparison':'general';
     const params={lead_source:'velq_launch_waitlist',form_id:isPopup?'velq-lead-form':'waitlist-form',event_id:id,
