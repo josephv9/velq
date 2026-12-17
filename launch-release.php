@@ -51,17 +51,17 @@ header('Cache-Control: ' . ($isImage ? 'public, max-age=86400' : 'no-cache, must
 if ($method === 'GET') {
     // The welcome popup is first-party UI, and contacts Klaviyo only on an explicit email signup.
     if (!$isImage && in_array($name, ['home.html', 'product.html'], true)
-        && is_file(__DIR__ . '/assets/velq-welcome10-20261216.js')
-        && is_file(__DIR__ . '/assets/velq-welcome10-20261216.css')) {
+        && is_file(__DIR__ . '/assets/velq-welcome10-white-v2.js')
+        && is_file(__DIR__ . '/assets/velq-welcome10-white-v2.css')) {
         $html = file_get_contents($file);
         if (is_string($html)) {
             $headEnd = strripos($html, '</head>');
             if ($headEnd !== false) {
-                $html = substr_replace($html, '<link rel="stylesheet" href="/assets/velq-welcome10-20261216.css">', $headEnd, 0);
+                $html = substr_replace($html, '<link rel="stylesheet" href="/assets/velq-welcome10-white-v2.css">', $headEnd, 0);
             }
             $bodyEnd = strripos($html, '</body>');
             if ($bodyEnd !== false) {
-                $html = substr_replace($html, '<script src="/assets/velq-welcome10-20261216.js" defer></script>', $bodyEnd, 0);
+                $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js" defer></script>', $bodyEnd, 0);
             }
             echo $html;
         } else {
