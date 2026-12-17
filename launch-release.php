@@ -83,6 +83,8 @@ if ($method === 'GET') {
                     $html
                 );
             }
+            require_once __DIR__ . '/velq-conversion-20261217.php';
+            $html = velq_conversion_20261217($html, $name);
             echo velq_launch_navigation($html);
         } else {
             readfile($file);
