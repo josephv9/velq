@@ -73,7 +73,7 @@ HTML;
     $html = str_replace($trustOriginal, '', $html);
     $html = str_replace($packAnchor, $trust . $packAnchor, $html);
     $html = str_replace($goalsAnchor, $steps . $goalsAnchor, $html);
-    $html = str_replace($comparisonAnchor, $included . $comparisonAnchor, $html);
+    // Keep the comparison table directly after the benefits; the contents section is intentionally omitted.
     $html = preg_replace($oldFinal, '', $html, 1);
     $html = str_replace($endMain, $final . $endMain, $html);
 
