@@ -28,9 +28,9 @@ function velq_home_sequence_20261217(string $html, string $name): string {
   <div class="vq-sequence-inner">
     <h2 id="vq-sequence-steps-title">Your routine, simplified.</h2>
     <ol class="vq-sequence-steps">
-      <li><span class="vq-sequence-step-number" aria-hidden="true">1</span><div><h3>Choose your pack</h3><p>10, 20 or 30 packets.</p></div></li>
-      <li><span class="vq-sequence-step-number" aria-hidden="true">2</span><div><h3>Delivered to you</h3><p>Straight to your door.</p></div></li>
-      <li><span class="vq-sequence-step-number" aria-hidden="true">3</span><div><h3>Grab &amp; go</h3><p>No mixing. No shaker.</p></div></li>
+      <li><svg class="vq-sequence-step-icon" data-step-icon="cart" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 3.5h3l2.4 10.2h10.9l2.2-7H6.2M8 13.7l-1 3h12"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><div><h3>Choose your pack</h3><p>10, 20 or 30 packets.</p></div></li>
+      <li><svg class="vq-sequence-step-icon" data-step-icon="delivery" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M3 5.5h11v11H9M3 16.5h2M14 9h4.5l3 4v3.5H20M14 16.5h2"/><circle cx="7" cy="17.5" r="2"/><circle cx="18" cy="17.5" r="2"/><path d="M2 9h5M1.5 12h5"/></svg><div><h3>Delivered to you</h3><p>Straight to your door.</p></div></li>
+      <li><svg class="vq-sequence-step-icon" data-step-icon="smile" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 9.2h.01M15.5 9.2h.01M8.1 13.1q3.9 5 7.8 0"/></svg><div><h3>Grab &amp; go</h3><p>No mixing. No shaker.</p></div></li>
     </ol>
   </div>
 </section>
@@ -94,8 +94,8 @@ HTML;
 .vq-sequence-section p{color:#555;font-size:clamp(12px,1.3vw,15px);line-height:1.45;margin:0}
 #velq-how-it-works{background:#f8f7f6;border-top:1px solid #eee;border-bottom:1px solid #eee}
 .vq-sequence-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;gap:clamp(12px,3vw,34px)}
-.vq-sequence-steps li{display:flex;min-width:0;align-items:center;justify-content:center;gap:12px;margin:0;padding:8px 0;text-align:left}
-.vq-sequence-step-number{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #d9d4d2;background:white;font-size:20px;font-weight:750;color:#a71834}
+.vq-sequence-steps li{display:flex;flex-direction:column;min-width:0;align-items:center;justify-content:flex-start;gap:11px;margin:0;padding:4px 0;text-align:center}
+.vq-sequence-step-icon{display:block;flex:none;width:36px;height:36px;color:#171717}
 .vq-sequence-included{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:clamp(10px,2vw,24px)}
 .vq-sequence-included figure{display:flex;flex-direction:column;min-width:0;overflow:hidden;margin:0;border:1px solid #e7e5e3;border-radius:12px;background:#fff}
 .vq-sequence-included figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#f8f7f6}
@@ -124,7 +124,7 @@ HTML;
 @media(max-width:760px){
   .vq-sequence-steps{gap:10px}
   .vq-sequence-steps li{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;padding:0}
-  .vq-sequence-step-number{width:34px;height:34px;font-size:17px}
+  .vq-sequence-step-icon{width:32px;height:32px}
   .vq-sequence-steps h3{font-size:14px}
   .vq-sequence-steps p{font-size:12px}
   .vq-sequence-included{grid-template-columns:repeat(2,minmax(0,1fr))}
