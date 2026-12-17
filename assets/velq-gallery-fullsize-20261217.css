@@ -1,0 +1,23 @@
+/* Product gallery: use the original square artwork rather than letterboxing it. */
+#products.vq-shop-top .vqs-photo .vt-stage .vt-zoom {
+  aspect-ratio: 1 / 1 !important;
+}
+#products.vq-shop-top .vqs-photo .vt-stage .vt-zoom > .vt-main {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}
+@media (max-width: 760px) {
+  /* The gallery stage fills the screen; thumbnails and purchase options keep their gutters. */
+  #products.vq-shop-top .vqs-photo .vt-stage {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-inline: calc((100% - 100vw) / 2) !important;
+  }
+  #products.vq-shop-top .vqs-photo .vt-stage .vt-zoom {
+    border-radius: 0 !important;
+  }
+}
