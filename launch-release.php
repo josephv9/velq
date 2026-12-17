@@ -57,11 +57,11 @@ if ($method === 'GET') {
         if (is_string($html)) {
             $headEnd = strripos($html, '</head>');
             if ($headEnd !== false) {
-                $html = substr_replace($html, '<link rel="stylesheet" href="/assets/velq-welcome10-white-v2.css">', $headEnd, 0);
+                $html = substr_replace($html, '<link rel="stylesheet" href="/assets/velq-welcome10-white-v2.css?v=20261217-teaser">', $headEnd, 0);
             }
             $bodyEnd = strripos($html, '</body>');
             if ($bodyEnd !== false) {
-                $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js" defer></script>', $bodyEnd, 0);
+                $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js?v=20261217-teaser" defer></script>', $bodyEnd, 0);
             }
             echo $html;
         } else {

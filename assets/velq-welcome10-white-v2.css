@@ -28,3 +28,13 @@
 html.vqw-open{overflow:hidden}
 @media(max-width:540px){#vq-welcome-popup{width:calc(100% - 32px);max-height:calc(100dvh - 32px);border-radius:20px}#vq-welcome-popup .vqw-inner{padding:30px 20px 20px}#vq-welcome-popup .vqw-logo{margin-bottom:16px;width:82px;height:36px}}
 @media(max-height:590px){#vq-welcome-popup .vqw-inner{padding-top:14px;padding-bottom:12px}#vq-welcome-popup .vqw-logo{height:28px;margin-bottom:8px}#vq-welcome-popup .vqw-intro{margin-bottom:12px}#vq-welcome-popup .vqw-skip{margin-top:6px}}
+/* Reopen a dismissed welcome offer without interrupting shopping. */
+#vq-welcome-teaser{position:fixed;left:0;top:51%;transform:translateY(-50%);z-index:1800;width:44px;display:block;font-family:Arial,sans-serif;isolation:isolate}
+#vq-welcome-teaser[hidden],html.vqw-open #vq-welcome-teaser,body:has(dialog[open],#vq-cart-drawer:not([hidden]),#vq-demo-modal:not([hidden])) #vq-welcome-teaser{display:none!important}
+#vq-welcome-teaser .vqw-teaser-open{display:grid;place-items:center;width:44px;min-height:116px;padding:16px 0;background:#E4002B;color:#fff;border:0;border-radius:0 12px 12px 0;box-shadow:0 3px 13px #1112;cursor:pointer;margin:0}
+#vq-welcome-teaser .vqw-teaser-open span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:800 14px/1 Arial,sans-serif;letter-spacing:.4px}
+#vq-welcome-teaser .vqw-teaser-close{position:absolute;right:-12px;top:-14px;width:32px;height:32px;border:2px solid #fff;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;padding:0;margin:0;font:400 22px/1 Arial,sans-serif;cursor:pointer}
+#vq-welcome-teaser .vqw-teaser-open:hover{background:#bc0024}
+#vq-welcome-teaser button:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(min-width:768px){#vq-welcome-teaser{width:48px}#vq-welcome-teaser .vqw-teaser-open{width:48px;min-height:126px}}
+@media(max-height:430px){#vq-welcome-teaser{top:48%}#vq-welcome-teaser .vqw-teaser-open{min-height:96px}}

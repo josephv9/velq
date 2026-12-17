@@ -8,20 +8,35 @@
   const listId = 'WTBT6W';
   const company = 'RCNCJb';
   const code = 'VELQ10';
-  let attempted = false, inFlight = false, previous = null, dialog = null;
+  let attempted = false, inFlight = false, previous = null, dialog = null, teaser = null;
+  let dismissedHere = false, teaserDismissedHere = false, joinedHere = false;
+  const teaserDismissedKey = 'velq_welcome10_teaser_dismissed_until_v1';
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-  const dismiss = () => write(dismissedKey, String(Date.now()+7*864e5));
-  function eligible() {
-    if (document.hidden || attempted || read(joinedKey) || Number(read(dismissedKey))>Date.now()) return false;
+  const isJoined = () => joinedHere || Boolean(read(joinedKey));
+  const isDismissed = () => dismissedHere || Number(read(dismissedKey))>Date.now();
+  const dismiss = () => { dismissedHere=true; write(dismissedKey, String(Date.now()+7*864e5)); };
+  function syncTeaser() {
+    const visible = isDismissed() && !isJoined() && !teaserDismissedHere && !(Number(read(teaserDismissedKey))>Date.now()) && !dialog?.open && !inFlight;
+    if (visible && !teaser) {
+      teaser=document.createElement('div');teaser.id='vq-welcome-teaser';teaser.hidden=true;
+      teaser.innerHTML='<button class="vqw-teaser-open" type="button" aria-label="Reopen 10% off email signup" aria-haspopup="dialog"><span>10% OFF</span></button><button class="vqw-teaser-close" type="button" aria-label="Dismiss discount tab">×</button>';
+      teaser.querySelector('.vqw-teaser-open').onclick=()=>show(true);
+      teaser.querySelector('.vqw-teaser-close').onclick=()=>{teaserDismissedHere=true;write(teaserDismissedKey,String(Date.now()+7*864e5));syncTeaser();};
+      document.body.append(teaser);
+    }
+    if(teaser)teaser.hidden=!visible;
+  }
+  function eligible(manual=false) {
+    if (document.hidden || inFlight || isJoined() || dialog?.open || (!manual && (attempted || isDismissed()))) return false;
     if (document.querySelector('dialog[open],#vq-cart-drawer:not([hidden]),#vq-demo-modal:not([hidden]),[aria-modal="true"]:not([hidden])')) return false;
     const active=document.activeElement;
-    if (active && (active.matches('input,textarea,select') || active.isContentEditable)) return false;
+    if (!manual && active && (active.matches('input,textarea,select') || active.isContentEditable)) return false;
     return true;
   }
   function close() { if(dialog?.open) dialog.close(); }
-  function show() {
-    if(!eligible()) return false;
+  function show(manual=false) {
+    if(!eligible(manual)) return false;
     if (!document.createElement('dialog').showModal) return false;
     attempted=true; previous=document.activeElement;
     dialog=document.createElement('dialog');dialog.id='vq-welcome-popup';dialog.setAttribute('aria-labelledby','vqw-title');
@@ -30,7 +45,10 @@
     const form=dialog.querySelector('form'),input=form.elements.email,button=form.querySelector('button[type=submit]'),feedback=form.querySelector('.vqw-error');
     dialog.querySelector('.vqw-close').onclick=close;dialog.querySelector('.vqw-skip').onclick=close;
     dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
-    dialog.addEventListener('close',()=>{dismiss();document.documentElement.classList.remove('vqw-open');dialog.remove();if(previous?.isConnected)previous.focus({preventScroll:true})});
+    dialog.addEventListener('close',()=>{
+      dismiss();document.documentElement.classList.remove('vqw-open');dialog.remove();dialog=null;syncTeaser();
+      if(previous?.isConnected&&!previous.closest('[hidden]'))previous.focus({preventScroll:true});
+    });
     dialog.querySelector('.vqw-copy').onclick=async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied!'}catch{e.target.textContent='Use VELQ10 at checkout'}};
     dialog.querySelector('.vqw-shop').onclick=()=>{close();document.getElementById('vqs-once')?.click();document.getElementById('velq-checkout')?.scrollIntoView({block:'start',behavior:'instant'})};
     form.addEventListener('submit',async e=>{
@@ -41,14 +59,15 @@
       try {
         const res=await fetch('https://a.klaviyo.com/client/subscriptions?company_id='+company,{method:'POST',headers:{'Content-Type':'application/vnd.api+json','Accept':'application/vnd.api+json',revision:'2026-10-15'},body:JSON.stringify(body),credentials:'omit',signal:AbortSignal.timeout(12000)});
         if(!res.ok)throw new Error('Signup was not accepted');
-        write(joinedKey,'1');input.value='';
+        joinedHere=true;write(joinedKey,'1');input.value='';syncTeaser();
         if(dialog?.open){dialog.querySelector('.vqw-entry').hidden=true;dialog.querySelector('.vqw-success').hidden=false;dialog.setAttribute('aria-label','Your welcome code');dialog.removeAttribute('aria-labelledby');dialog.querySelector('.vqw-success h2').focus()}
       } catch { if(dialog?.open)feedback.textContent='We could not save your signup. Please try again.'; }
-      finally {inFlight=false;button.disabled=false;button.textContent='Get my 10% off'}
+      finally {inFlight=false;button.disabled=false;button.textContent='Get my 10% off';syncTeaser()}
     });
-    document.documentElement.classList.add('vqw-open');dialog.showModal();dialog.querySelector('#vqw-title').focus({preventScroll:true});
+    document.documentElement.classList.add('vqw-open');dialog.showModal();syncTeaser();dialog.querySelector('#vqw-title').focus({preventScroll:true});
     return true;
   }
-  function schedule(){let tries=0;const poll=()=>{if(show()||attempted||read(joinedKey)||Number(read(dismissedKey))>Date.now()||++tries>=8)return;setTimeout(poll,3000)};setTimeout(poll,8000)}
+  window.addEventListener('storage',e=>{if([joinedKey,dismissedKey,teaserDismissedKey].includes(e.key))syncTeaser()});
+  function schedule(){syncTeaser();let tries=0;const poll=()=>{if(show()||attempted||isJoined()||isDismissed()||++tries>=8)return;setTimeout(poll,3000)};setTimeout(poll,8000)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
 })();
