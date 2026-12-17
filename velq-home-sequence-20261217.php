@@ -62,10 +62,17 @@ HTML;
     $final = <<<'HTML'
 <section id="velq-ready" class="vq-sequence-section vq-sequence-close" aria-labelledby="vq-ready-heading">
   <div class="vq-sequence-inner">
-    <h2 id="vq-ready-heading">More nutrition. Less hassle.</h2>
-    <p>Protein, fiber and energy in one convenient gummy packet.</p>
-    <a href="#velq-checkout" class="vq-sequence-cta">Shop Velq <span aria-hidden="true">→</span></a>
-    <ul class="vq-sequence-trust" aria-label="Purchase benefits"><li>Secure checkout</li><li>Free shipping on eligible orders</li><li>Skip or cancel subscriptions anytime</li></ul>
+    <div class="vq-ready-card">
+      <div class="vq-ready-card-media">
+        <img src="/assets/velq-ready-gummies-20261217.webp" width="1000" height="510" loading="lazy" decoding="async" alt="Strawberry-flavored red gummy bears beside fresh strawberries">
+      </div>
+      <div class="vq-ready-card-copy">
+        <h2 id="vq-ready-heading">More nutrition.<span>Less hassle.</span></h2>
+        <p class="vq-ready-card-lead"><strong>20g protein. 10g fiber. Energy + focus.</strong><span>All in one convenient gummy packet.</span></p>
+        <a href="#velq-checkout" class="vq-sequence-cta">Shop Velq <span aria-hidden="true">→</span></a>
+        <ul class="vq-sequence-trust" aria-label="Purchase benefits"><li>Free shipping on orders $49.99+</li><li>Skip or cancel subscriptions anytime</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 HTML;
@@ -107,8 +114,28 @@ HTML;
 .vq-sequence-nutrition dt{font-weight:500;font-size:14px;line-height:1.3}
 .vq-sequence-nutrition dd{font-weight:750;font-size:20px;line-height:1.2;margin:0;white-space:nowrap}
 .vq-sequence-nutrition p{font-size:11px}
-#velq-ready.vq-sequence-close{background:#f7f6f4;text-align:center;padding:clamp(34px,5vw,72px) 16px;border-top:1px solid #ebe8e6}
-#velq-ready.vq-sequence-close h2{font-size:clamp(28px,3.5vw,44px)!important;line-height:1.12!important;text-align:center!important;letter-spacing:-.04em!important;max-width:none!important;margin:0 0 10px!important}
+#velq-ready.vq-sequence-close{background:#fff;text-align:center;padding:clamp(15px,3vw,36px) clamp(12px,3vw,36px);border-top:1px solid #f0e8e8}
+#velq-ready.vq-sequence-close .vq-ready-card{box-sizing:border-box;display:grid;grid-template-columns:1fr;align-items:center;max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,50px) clamp(15px,3.5vw,42px);gap:14px;background:radial-gradient(ellipse at 50% 25%,#fff8f8 0%,#fff0f2 70%);border-radius:24px;overflow:hidden}
+#velq-ready.vq-sequence-close .vq-ready-card-media{display:flex;align-items:center;justify-content:center;min-width:0}
+#velq-ready.vq-sequence-close .vq-ready-card-media img{display:block;width:100%;max-width:430px;height:auto;object-fit:contain;animation:vq-ready-gummies-float 5s ease-in-out infinite}
+@keyframes vq-ready-gummies-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#velq-ready.vq-sequence-close .vq-ready-card-media img{animation:none}}
+#velq-ready.vq-sequence-close .vq-ready-card-copy{min-width:0}
+#velq-ready.vq-sequence-close h2{font-family:inherit!important;font-size:clamp(30px,4.2vw,54px)!important;line-height:1.04!important;text-align:center!important;letter-spacing:-.045em!important;font-weight:800!important;max-width:none!important;margin:0 0 17px!important;color:#171717!important}
+#velq-ready.vq-sequence-close h2 span{display:block;color:#d6002a}
+#velq-ready.vq-sequence-close .vq-ready-card-lead{font-family:inherit;font-size:clamp(13px,1.5vw,18px)!important;line-height:1.5;margin:0 0 22px!important;color:#3b3536!important}
+#velq-ready.vq-sequence-close .vq-ready-card-lead strong{font-weight:500;display:block}
+#velq-ready.vq-sequence-close .vq-ready-card-lead span{display:block}
+#velq-ready.vq-sequence-close .vq-sequence-cta{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:52px;width:min(420px,100%);padding:14px 20px;background:#d6002a!important;color:#fff!important;border:0;border-radius:999px;font-size:clamp(17px,1.8vw,21px);font-weight:750;text-decoration:none;transition:background-color .18s ease,box-shadow .18s ease}
+#velq-ready.vq-sequence-close .vq-sequence-cta:hover{background:#b90024!important;box-shadow:0 4px 12px #b9002424}
+#velq-ready.vq-sequence-close .vq-sequence-cta:focus-visible{outline:3px solid #99203c;outline-offset:4px}
+#velq-ready.vq-sequence-close .vq-sequence-trust{flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:15px auto 0;color:#343434;font-size:clamp(11.5px,1.15vw,14px);line-height:1.4}
+#velq-ready.vq-sequence-close .vq-sequence-trust li{display:flex;align-items:baseline;justify-content:center;gap:6px;text-align:center}
+#velq-ready.vq-sequence-close .vq-sequence-trust li:before{color:#39793c}
+@media(min-width:761px){
+  #velq-ready.vq-sequence-close .vq-ready-card{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(22px,4vw,52px)}
+}
+@media(max-width:400px){#velq-ready.vq-sequence-close .vq-ready-card{padding:23px 14px;gap:14px}#velq-ready.vq-sequence-close h2{font-size:clamp(28px,8.5vw,34px)!important}}
 @media(min-width:761px){
   #products.vq-shop-top #velq-checkout .vqs-option{min-height:100px!important;padding:9px 8px 21px!important;gap:4px!important}
   #products.vq-shop-top #velq-checkout .vqs-purchase{margin-top:9px!important;margin-bottom:6px!important}
@@ -116,11 +143,6 @@ HTML;
   #products.vq-shop-top #velq-checkout #vqs-frequency-wrap{padding-top:7px!important;padding-bottom:7px!important}
   #products.vq-shop-top #velq-checkout .vqs-saving-summary{margin-top:8px!important;margin-bottom:8px!important}
 }
-.vq-sequence-close p{margin-bottom:20px;font-size:15px}
-.vq-sequence-close .vq-sequence-cta{display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:48px;width:min(350px,100%);padding:13px 20px;background:#171717;color:white;border-radius:28px;font-size:16px;font-weight:700;text-decoration:none}
-.vq-sequence-close .vq-sequence-cta:hover{background:#333}
-.vq-sequence-close .vq-sequence-cta:focus-visible{outline:3px solid #a71834;outline-offset:3px}
-.vq-sequence-close .vq-sequence-trust{justify-content:center;margin:14px auto 0}
 @media(max-width:760px){
   .vq-sequence-steps{gap:10px}
   .vq-sequence-steps li{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;padding:0}
