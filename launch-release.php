@@ -60,7 +60,7 @@ if ($method === 'GET') {
                 $styles .= '<link rel="stylesheet" href="/assets/velq-welcome10-white-v2.css?v=20261217-teaser">';
             }
             if (is_file(__DIR__ . '/assets/velq-gallery-fullsize-20261217.css')) {
-                $styles .= '<link rel="stylesheet" href="/assets/velq-gallery-fullsize-20261217.css">';
+                $styles .= '<link rel="stylesheet" href="/assets/velq-gallery-fullsize-20261217.css?v=2">';
             }
             $headEnd = strripos($html, '</head>');
             if ($headEnd !== false && $styles !== '') {
