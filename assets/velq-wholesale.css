@@ -10,3 +10,5 @@ html{scroll-behavior:smooth}.wholesale-main{max-width:1160px;padding-top:56px}.w
 .stock-grid article:nth-child(2) img{object-position:center 40%}
 @media(max-width:740px){.stock-grid img{height:clamp(180px,60vw,340px);aspect-ratio:auto}}
 @media(max-width:480px){header.site{padding:14px 16px;gap:10px}header.site .logo{width:74px;height:auto}header.site nav{gap:9px;justify-content:flex-end;flex-wrap:wrap}header.site nav .btn{white-space:nowrap}}
+
+.stock-grid article:nth-child(2) img{object-position:center}.stock-grid article:first-child img{background:#fff;border:1px solid #eee}
