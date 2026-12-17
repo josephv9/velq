@@ -69,7 +69,7 @@ if ($method === 'GET') {
             }
             $bodyEnd = strripos($html, '</body>');
             if ($bodyEnd !== false && $welcomeAvailable) {
-                $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js?v=20261217-auto-code" defer></script>', $bodyEnd, 0);
+                $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js?v=20261217-brand-logo" defer></script>', $bodyEnd, 0);
                 // Both approved product pages use this exact cart handoff. Preserve their
                 // existing cart state, validation, analytics and redirect; only add the offer.
                 $html = str_replace(
