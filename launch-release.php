@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/current-storefront-extension.php';
 
 // Serve only the approved launch files from private hosting storage.
 // Keep these routes in the repository so routine contact/legal page changes cannot revert the launch.
@@ -70,10 +71,14 @@ if ($method === 'GET') {
             if ($bodyEnd !== false && $welcomeAvailable) {
                 $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js?v=20261217-teaser" defer></script>', $bodyEnd, 0);
             }
-            echo $html;
+            echo velq_launch_navigation($html);
         } else {
             readfile($file);
         }
+    } elseif (!$isImage) {
+        $html = file_get_contents($file);
+        if (is_string($html)) echo velq_launch_navigation($html);
+        else readfile($file);
     } else {
         readfile($file);
     }

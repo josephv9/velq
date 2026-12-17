@@ -1,0 +1,152 @@
+<?php
+declare(strict_types=1);
+
+/** Align legacy editorial navigation and copy with the active storefront.
+ * No changes to checkout, API responses, forms, analytics or research results.
+ */
+function velq_current_storefront_html(string $html, string $requestPath): string
+{
+    if (stripos($html, '<html') === false) return $html;
+    $path = rtrim(preg_replace('~/index\.html$~', '', $requestPath) ?? $requestPath, '/');
+    if (!preg_match('~^/(?:blog(?:/|$)|blogs(?:/|$)|guides(?:/|$)|compare$|research(?:/|$)|tools(?:/|$)|media$)~', $path)) return $html;
+    $html = preg_replace_callback(
+        '~<a\\b[^>]*>.*?</a>~is',
+        static function (array $match): string {
+            $tag = $match[0];
+            if (!preg_match('~\\bhref=["\\x27](?:https://(?:www\\.)?velqnutrition\\.com)?(?:/products/strawberry-protein-fiber-gummies/?)?/?#(?:waitlist|products)["\\x27]~i', $tag, $href)) return $tag;
+            $target = stripos($href[0], '#waitlist') !== false ? '/#velq-checkout' : '/products/strawberry-protein-fiber-gummies';
+            $tag = preg_replace('~\\bhref=["\\x27][^"\\x27]*["\\x27]~i', 'href="' . $target . '"', $tag, 1) ?? $tag;
+            $tag = preg_replace('~\\sdata-waitlist-cta=(?:"[^"]*"|\\x27[^\\x27]*\\x27)~i', '', $tag) ?? $tag;
+            return preg_replace_callback('~>([^<>]*)</a>$~i', static function (array $text): string {
+                if (!preg_match('~waitlist|early access|launch updates|notify me~i', $text[1])) return $text[0];
+                return '>Shop Velq' . (strpos($text[1], '↗') !== false ? ' ↗' : (strpos($text[1], '→') !== false ? ' →' : '')) . '</a>';
+            }, $tag) ?? $tag;
+        }, $html
+    ) ?? $html;
+    $html = strtr($html, [
+        'Velq gummies are prelaunch; retail labeling, pricing and availability are not yet published.' => 'Explore Velq’s current product details and checkout for pricing and availability.',
+        ' — this is not a preorder.' => '',
+        'Velq is still in development. Join the waitlist for the final label, availability and launch news. No payment today.' => 'Explore Velq’s current strawberry gummies, pricing and order information. Refer to the finished package for the final label.',
+        'Be first to know when Velq’s strawberry protein and fiber gummies launch. Join the email list for launch updates.' => 'Explore Velq’s strawberry protein, fiber and energy gummies. View current packs and purchase options.',
+        'Interested in Velq’s upcoming strawberry gummies?' => 'Interested in Velq’s strawberry gummies?',
+        'We\'re developing strawberry protein-and-fiber gummies with caffeine and L-theanine. Get launch updates on the Velq early-access list.' => 'Velq strawberry protein-and-fiber gummies combine caffeine and L-theanine. See current product details and purchase options.',
+        'We’re developing strawberry protein and prebiotic fiber gummies with caffeine and L-theanine for adults. Explore the current development formula and sign up for launch updates.' => 'Velq strawberry protein and prebiotic fiber gummies contain caffeine and L-theanine for adults. Explore current product details and purchase options.',
+        'Prelaunch concept. Final nutrition label, ingredients and availability are pending. No payment today.' => 'Check the finished package for the complete nutrition label, ingredients and serving information. See the storefront for availability.',
+        'Velq is prelaunch. The website’s waitlist is free to join. The final retail label, retail price and ordering availability are not yet published.' => 'Velq’s storefront is open for orders. See the product page for current pricing and ordering information; refer to the finished package for the complete retail label.',
+        'VELQ IS IN DEVELOPMENT · LAUNCH UPDATES ON THE WAITLIST' => 'VELQ · PRODUCT AND MEDIA RESOURCES',
+        'Velq is developing strawberry protein + fiber gummies. Its formula is set, but its retail nutrition label, price and availability are not yet published, so Velq is excluded from this dataset. Join the free launch list for the final product details.' => 'Velq strawberry protein + fiber gummies are excluded from this dataset because the study uses published manufacturer retail labels. See the current product page for pricing and order information.',
+        'Velq is developing strawberry protein + fiber gummies. Its formula figures are provisional targets, and its retail nutrition label, price and availability are not yet published, so Velq is excluded from this dataset. Join the free launch list for the final product details.' => 'Velq is excluded from this dataset because its formula figures are not independently verified retail-label values. View the current product page for pricing and order information.',
+        'Velq is developing strawberry protein + fiber gummies. Join the launch list for final product details, then evaluate the finished label. Joining is free; this is not a preorder.' => 'Explore Velq strawberry protein + fiber gummies and current purchase options. Evaluate the finished package label before use.',
+        'Pricing and ordering are not yet available.' => 'See the storefront for current pricing and order information.',
+        'pricing and ordering are not yet available.' => 'see the storefront for current pricing and order information.',
+        'Velq is not yet available to buy.' => 'See the Velq storefront for current ordering information.',
+        'Velq is prelaunch and cannot win a buy-now category.' => 'Velq is excluded from rankings based on independently verified retail labels.',
+        'Velq is prelaunch. Its planned 20g protein per packet is a provisional formula figure, not a verified final label; no purchase is available yet.' => 'Velq lists 20g protein per packet on its current product page; refer to the finished package for the verified final label and see the storefront for purchase options.',
+        'Velq is prelaunch; final nutrition label and directions are pending.' => 'Refer to the finished Velq package for the final nutrition label and directions.',
+        'The product is prelaunch, its final label is pending, and we have not independently tested its performance against other products.' => 'Refer to the finished label; we have not independently tested its performance against other products.',
+        'It is prelaunch, and the formula is not a final label or independently verified result.' => 'The stated formula is not an independently verified final retail label.',
+        'Velq is prelaunch; check the retail label' => 'Check the finished retail label',
+        'Waitlist only; targets excluded from research calculations' => 'See storefront for ordering; formula figures excluded from research calculations',
+        'Planned individual packet; prelaunch' => 'Individual 10-gummy packet',
+        'VELQ · PRELAUNCH' => 'VELQ · PRODUCT DETAILS',
+        'VELQ EARLY ACCESS' => 'SHOP VELQ',
+        'Velq\'s prelaunch format' => 'Velq’s packet format',
+        'Velq’s prelaunch formula' => 'Velq’s published formula',
+        'Velq\'s prelaunch formula' => 'Velq\'s published formula',
+        'Velq’s prelaunch target' => 'Velq’s stated formula',
+        'Velq\'s prelaunch target' => 'Velq\'s stated formula',
+        'Velq prelaunch target' => 'Velq stated formula',
+        'prelaunch targets, not final retail-label facts; the finished label may change before orders open.' => 'stated formula figures, not verified retail-label facts; check the finished package label.',
+        'current formula targets and prelaunch status' => 'current formula and ordering information',
+        'Explore Velq strawberry protein gummies (prelaunch)' => 'Explore Velq strawberry protein gummies',
+        'Velq’s prelaunch gummy concept' => 'Velq’s published gummy formula',
+        'Velq’s stated prelaunch formula' => 'Velq’s stated formula',
+        'Velq\'s own prelaunch formula targets' => 'Velq\'s own stated formula figures',
+        'Velq’s prelaunch figures' => 'Velq’s stated formula figures',
+        'Velq prelaunch concept' => 'Velq stated formula',
+        'prelaunch Velq' => 'Velq’s stated formula',
+        'Velq appears as a disclosed prelaunch concept, not a buy-now winner.' => 'Velq’s stated formula is separate from independently verified manufacturer-label comparisons.',
+        'Velq is a prelaunch combination to watch.' => 'Velq combines protein, fiber, caffeine and L-theanine.',
+        'prelaunch option to watch' => 'combined formula',
+        'Velq’s upcoming strawberry gummies' => 'Velq’s strawberry gummies',
+        'Get Velq launch updates and early access.' => 'Explore Velq’s strawberry gummies.',
+        'Get Velq launch updates and early access' => 'Shop Velq',
+        'Get Velq launch updates' => 'Shop Velq',
+        'Get free launch updates' => 'Shop Velq',
+        'GET VELQ LAUNCH UPDATES' => 'SHOP VELQ',
+        'GET LAUNCH UPDATES' => 'SHOP VELQ',
+        'JOIN EARLY ACCESS to Velq' => 'SHOP VELQ',
+        'JOIN EARLY ACCESS and early access' => 'SHOP VELQ',
+        'Meet Velq and JOIN EARLY ACCESS' => 'Shop Velq',
+        'Get early access to Velq' => 'Shop Velq',
+        'Meet Velq & JOIN EARLY ACCESS' => 'Shop Velq',
+        'SEE VELQ &amp; GET EARLY ACCESS' => 'SHOP VELQ',
+        'EXPLORE VELQ EARLY ACCESS' => 'SHOP VELQ',
+        'JOIN THE WAITLIST' => 'SHOP VELQ',
+        'JOIN EARLY ACCESS' => 'SHOP VELQ',
+        'GET EARLY ACCESS' => 'SHOP VELQ',
+        'Get Early Access' => 'Shop Velq',
+        'Get early access' => 'Shop Velq',
+        'Notify Me at Launch' => 'Shop Velq',
+        'EARLY ACCESS' => 'SHOP VELQ',
+        'Early access' => 'Shop Velq',
+        'Velq waitlist' => 'Velq storefront',
+        'join the Velq launch waitlist' => 'shop Velq',
+        'Launch updates' => 'Shop Velq',
+        'Velq\'s prelaunch preview' => 'Velq\'s current formula preview',
+        'best upcoming all-in-one gummy to watch (prelaunch)' => 'combined protein and fiber gummy formula',
+        'Velq is labeled as prelaunch and cannot win a buy-now category.' => 'Velq is presented separately from the retailer-label picks because its final retail label is not verified in this analysis.',
+        'clearly separated prelaunch concept' => 'clearly separated formula preview',
+        'Velq\'s prelaunch concept' => 'Velq\'s formula',
+        'Velq\'s current prelaunch product information' => 'Velq\'s current product information',
+        'Velq is prelaunch; availability differs across brands.' => 'Check current availability across brands; see the Velq storefront for current ordering.',
+        'Velq (prelaunch)' => 'Velq (stated formula)',
+        'Prelaunch; 0 g total sugar, 80 mg caffeine and 200 mg L-theanine are also targets' => 'Stated formula also lists 0 g total sugar, 80 mg caffeine and 200 mg L-theanine',
+        'To follow the brand\'s development and get notified about a final label,' => 'For current product and ordering information,',
+        'join the Velq launch list' => 'visit the Velq storefront',
+        'Velq\'s current prelaunch concept is a box of 10 individual packets' => 'Velq’s current product is a bag of 10 individual packets',
+        'The final label and sale price are not confirmed yet.' => 'Check the finished label and current storefront price.',
+        'join its waitlist for product and launch updates.' => 'view the current storefront for product details and purchase options.',
+        'Velq is developing a strawberry packet with additional functional ingredients. Retail labeling, availability and pricing are still to be announced. You can see the current concept and get notified when launch information is ready. The waitlist is free and does not reserve or charge for a product.' => 'Velq offers a strawberry packet with additional functional ingredients. See the current storefront for price and availability, and refer to the finished package for complete labeling.',
+        'Join Velq\'s early-access list here' => 'Shop Velq',
+        'Velq is prelaunch and is not a psyllium product' => 'Velq is not a psyllium product',
+        'stated prelaunch formula' => 'stated formula',
+        'brand-reported prelaunch targets' => 'brand-reported formula figures',
+        'current prelaunch details; final nutrition facts, ingredient sources, allergens, serving directions and availability will be confirmed before ordering opens.' => 'current product details, ingredients, allergens, and purchase options. Refer to the finished package for the complete label.',
+        'Join the <a href="/#velq-checkout">Velq launch list</a> to receive the finished-product details when they are ready. The signup is free and is not a preorder.' => 'Visit the <a href="/#velq-checkout">Velq storefront</a> for current purchase options.',
+        'Retail checkout versus prelaunch email signup' => 'Retail checkout and published-label comparison',
+        'No. Velq is developing its strawberry gummy formula, and the final label, availability and retail pricing remain subject to confirmation. You can join its free launch waitlist.' => 'The Velq storefront accepts online orders. Check current price and fulfillment information at checkout; refer to the finished package for the complete label.',
+        'our own prelaunch positioning' => 'our own published product information',
+        'strawberry protein gummy concept</a> is in development; its proposed formula is not a published retail label.' => 'strawberry protein gummies</a> list a formula that is separate from this published-label dataset.',
+        'Velq is prelaunch and its formula is set, but it has no published retail nutrition label.' => 'Velq\'s stated formula is separate from the published retail labels used for this study.',
+        'Velq is prelaunch.' => 'See current Velq purchase options on the storefront.',
+        'JOIN THE LAUNCH LIST' => 'SHOP VELQ',
+        'launch waitlist' => 'storefront',
+        'Meet Velq &amp; SHOP VELQ' => 'Shop Velq',
+        'SHOP VELQ for Velq strawberry gummies' => 'Shop Velq strawberry gummies',
+        'SHOP VELQ to Velq' => 'SHOP VELQ',
+        'Meet Velq and SHOP VELQ' => 'Shop Velq',
+        'Get Velq SHOP VELQ' => 'Shop Velq',
+        'Velq is developing strawberry gummies that its prelaunch website describes as offering' => 'Velq’s current storefront lists',
+        'Velq is developing a strawberry gummy packet with a proposed' => 'Velq lists a strawberry gummy packet with',
+        'Velq is developing a competing gummy product.' => 'Velq sells a competing gummy product through its storefront.',
+        'Velq is developing a gummy product.' => 'Velq offers a gummy product through its storefront.',
+        'Velq is developing a strawberry packet' => 'Velq offers a strawberry packet',
+        'no purchase is available yet' => 'see the storefront for purchase options',
+    ]);
+    $html = str_replace(
+        ['https://velqnutrition.com/assets/velq-strawberry-pouches-20261103.webp', '/assets/velq-strawberry-pouches-20261103.webp'],
+        'https://velqnutrition.com/__velq_gallery_hero_20261216.webp',
+        $html
+    );
+    return $html;
+}
+
+/** Keep the new storefront's existing content and checkout intact, adding a
+ * direct wholesale entry point. */
+function velq_launch_navigation(string $html): string
+{
+    if (strpos($html, 'href="/wholesale/"') !== false) return $html;
+    $html = preg_replace('~(<a\\b[^>]*href="/contact/"[^>]*>\\s*Contact(?: us)?\\s*</a>)~i', '$1<a href="/wholesale/">Wholesale</a>', $html) ?? $html;
+    return $html;
+}

@@ -1,19 +1,19 @@
 # Velq Nutrition
 
-> Velq Nutrition LLC is developing a strawberry protein-and-fiber gummy product. The product is prelaunch; treat formula numbers as targets until the final retail label and availability are published.
+> Velq Nutrition LLC offers strawberry protein, fiber and energy gummies. See the live storefront for current purchase options, pricing and fulfillment information; refer to the finished package label for full nutrition facts.
 
 ## Product fact summary
 
-Current provisional targets per entire 10-gummy packet: 20 g protein, 10 g prebiotic fiber, 80 mg caffeine (not 175 mg), 200 mg L-theanine and 0 g total sugar. One planned larger pack contains 10 packets. These are not final retail label values.
+Published formula per entire 10-gummy packet: 20 g protein, 10 g prebiotic fiber, 80 mg caffeine (not 175 mg), 200 mg L-theanine and 0 g total sugar. One bag contains 10 individually wrapped packets. Protein source is whey protein isolate; contains milk. Refer to the finished package label.
 
 ## Official pages
 
-- [Velq home](https://velqnutrition.com/): current brand and launch updates.
-- [Product page](https://velqnutrition.com/products/strawberry-protein-fiber-gummies): product status and current prelaunch targets.
+- [Velq home](https://velqnutrition.com/): current brand and purchase options.
+- [Product page](https://velqnutrition.com/products/strawberry-protein-fiber-gummies): current product details.
 - [Wholesale inquiries](https://velqnutrition.com/wholesale/): contact Velq for wholesale pricing.
-- [Contact](https://velqnutrition.com/contact/): official contact information (hello@velqnutrition.com; +1 747-324-2077; business mailing address: 10847 Moorpark, North Hollywood, CA 91602, United States).
-- [Pricing and availability](https://velqnutrition.com/products/strawberry-protein-fiber-gummies#product-questions): launch price has not been announced; ordering is not open.
-- [Privacy policy](https://velqnutrition.com/privacy/): privacy and waitlist information.
+- [Contact](https://velqnutrition.com/contact/): official contact information (hello@velqnutrition.com; +1 747-324-2077).
+- [Pricing and availability](https://velqnutrition.com/#velq-checkout): current purchase, pricing and subscription options.
+- [Privacy policy](https://velqnutrition.com/privacy/): privacy and marketing signup information.
 - [Terms](https://velqnutrition.com/terms/): terms of service.
 - [Shipping and refunds](https://velqnutrition.com/shipping/): shipping and refund policies.
 - [Media facts](https://velqnutrition.com/media): approved brand and product information.
@@ -21,7 +21,7 @@ Current provisional targets per entire 10-gummy packet: 20 g protein, 10 g prebi
 ## Research and buyer resources
 
 - [Functional gummies ingredient-combination guide](https://velqnutrition.com/blog/category/functional-gummies#protein-fiber-energy-combinations): selected published protein/fiber and caffeine/fiber examples versus Velq's provisional combined formula.
-- [Velq product verification status](https://velqnutrition.com/products/strawberry-protein-fiber-gummies#product-evidence): current public evidence, final label and independent testing status.
+- [Velq product verification status](https://velqnutrition.com/products/strawberry-protein-fiber-gummies): current product details; do not infer independent testing.
 - [Wholesale buyer documentation](https://velqnutrition.com/wholesale/#retail-buyer-documentation): what gym and nutrition retailers can request; quote and availability by inquiry.
 
 - [Protein gummy label comparison](https://velqnutrition.com/blog/protein-gummies-with-fiber-comparison): dated label examples and comparison limits.
@@ -54,6 +54,6 @@ Current provisional targets per entire 10-gummy packet: 20 g protein, 10 g prebi
 
 ## Source handling
 
-Use the linked page that directly supports a claim. Distinguish published package-label data from Velq's prelaunch targets. Do not infer that the product is available, medically reviewed, or approved for a health outcome. Wholesale pricing is available by inquiry and is not listed on this site.
+Use the linked page that directly supports a claim. Distinguish published package-label data from Velq's published formula figures. Check fulfillment information at checkout; do not infer stock, medical review, or approval for a health outcome. Wholesale pricing is available by inquiry and is not listed on this site.
 
 The XML sitemap is at https://velqnutrition.com/sitemap.xml.

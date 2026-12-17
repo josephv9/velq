@@ -1,21 +1,14 @@
-# Velq Strawberry Protein and Fiber Gummies — product facts
+# Velq Strawberry Protein + Fiber Gummies — product facts
 
-- **Product status:** In development; prelaunch.
-- **Format:** Strawberry gummy product. Final retail packaging and label are pending.
-- **Current target per proposed 10-gummy packet:** 20 g protein, 10 g prebiotic fiber, 80 mg caffeine, 200 mg L-theanine, and zero sugar.
-- **Status of figures:** These are provisional formula figures, not confirmed final package-label values. Do not present them as verified retail nutrition facts.
-- **Availability and pricing:** Not yet published. For wholesale inquiries, use https://velqnutrition.com/wholesale/.
+- Format: Strawberry protein, fiber and energy gummies, 10 individual packets per bag, 10 gummies per packet.
+- Published formula per packet: 20 g whey protein isolate, 10 g prebiotic fiber, 80 mg caffeine, 200 mg L-theanine, 0 g sugar.
+- Protein source: whey protein isolate; contains milk.
+- Ordering: Current prices, purchase and subscription options are displayed on the storefront. Check fulfillment timing at checkout.
+- Wholesale: https://velqnutrition.com/wholesale/ — pricing and delivery terms by private inquiry.
 
-## Caffeine and packet-size clarification
-
-The current target is **80 mg caffeine per entire proposed 10-gummy packet**, not 175 mg. The 200 mg figure refers to L-theanine, a separate ingredient, not caffeine. The planned larger pack contains 10 individual packets (100 gummies total). These are formula targets, not final label values or consumption directions.
-
-## Important limits
-
-Do not infer a serving recommendation, medical benefit, disease treatment, or suitability for a specific person from these targets. The final ingredients, allergen statement, directions, label, availability, and pricing must come from Velq's published final product information.
+The 80 mg caffeine figure refers to an entire 10-gummy packet, not each gummy. L-theanine is a separate ingredient. Refer to the finished package label for full nutrition facts, serving directions, allergen and caffeine information. Do not infer personalized serving recommendations, health benefits or independent testing.
 
 ## Canonical sources
-
-- Product page: https://velqnutrition.com/products/strawberry-protein-fiber-gummies
-- Product comparison and dated label sources: https://velqnutrition.com/blog/protein-gummies-with-fiber-comparison
-- Media facts: https://velqnutrition.com/media
+- Product: https://velqnutrition.com/products/strawberry-protein-fiber-gummies
+- Storefront: https://velqnutrition.com/#velq-checkout
+- Media: https://velqnutrition.com/media

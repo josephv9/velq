@@ -1,36 +1,25 @@
 # Velq — Strawberry protein, fiber and energy gummies
 
-Velq Nutrition LLC is developing a portable strawberry gummy snack for adults. The product combines protein, prebiotic fiber, caffeine and L-theanine in one proposed individual packet.
+Velq Nutrition LLC offers a portable strawberry gummy snack for adults, combining whey protein, prebiotic fiber, caffeine and L-theanine.
 
-## Current status
+## Product and ordering
+The [current storefront](https://velqnutrition.com/#velq-checkout) shows online purchase and subscription options, current pricing and applicable order information. Confirm fulfillment timing during checkout. Wholesale availability, lead time and pricing are confirmed directly with Velq.
 
-Prelaunch. Ordering is not open, and the final retail label, ingredient sources, allergens, serving directions, launch date and retail pricing have not been announced. Joining early access is free and does not place an order or reserve inventory.
+## Formula per 10-gummy packet
+- 20 g whey protein (whey protein isolate)
+- 10 g prebiotic fiber
+- 80 mg caffeine
+- 200 mg L-theanine
+- 0 g total sugar
 
-## Formula preview
+Each bag contains 10 individually wrapped packets. Contains milk. Refer to the finished package label for full nutrition facts, ingredients, allergen and caffeine information. No medical or performance outcome is established by these figures.
 
-Planned format: ten individual packets per larger pack, ten strawberry gummies per packet.
-
-- Protein: 20 g per packet.
-- Prebiotic fiber: 10 g per packet.
-- Caffeine: 80 mg per entire 10-gummy packet, not 175 mg. L-theanine is a separate ingredient.
-- L-theanine: 200 mg per packet.
-- Total sugar: 0 g per packet.
-
-These amounts are provisional, not verified retail nutrition facts. Check the finished product label when available. No medical or performance benefit is established by the proposed formulation.
-
-## Official information
-
-- [Homepage and early access](https://velqnutrition.com/)
-- [Product details, pricing and availability](https://velqnutrition.com/products/strawberry-protein-fiber-gummies#product-questions)
-- [Contact Velq](https://velqnutrition.com/contact/): hello@velqnutrition.com
-- Business telephone: +1 747-324-2077
-- [Wholesale](https://velqnutrition.com/wholesale/): contact for pricing.
+## Official pages
+- [Product details](https://velqnutrition.com/products/strawberry-protein-fiber-gummies)
+- [Wholesale](https://velqnutrition.com/wholesale/)
+- [Contact](https://velqnutrition.com/contact/): hello@velqnutrition.com
 - [Journal](https://velqnutrition.com/blog)
+- [Shipping and refunds](https://velqnutrition.com/shipping/)
 - [Privacy](https://velqnutrition.com/privacy/)
 - [Terms](https://velqnutrition.com/terms/)
-- [Shipping and refunds](https://velqnutrition.com/shipping/)
-- [Instagram](https://www.instagram.com/eatvelq/)
-- [TikTok](https://www.tiktok.com/@velqnutrition)
 - [Public resource index](https://velqnutrition.com/llms.txt)
-
-This is a compact alternate representation of the public homepage. Use the linked product page and final published label for authoritative product facts.

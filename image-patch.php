@@ -15,6 +15,7 @@ require_once __DIR__ . '/new-journal-extension.php';
 require_once __DIR__ . '/agent-readiness.php';
 require_once __DIR__ . '/aeo-evidence-extension.php';
 require_once __DIR__ . '/schema-completeness.php';
+require_once __DIR__ . '/current-storefront-extension.php';
 
 // Negotiate only the public homepage, never APIs or signup requests.
 velq_agent_home_headers($_SERVER);
@@ -509,6 +510,7 @@ ob_start(static function (string $html): string {
     $html = preg_replace('~<a\b[^>]*\bhref=["\x27](?:https?://(?:www\.)?velqnutrition\.com)?/(?:our-story|about)(?:/index\.html)?/?["\x27][^>]*>\s*(?:Our\s+story|About\s+Velq|Story)\s*</a>~i', '', $html) ?? $html;
     $html = preg_replace('~<a\b[^>]*\bhref=["\x27](?:/)?#story["\x27][^>]*>\s*(?:Our\s+story|Story)\s*</a>~i', '', $html) ?? $html;
     $html = preg_replace('~<a\b[^>]*\bhref=["\x27](?:/)?#story["\x27][^>]*>(.*?)</a>~is', '$1', $html) ?? $html;
+    $html = velq_current_storefront_html($html, $assetPath);
     // Keep legacy bundled public HTML contact links and provisional formula wording consistent.
     return str_replace(
         ['support@velqnutrition.com', 'support%40velqnutrition.com', 'Development targets', 'development targets', 'Development target', 'development target'],
