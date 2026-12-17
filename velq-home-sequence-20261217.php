@@ -64,7 +64,7 @@ HTML;
   <div class="vq-sequence-inner">
     <div class="vq-ready-card">
       <div class="vq-ready-card-media">
-        <img src="/assets/velq-ready-gummies-20261217.webp" width="1000" height="510" loading="lazy" decoding="async" alt="Strawberry-flavored red gummy bears beside fresh strawberries">
+        <img src="/assets/velq-ready-gummies-v2-20261217.webp" width="1000" height="510" loading="lazy" decoding="async" alt="Strawberry-flavored red gummy bears beside fresh strawberries">
       </div>
       <div class="vq-ready-card-copy">
         <h2 id="vq-ready-heading">More nutrition.<span>Less hassle.</span></h2>
@@ -114,8 +114,8 @@ HTML;
 .vq-sequence-nutrition dt{font-weight:500;font-size:14px;line-height:1.3}
 .vq-sequence-nutrition dd{font-weight:750;font-size:20px;line-height:1.2;margin:0;white-space:nowrap}
 .vq-sequence-nutrition p{font-size:11px}
-#velq-ready.vq-sequence-close{background:#fff;text-align:center;padding:clamp(15px,3vw,36px) clamp(12px,3vw,36px);border-top:1px solid #f0e8e8}
-#velq-ready.vq-sequence-close .vq-ready-card{box-sizing:border-box;display:grid;grid-template-columns:1fr;align-items:center;max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,50px) clamp(15px,3.5vw,42px);gap:14px;background:radial-gradient(ellipse at 50% 25%,#fff8f8 0%,#fff0f2 70%);border-radius:24px;overflow:hidden}
+#velq-ready.vq-sequence-close{background:#fff;text-align:center;padding:clamp(15px,3vw,36px) clamp(12px,3vw,36px);border-top:1px solid #eee}
+#velq-ready.vq-sequence-close .vq-ready-card{box-sizing:border-box;display:grid;grid-template-columns:1fr;align-items:center;max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,50px) clamp(15px,3.5vw,42px);gap:14px;background:#fff;border:1px solid #f0f0f0;border-radius:24px;overflow:hidden}
 #velq-ready.vq-sequence-close .vq-ready-card-media{display:flex;align-items:center;justify-content:center;min-width:0}
 #velq-ready.vq-sequence-close .vq-ready-card-media img{display:block;width:100%;max-width:430px;height:auto;object-fit:contain;animation:vq-ready-gummies-float 5s ease-in-out infinite}
 @keyframes vq-ready-gummies-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
