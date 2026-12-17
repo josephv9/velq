@@ -37,7 +37,7 @@ function velq_visual_polish_20261217(string $html, string $name): string {
 #velq-ready.vq-sequence-close .vq-sequence-cta,
 #velq-ready .vq-ready-button,
 .vq-ready .vq-ready-button,
-a.button.velq-product-cta,a.button.nav-signup,
+a.button.velq-product-cta,body .header a.button.nav-signup,
 #velq-newsletter #vq-team-signup button[type="submit"],
 .vq-cart-drawer #vq-checkout-btn,
 #vq-welcome-popup .vqw-cta{
@@ -47,7 +47,7 @@ a.button.velq-product-cta,a.button.nav-signup,
 #products.vq-shop-top #velq-checkout :is(#vqs-add,#vqs-sticky-buy):not(:disabled):hover,
 #velq-checkout #vq-add:not(:disabled):hover,#velq-subscribe .vqsav-cta:hover,
 #velq-ready.vq-sequence-close .vq-sequence-cta:hover,#velq-ready .vq-ready-button:hover,
-.vq-ready .vq-ready-button:hover,a.button.velq-product-cta:hover,a.button.nav-signup:hover,
+.vq-ready .vq-ready-button:hover,a.button.velq-product-cta:hover,body .header a.button.nav-signup:hover,
 #velq-newsletter #vq-team-signup button[type="submit"]:not(:disabled):hover,
 .vq-cart-drawer #vq-checkout-btn:not(:disabled):hover,#vq-welcome-popup .vqw-cta:not(:disabled):hover{
   background:var(--vq-action-hover)!important;border-color:var(--vq-action-hover)!important;transform:none!important;
@@ -94,13 +94,15 @@ a.button.velq-product-cta,a.button.nav-signup,
 #velq-subscribe .vqsav-benefits li{border:1px solid #e8e5e3!important;border-radius:16px!important;box-shadow:none!important}
 #velq-subscribe .vqsav-icon{background:#fff3f5!important;color:var(--vq-action)!important}
 #velq-subscribe .vqsav-berry{width:clamp(78px,10vw,130px)!important;aspect-ratio:320/309;animation:none!important;transform:rotate(var(--berry-angle))}
-#velq-subscribe .vqsav-berry-top{--berry-lift:4px;animation:vqsav-berry-float 7s ease-in-out infinite!important}
-#velq-subscribe .vqsav-berry-bottom{--berry-lift:0px}
+#velq-subscribe .vqsav-berry-top{left:10px!important;top:10px!important;--berry-lift:4px;animation:vqsav-berry-float 7s ease-in-out infinite!important}
+#velq-subscribe .vqsav-berry-bottom{right:10px!important;bottom:10px!important;--berry-lift:0px}
 #velq-ready.vq-sequence-close .vq-ready-card-media img,#velq-newsletter .vqtf-newsletter-doodles img{animation:none!important;transform:none!important}
 @media(max-width:760px){
   #products.vq-shop-top #velq-checkout .vqs-option{min-height:95px!important;padding-inline:3px!important}
   #products.vq-shop-top #velq-checkout .vq-conversion-assurance .vq-sequence-trust{font-size:11px;gap:4px 10px}
-  #velq-subscribe .vqsav-berry{width:65px!important}
+  #velq-subscribe .vqsav-berry{width:62px!important}
+  #velq-subscribe .vqsav-berry-top{left:4px!important;top:5px!important}
+  #velq-subscribe .vqsav-berry-bottom{right:4px!important;bottom:5px!important}
 }
 @media(prefers-reduced-motion:reduce){#velq-subscribe .vqsav-berry-top{animation:none!important}}
 </style>
