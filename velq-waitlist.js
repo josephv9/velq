@@ -99,7 +99,8 @@
     const inputStates = new Map();
     if (!feedback.id) feedback.id = `${form.id}-feedback`;
     feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite'); feedback.setAttribute('aria-atomic', 'true'); feedback.tabIndex = -1;
-    form.setAttribute('aria-describedby', feedback.id);
+    const descriptions = [form.getAttribute('aria-describedby'), feedback.id].filter(Boolean).join(' ');
+    form.setAttribute('aria-describedby', descriptions);
     if (form.elements.email) {
       form.elements.email.setAttribute('autocapitalize', 'none'); form.elements.email.setAttribute('spellcheck', 'false'); form.elements.email.setAttribute('inputmode', 'email'); form.elements.email.setAttribute('aria-describedby', feedback.id);
     }
@@ -142,8 +143,11 @@
       if (submitting || state === 'confirmed') return;
       if (busy) { feedback.textContent = 'Another signup is being checked. Please wait a moment.'; return; }
       const checking = Boolean(receipt());
-      if (!checking && (!form.reportValidity() || !form.elements.consent?.checked)) return;
-      const body = checking ? null : { email: form.elements.email.value.trim(), interest: 'strawberry', consent: form.elements.consent.checked, company: form.elements.company?.value || '' };
+      // Only the dedicated newsletter form may use its disclosed signup action as consent.
+      const consentOnSubmit = form.id === 'vq-team-signup' && form.dataset.consentOnSubmit === 'true' && Boolean(form.querySelector('#vq-newsletter-consent'));
+      const consent = consentOnSubmit || form.elements.consent?.checked === true;
+      if (!checking && ((consentOnSubmit && resume) || !form.reportValidity() || !consent)) return;
+      const body = checking ? null : { email: form.elements.email.value.trim(), interest: 'strawberry', consent, company: form.elements.company?.value || '' };
       submitting = true; if (!checking) track('waitlist_submit', context);
       setState(checking ? 'checking' : 'submitting', checking ? 'Your request is saved. We’re checking confirmation…' : '');
       try {
