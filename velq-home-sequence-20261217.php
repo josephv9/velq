@@ -160,5 +160,75 @@ HTML;
 }
 </style>
 CSS;
+    // Redesign only the known homepage newsletter, preserving its form contract and full consent wording.
+    $newsletterOriginal = <<<'NEWSLETTER_HTML'
+<section class="vqtf-newsletter" id="velq-newsletter" aria-labelledby="vq-team-title">
+    <div class="vqtf-newsletter-inner">
+      <div class="vqtf-newsletter-copy">
+        <h2 id="vq-team-title">Make every day <span>sweeter.</span></h2>
+        <p class="vqtf-lead">Be the first to hear about new Velq drops, insider-only offers, and simple wellness tips for your everyday routine.</p>
+      </div>
+      <form id="vq-team-signup" action="#" method="post" aria-describedby="vq-newsletter-consent" data-consent-on-submit="true">
+        <p id="vq-newsletter-consent" class="vqtf-consent">By signing up, you agree to receive marketing emails from Velq Nutrition. Consent is not a condition of purchase. Unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
+        <label class="vqtf-sr" for="vq-team-email">Your email address</label>
+        <div class="vqtf-input-row"><input id="vq-team-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required><button type="submit">Sign me up</button></div>
+        <p class="vqtf-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+NEWSLETTER_HTML;
+    $newsletterUpdated = <<<'NEWSLETTER_HTML'
+<section class="vqtf-newsletter" id="velq-newsletter" aria-labelledby="vq-team-title">
+    <div class="vqtf-newsletter-inner">
+      <div class="vqtf-newsletter-copy">
+        <div class="vqtf-newsletter-doodles" aria-hidden="true">
+          <img class="vqtf-newsletter-berry" src="/assets/velq-newsletter-strawberry-20261217.webp" width="320" height="309" loading="lazy" decoding="async" alt="">
+          <img class="vqtf-newsletter-smile" src="/assets/velq-newsletter-smile-20261217.webp" width="320" height="282" loading="lazy" decoding="async" alt="">
+        </div>
+        <h2 id="vq-team-title">Make every day <span>sweeter.</span></h2>
+        <p class="vqtf-lead">New drops, exclusive offers and simple wellness tips. Straight to your inbox.</p>
+      </div>
+      <form id="vq-team-signup" action="#" method="post" aria-describedby="vq-newsletter-consent" data-consent-on-submit="true">
+        <label class="vqtf-sr" for="vq-team-email">Your email address</label>
+        <div class="vqtf-input-row">
+          <input id="vq-team-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+          <p id="vq-newsletter-consent" class="vqtf-consent">By signing up, you agree to receive marketing emails from Velq Nutrition. Consent is not a condition of purchase. Unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
+          <button type="submit">Sign me up</button>
+        </div>
+        <p class="vqtf-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+NEWSLETTER_HTML;
+    if (substr_count($html, $newsletterOriginal) === 1) {
+        $html = str_replace($newsletterOriginal, $newsletterUpdated, $html);
+        $newsletterStyles = <<<'NEWSLETTER_CSS'
+<style id="velq-newsletter-design-20261217">
+#velq-newsletter.vqtf-newsletter{box-sizing:border-box;background:#fff!important;color:#171717;padding:clamp(28px,5vw,56px) clamp(20px,5vw,48px)!important;border-top:1px solid #ededed;border-bottom:1px solid #ededed;overflow:hidden}
+#velq-newsletter .vqtf-newsletter-inner{box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;width:100%;max-width:940px;margin:0 auto!important;gap:22px!important}
+#velq-newsletter .vqtf-newsletter-copy{position:relative;box-sizing:border-box;width:100%;max-width:800px;text-align:center;margin:0 auto!important}
+#velq-newsletter .vqtf-newsletter-doodles{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px;min-height:84px;margin:0 0 12px;pointer-events:none}
+#velq-newsletter .vqtf-newsletter-doodles img{display:block;object-fit:contain;width:clamp(72px,20vw,108px);height:auto;max-height:108px;flex:none;animation:vq-newsletter-float 5.6s ease-in-out infinite}
+#velq-newsletter .vqtf-newsletter-doodles .vqtf-newsletter-smile{animation-delay:-2.2s;width:clamp(68px,18vw,102px)}
+@keyframes vq-newsletter-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){#velq-newsletter .vqtf-newsletter-doodles img{animation:none}}
+#velq-newsletter #vq-team-title{font-family:inherit;font-size:clamp(33px,5.1vw,58px)!important;font-weight:800!important;line-height:1.03!important;letter-spacing:-.048em!important;color:#111!important;text-align:center!important;max-width:none!important;margin:0 0 18px!important}
+#velq-newsletter #vq-team-title span{display:block;color:#d6002a!important}
+#velq-newsletter .vqtf-lead{font-size:clamp(15px,1.6vw,19px)!important;line-height:1.5!important;color:#4a4a4a!important;max-width:590px!important;text-align:center!important;margin:0 auto!important}
+#velq-newsletter #vq-team-signup{box-sizing:border-box;display:block!important;width:100%;max-width:580px!important;margin:0 auto!important}
+#velq-newsletter #vq-team-signup .vqtf-input-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important;width:100%;margin:0!important}
+#velq-newsletter #vq-team-email{box-sizing:border-box;display:block;width:100%!important;min-width:0;min-height:56px;border:1.5px solid #b7b7b7!important;border-radius:999px!important;background:#fff!important;color:#171717!important;padding:14px 20px!important;font-size:16px!important}
+#velq-newsletter .vqtf-consent{font-size:clamp(11px,1.15vw,13px)!important;line-height:1.5!important;color:#505050!important;text-align:left!important;margin:0!important;padding:0 4px!important}
+#velq-newsletter .vqtf-consent a{color:#333!important;text-decoration:underline!important;text-underline-offset:2px}
+#velq-newsletter #vq-team-signup button[type="submit"]{box-sizing:border-box;display:block;width:100%!important;min-height:56px;border:0!important;border-radius:999px!important;background:#d6002a!important;color:#fff!important;font-size:clamp(17px,1.8vw,21px)!important;font-weight:750!important;padding:14px 20px!important;transition:background-color .18s ease}
+#velq-newsletter #vq-team-signup button[type="submit"]:hover{background:#b90024!important}
+#velq-newsletter #vq-team-signup button[type="submit"]:focus-visible,#velq-newsletter #vq-team-email:focus-visible{outline:3px solid #99203c;outline-offset:3px}
+#velq-newsletter .vqtf-status:empty{display:none!important}
+@media(min-width:761px){#velq-newsletter .vqtf-newsletter-copy{padding:0 120px}#velq-newsletter .vqtf-newsletter-doodles{position:absolute;inset:10px 0 auto;min-height:110px;margin:0}#velq-newsletter .vqtf-newsletter-doodles img{width:108px}#velq-newsletter .vqtf-newsletter-doodles .vqtf-newsletter-smile{width:102px}}
+@media(max-width:400px){#velq-newsletter #vq-team-title{font-size:clamp(29px,9vw,36px)!important}#velq-newsletter .vqtf-newsletter-inner{gap:18px!important}#velq-newsletter .vqtf-newsletter-doodles{min-height:70px;margin-bottom:9px}}
+</style>
+NEWSLETTER_CSS;
+        $css .= $newsletterStyles;
+    }
     return substr_replace($html, $css, (int) strripos($html, '</head>'), 0);
 }
