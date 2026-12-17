@@ -69,7 +69,19 @@ if ($method === 'GET') {
             }
             $bodyEnd = strripos($html, '</body>');
             if ($bodyEnd !== false && $welcomeAvailable) {
-                $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js?v=20261217-teaser" defer></script>', $bodyEnd, 0);
+                $html = substr_replace($html, '<script src="/assets/velq-welcome10-white-v2.js?v=20261217-auto-code" defer></script>', $bodyEnd, 0);
+                // Both approved product pages use this exact cart handoff. Preserve their
+                // existing cart state, validation, analytics and redirect; only add the offer.
+                $html = str_replace(
+                    "headers:{'Content-Type':'application/json'},body:JSON.stringify(items)",
+                    "headers:window.VelqWelcomeOffer ? window.VelqWelcomeOffer.checkoutHeaders(items) : {'Content-Type':'application/json'},body:JSON.stringify(items)",
+                    $html
+                );
+                $html = str_replace(
+                    "if(response.ok&&data.url){msg.textContent='Opening Shopify checkout…';",
+                    "if(response.ok&&data.url){if(data.welcomeStatus==='unavailable'&&!window.confirm('We could not attach VELQ10 automatically. Continue to checkout and enter the code there?')){msg.textContent='Your welcome code is saved. Please try again.';return}msg.textContent='Opening Shopify checkout…';",
+                    $html
+                );
             }
             echo velq_launch_navigation($html);
         } else {

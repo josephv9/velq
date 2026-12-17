@@ -13,7 +13,17 @@
   const teaserDismissedKey = 'velq_welcome10_teaser_dismissed_until_v1';
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-  const isJoined = () => joinedHere || Boolean(read(joinedKey));
+  const isJoined = () => joinedHere || read(joinedKey) === '1';
+  // Functional offer state only: no email or optional tracking data is saved.
+  window.VelqWelcomeOffer = Object.freeze({
+    checkoutHeaders(items) {
+      const headers = {'Content-Type':'application/json'};
+      if (isJoined() && Array.isArray(items) && items.some(item => item.plan === 'once')) {
+        headers['X-Velq-Welcome-Code'] = code;
+      }
+      return headers;
+    }
+  });
   const isDismissed = () => dismissedHere || Number(read(dismissedKey))>Date.now();
   const dismiss = () => { dismissedHere=true; write(dismissedKey, String(Date.now()+7*864e5)); };
   function syncTeaser() {
@@ -40,7 +50,7 @@
     if (!document.createElement('dialog').showModal) return false;
     attempted=true; previous=document.activeElement;
     dialog=document.createElement('dialog');dialog.id='vq-welcome-popup';dialog.setAttribute('aria-labelledby','vqw-title');
-    dialog.innerHTML='<div class="vqw-inner"><button class="vqw-close" type="button" aria-label="Close offer">×</button><div class="vqw-entry"><img class="vqw-logo" src="/assets/velq-rounded-wordmark-black.png" alt="Velq" width="88" height="36"><h2 id="vqw-title" class="vqw-value" tabindex="-1">10% OFF</h2><p class="vqw-sub">Your first Velq order.</p><p class="vqw-intro">A little something to get you started.</p><form class="vqw-form"><label class="vqw-label" for="vqw-email">Email address</label><input type="email" id="vqw-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="Email address"><button class="vqw-cta" type="submit">Get my 10% off</button><p class="vqw-error" role="status" aria-live="polite"></p><p class="vqw-terms">By signing up, you agree to receive Velq marketing emails. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</p><p class="vqw-terms vqw-restrictions">First one-time order only. Cannot be combined with other product or order discounts.</p></form><button class="vqw-skip" type="button">No thanks, keep shopping</button></div><div class="vqw-success" hidden><h2 tabindex="-1">Your welcome code</h2><div class="vqw-code">VELQ10</div><p>Enter this at checkout for 10% off your first one-time order. Check your inbox to confirm your email and receive future Velq updates.</p><button class="vqw-copy" type="button">Copy code</button><button class="vqw-cta vqw-shop" type="button">Continue shopping</button></div></div>';
+    dialog.innerHTML='<div class="vqw-inner"><button class="vqw-close" type="button" aria-label="Close offer">×</button><div class="vqw-entry"><img class="vqw-logo" src="/assets/velq-rounded-wordmark-black.png" alt="Velq" width="88" height="36"><h2 id="vqw-title" class="vqw-value" tabindex="-1">10% OFF</h2><p class="vqw-sub">Your first Velq order.</p><p class="vqw-intro">A little something to get you started.</p><form class="vqw-form"><label class="vqw-label" for="vqw-email">Email address</label><input type="email" id="vqw-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="Email address"><button class="vqw-cta" type="submit">Get my 10% off</button><p class="vqw-error" role="status" aria-live="polite"></p><p class="vqw-terms">By signing up, you agree to receive Velq marketing emails. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</p><p class="vqw-terms vqw-restrictions">First one-time order only. Cannot be combined with other product or order discounts.</p></form><button class="vqw-skip" type="button">No thanks, keep shopping</button></div><div class="vqw-success" hidden><h2 tabindex="-1">Your 10% off is saved!</h2><div class="vqw-code">VELQ10</div><p>Your code will be automatically applied to your eligible first one-time order at checkout. Check your inbox to confirm your email.</p><button class="vqw-copy" type="button">Copy code</button><button class="vqw-cta vqw-shop" type="button">Continue shopping</button></div></div>';
     document.body.append(dialog);
     const form=dialog.querySelector('form'),input=form.elements.email,button=form.querySelector('button[type=submit]'),feedback=form.querySelector('.vqw-error');
     dialog.querySelector('.vqw-close').onclick=close;dialog.querySelector('.vqw-skip').onclick=close;
@@ -60,7 +70,7 @@
         const res=await fetch('https://a.klaviyo.com/client/subscriptions?company_id='+company,{method:'POST',headers:{'Content-Type':'application/vnd.api+json','Accept':'application/vnd.api+json',revision:'2026-10-15'},body:JSON.stringify(body),credentials:'omit',signal:AbortSignal.timeout(12000)});
         if(!res.ok)throw new Error('Signup was not accepted');
         joinedHere=true;write(joinedKey,'1');input.value='';syncTeaser();
-        if(dialog?.open){dialog.querySelector('.vqw-entry').hidden=true;dialog.querySelector('.vqw-success').hidden=false;dialog.setAttribute('aria-label','Your welcome code');dialog.removeAttribute('aria-labelledby');dialog.querySelector('.vqw-success h2').focus()}
+        if(dialog?.open){dialog.querySelector('.vqw-entry').hidden=true;dialog.querySelector('.vqw-success').hidden=false;dialog.setAttribute('aria-label','Your 10% off is saved');dialog.removeAttribute('aria-labelledby');dialog.querySelector('.vqw-success h2').focus()}
       } catch { if(dialog?.open)feedback.textContent='We could not save your signup. Please try again.'; }
       finally {inFlight=false;button.disabled=false;button.textContent='Get my 10% off';syncTeaser()}
     });

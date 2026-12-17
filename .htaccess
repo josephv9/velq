@@ -20,6 +20,9 @@ php_value auto_prepend_file image-patch.php
   RewriteRule ^(?:products/strawberry-protein-fiber-gummies|shipping|refund|terms)(?:/|/index\.html)?$ launch-release.php [END]
   RewriteRule ^__velq_(?:gallery_hero_20261216|gallery_bag_20261216|goals_recovery_v1|goals_social_v1|goals_energy_v1|floating_strawberry_v4)\.webp$ launch-release.php [END]
 
+  # Live storefront cart creation and welcome discount (Shopify validates eligibility).
+  RewriteRule ^__velq_cart/?$ velq-cart-checkout.php [END]
+
   # QR reward landing page + private server-side single-claim API.
   RewriteRule ^claim-api\.php$ - [F,L,NC]
   RewriteRule ^api/claim/?$ claim-api.php [END]
