@@ -87,6 +87,8 @@ if ($method === 'GET') {
             $html = velq_conversion_20261217($html, $name);
             require_once __DIR__ . '/velq-home-sequence-20261217.php';
             $html = velq_home_sequence_20261217($html, $name);
+            require_once __DIR__ . '/velq-visual-polish-20261217.php';
+            $html = velq_visual_polish_20261217($html, $name);
             echo velq_launch_navigation($html);
         } else {
             readfile($file);
