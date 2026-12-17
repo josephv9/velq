@@ -14,6 +14,12 @@ php_value auto_prepend_file image-patch.php
   # Retired brand story and legacy About alias.
   RewriteRule ^(?:our-story|about)(?:/index\.html)?/?$ / [R=301,L,NC]
 
+  # Serve the approved preorder release from private storage; preserve its routes on every Git deployment.
+  RewriteRule ^launch-release\.php$ - [F,END,NC]
+  RewriteRule ^(?:index\.html)?$ launch-release.php [END]
+  RewriteRule ^(?:products/strawberry-protein-fiber-gummies|shipping|refund|terms)(?:/|/index\.html)?$ launch-release.php [END]
+  RewriteRule ^__velq_(?:gallery_hero_20261216|gallery_bag_20261216|goals_recovery_v1|goals_social_v1|goals_energy_v1|floating_strawberry_v4)\.webp$ launch-release.php [END]
+
   # QR reward landing page + private server-side single-claim API.
   RewriteRule ^claim-api\.php$ - [F,L,NC]
   RewriteRule ^api/claim/?$ claim-api.php [END]

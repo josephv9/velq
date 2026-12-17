@@ -58,16 +58,9 @@ function velq_agent_org_data(array $node): array
             'https://www.instagram.com/eatvelq/',
             'https://www.tiktok.com/@velqnutrition'
         ])));
-        // Owner-approved public business contact details (mailing address, not a storefront).
+        // Owner-approved public contact details; street address is not published.
         $node['telephone'] = '+1 747-324-2077';
-        $node['address'] = [
-            '@type' => 'PostalAddress',
-            'streetAddress' => '10847 Moorpark',
-            'addressLocality' => 'North Hollywood',
-            'addressRegion' => 'CA',
-            'postalCode' => '91602',
-            'addressCountry' => 'US'
-        ];
+        unset($node['address']);
     }
     foreach ($node as $key => $value) {
         if (is_array($value)) $node[$key] = velq_agent_org_data($value);

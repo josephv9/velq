@@ -1,0 +1,51 @@
+<?php
+declare(strict_types=1);
+
+// Serve only the approved launch files from private hosting storage.
+// Keep these routes in the repository so routine contact/legal page changes cannot revert the launch.
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$pages = [
+    '/' => 'home.html',
+    '/products/strawberry-protein-fiber-gummies' => 'product.html',
+    '/shipping' => 'shipping.html',
+    '/refund' => 'refund.html',
+    '/terms' => 'terms.html',
+];
+$images = [
+    '/__velq_gallery_hero_20261216.webp',
+    '/__velq_gallery_bag_20261216.webp',
+    '/__velq_goals_recovery_v1.webp',
+    '/__velq_goals_social_v1.webp',
+    '/__velq_goals_energy_v1.webp',
+    '/__velq_floating_strawberry_v4.webp',
+];
+$normalized = preg_replace('~/index\.html$~', '', $path) ?? $path;
+$normalized = rtrim($normalized, '/') ?: '/';
+$isImage = in_array($path, $images, true);
+$name = $isImage ? ltrim($path, '/') : ($pages[$normalized] ?? '');
+
+// The legacy global auto-prepend output filter must never rewrite the approved storefront or image bytes.
+while (ob_get_level() > 0 && @ob_end_clean()) {}
+header('X-Content-Type-Options: nosniff');
+if ($method !== 'GET' && $method !== 'HEAD') {
+    header('Allow: GET, HEAD');
+    http_response_code(405);
+    exit;
+}
+if ($name === '') {
+    http_response_code(404);
+    exit;
+}
+$release = dirname(__DIR__) . '/private/launch-release-20261216';
+$file = $release . '/' . $name;
+if (!is_file($file) || !is_readable($file)) {
+    http_response_code(503);
+    header('Cache-Control: no-store');
+    header('Content-Type: text/plain; charset=utf-8');
+    echo 'This page is temporarily unavailable.';
+    exit;
+}
+header('Content-Type: ' . ($isImage ? 'image/webp' : 'text/html; charset=utf-8'));
+header('Cache-Control: ' . ($isImage ? 'public, max-age=86400' : 'no-cache, must-revalidate'));
+if ($method === 'GET') readfile($file);
