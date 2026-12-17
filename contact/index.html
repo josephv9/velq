@@ -5,8 +5,44 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Velq"><meta property="og:title" content="Contact | Velq"><meta property="og:description" content="Contact Velq for product questions, feedback, and partnerships."><meta property="og:url" content="https://velqnutrition.com/contact/">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/velq-simple-pages-20261031.css">
-<script src="/analytics-config.js" defer></script><script src="/analytics.js" defer></script></head>
+<script src="/analytics-config.js" defer></script><script src="/analytics.js" defer></script><style>
+.contact-intro{max-width:650px}.contact-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+.contact-form{padding:26px;border:1px solid #e7e7e7;border-radius:14px;background:#fff;display:grid;gap:18px;min-width:0}
+.contact-form h2,.contact-details h2{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin:0 0 4px}
+.contact-form label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.contact-form input:not([type=hidden]),.contact-form select,.contact-form textarea{display:block;width:100%;font:inherit;font-size:16px;color:#111;background:#fff;border:1px solid #c9c9c9;border-radius:6px;padding:12px;min-width:0}
+.contact-form textarea{min-height:140px;resize:vertical}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid #E4002B;outline-offset:2px}
+.contact-form .btn{width:100%;border:0;cursor:pointer;font-size:16px;min-height:48px}
+.contact-form .btn:disabled{opacity:.65;cursor:wait}
+.contact-form .privacy-note{font-size:13px;line-height:1.5;margin:0;color:#555}
+.contact-status{font-size:14px;line-height:1.5;margin:0;padding:12px;border-radius:6px;background:#f4f4f4}
+.contact-status[hidden]{display:none}
+.contact-status[data-state=error]{background:#fff0f2;color:#9b0030}
+.contact-status[data-state=success]{background:#ecf7ef;color:#155b30}
+.contact-details{padding-top:7px;min-width:0}.contact-details p,.contact-details address{font-size:15px;margin:14px 0;line-height:1.6;color:#444;font-style:normal}.contact-details .email{font-size:15px;margin:0}
+.contact-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+@media(max-width:680px){.contact-layout{grid-template-columns:1fr;gap:30px}.contact-form{padding:20px}.contact-details{padding:0}.contact-intro{margin-bottom:18px}}
+</style>
+<script src="/contact/form.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><a href="/" aria-label="Velq home"><img class="logo" src="/assets/velq-bag-wordmark-20261031.svg" alt="Velq" width="100" height="51"></a><nav aria-label="Main navigation"><a href="/#products">Meet Velq</a><a class="btn" href="/#waitlist">Get Early Access</a></nav></header>
-<main id="main"><p class="eyebrow">Contact</p><h1>Questions about Velq or interested in working together? Get in touch.</h1><p>For product questions, feedback, or partnerships, contact Velq Nutrition LLC.</p><a class="email" href="mailto:hello@velqnutrition.com">hello@velqnutrition.com</a><p>Business telephone: <a href="tel:+17473242077">+1 747-324-2077</a></p><p>Business mailing address:</p><address>Velq Nutrition LLC<br>10847 Moorpark<br>North Hollywood, CA 91602<br>United States</address></main>
+<main id="main"><h1>Contact us</h1><p class="contact-intro">Have a question about your order, our products, or working with Velq? Send us a message.</p>
+<div class="contact-layout">
+<form id="contact-form" class="contact-form" method="post" action="/contact/send.php" accept-charset="UTF-8">
+  <h2>Send a message</h2>
+  <div><label for="contact-name">Full name</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+  <div><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+  <div><label for="contact-topic">What can we help with?</label><select id="contact-topic" name="topic" required><option value="" selected disabled>Select a topic</option><option value="Order or shipping">Order or shipping</option><option value="Product question">Product question</option><option value="Wholesale or partnerships">Wholesale or partnerships</option><option value="Other">Other</option></select></div>
+  <div><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" maxlength="3000" placeholder="How can we help?" required></textarea></div>
+  <div class="contact-trap" aria-hidden="true"><label for="contact-website">Leave this field blank</label><input id="contact-website" name="website" type="text" autocomplete="off" tabindex="-1"></div>
+  <p class="privacy-note">Please do not include payment card information. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  <button type="submit" class="btn">Send message</button>
+  <p id="contact-status" class="contact-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<section class="contact-details" aria-label="Other ways to contact Velq"><h2>Other ways to reach us</h2>
+<a class="email" href="mailto:hello@velqnutrition.com">hello@velqnutrition.com</a>
+<p>Business telephone: <a href="tel:+17473242077">+1 747-324-2077</a></p>
+<p>Business mailing address:</p><address>Velq Nutrition LLC<br>10847 Moorpark<br>North Hollywood, CA 91602<br>United States</address></section>
+</div></main>
 <footer class="site"><div class="cols"><span>© 2026 Velq Nutrition LLC</span><nav aria-label="Footer navigation"><a href="/contact/">Contact</a><a href="/wholesale/">Wholesale</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer></body></html>
