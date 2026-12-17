@@ -108,7 +108,14 @@ HTML;
 .vq-sequence-nutrition dd{font-weight:750;font-size:20px;line-height:1.2;margin:0;white-space:nowrap}
 .vq-sequence-nutrition p{font-size:11px}
 #velq-ready.vq-sequence-close{background:#f7f6f4;text-align:center;padding:clamp(34px,5vw,72px) 16px;border-top:1px solid #ebe8e6}
-.vq-sequence-close h2{margin-bottom:10px}
+#velq-ready.vq-sequence-close h2{font-size:clamp(28px,3.5vw,44px)!important;line-height:1.12!important;text-align:center!important;letter-spacing:-.04em!important;max-width:none!important;margin:0 0 10px!important}
+@media(min-width:761px){
+  #products.vq-shop-top #velq-checkout .vqs-option{min-height:100px!important;padding:9px 8px 21px!important;gap:4px!important}
+  #products.vq-shop-top #velq-checkout .vqs-purchase{margin-top:9px!important;margin-bottom:6px!important}
+  #products.vq-shop-top #velq-checkout .vqs-choice{padding-top:8px!important;padding-bottom:8px!important}
+  #products.vq-shop-top #velq-checkout #vqs-frequency-wrap{padding-top:7px!important;padding-bottom:7px!important}
+  #products.vq-shop-top #velq-checkout .vqs-saving-summary{margin-top:8px!important;margin-bottom:8px!important}
+}
 .vq-sequence-close p{margin-bottom:20px;font-size:15px}
 .vq-sequence-close .vq-sequence-cta{display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:48px;width:min(350px,100%);padding:13px 20px;background:#171717;color:white;border-radius:28px;font-size:16px;font-weight:700;text-decoration:none}
 .vq-sequence-close .vq-sequence-cta:hover{background:#333}
