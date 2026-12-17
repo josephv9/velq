@@ -204,7 +204,7 @@ NEWSLETTER_HTML;
         $html = str_replace($newsletterOriginal, $newsletterUpdated, $html);
         $newsletterStyles = <<<'NEWSLETTER_CSS'
 <style id="velq-newsletter-design-20261217">
-#velq-newsletter.vqtf-newsletter{box-sizing:border-box;background:#fff!important;color:#171717;padding:clamp(28px,5vw,56px) clamp(20px,5vw,48px)!important;border-top:1px solid #ededed;border-bottom:1px solid #ededed;overflow:hidden}
+#vq-team-footer #velq-newsletter.vqtf-newsletter{box-sizing:border-box;background:#fff!important;color:#171717;padding:clamp(28px,5vw,56px) clamp(20px,5vw,48px)!important;border-top:1px solid #ededed;border-bottom:1px solid #ededed;overflow:hidden}
 #velq-newsletter .vqtf-newsletter-inner{box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;width:100%;max-width:940px;margin:0 auto!important;gap:22px!important}
 #velq-newsletter .vqtf-newsletter-copy{position:relative;box-sizing:border-box;width:100%;max-width:800px;text-align:center;margin:0 auto!important}
 #velq-newsletter .vqtf-newsletter-doodles{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px;min-height:84px;margin:0 0 12px;pointer-events:none}
