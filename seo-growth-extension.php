@@ -348,7 +348,6 @@ HTML;
         $html = str_replace(['href="/privacy"', 'href="/contact"'], ['href="/privacy/"', 'href="/contact/"'], $html);
     }
     if ($path === '/blog') $html = str_replace('href="/tools/protein-fiber-calculator/"', 'href="/tools/protein-fiber-calculator"', $html);
-    if ($path === '/') $html = str_replace('href="/about"', 'href="/our-story/"', $html);
 
     $html = velq_growth_related_links($html, $path);
     $html = velq_growth_editorial_link($html, $path);

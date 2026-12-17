@@ -50,6 +50,7 @@ function velq_release_sitemap_dates(string $xml, string $path): string
         $entry = $match[0];
         if (!preg_match('~<loc>\s*([^<]+?)\s*</loc>~', $entry, $loc)) return $entry;
         $url = trim($loc[1]);
+        if (preg_match('~^https://(?:www\.)?velqnutrition\.com/(?:our-story|about)/?$~i', $url)) return '';
         if (!isset($updated[$url])) return $entry;
         $entry = preg_replace('~\s*<lastmod>[^<]*</lastmod>~', '', $entry) ?? $entry;
         return preg_replace('~</loc>~', '</loc><lastmod>' . $updated[$url] . '</lastmod>', $entry, 1) ?? $entry;
@@ -504,6 +505,10 @@ ob_start(static function (string $html): string {
     $html = velq_agent_home_response(velq_favicon_response(velq_new_journal_response($html, $assetPath)), $assetPath);
     $html = velq_brand_editorial_response($html, $assetPath);
     $html = velq_schema_completeness($html, $assetPath);
+    // Remove legacy story links from packed and generated page navigation.
+    $html = preg_replace('~<a\b[^>]*\bhref=["\x27](?:https?://(?:www\.)?velqnutrition\.com)?/(?:our-story|about)(?:/index\.html)?/?["\x27][^>]*>\s*(?:Our\s+story|About\s+Velq|Story)\s*</a>~i', '', $html) ?? $html;
+    $html = preg_replace('~<a\b[^>]*\bhref=["\x27](?:/)?#story["\x27][^>]*>\s*(?:Our\s+story|Story)\s*</a>~i', '', $html) ?? $html;
+    $html = preg_replace('~<a\b[^>]*\bhref=["\x27](?:/)?#story["\x27][^>]*>(.*?)</a>~is', '$1', $html) ?? $html;
     // Keep legacy bundled public HTML contact links and provisional formula wording consistent.
     return str_replace(
         ['support@velqnutrition.com', 'support%40velqnutrition.com', 'Development targets', 'development targets', 'Development target', 'development target'],

@@ -18,7 +18,6 @@ Use the live product page and current package label as the source of truth for p
 ## Canonical pages
 
 - Home: https://velqnutrition.com/
-- Our story: https://velqnutrition.com/our-story/
 - Product status: https://velqnutrition.com/products/strawberry-protein-fiber-gummies
 - Media facts: https://velqnutrition.com/media
 - Wholesale inquiries: https://velqnutrition.com/wholesale/
