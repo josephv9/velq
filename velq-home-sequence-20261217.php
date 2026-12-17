@@ -64,7 +64,7 @@ HTML;
   <div class="vq-sequence-inner">
     <div class="vq-ready-card">
       <div class="vq-ready-card-media">
-        <img src="/assets/velq-ready-gummies-v2-20261217.webp" width="1000" height="510" loading="lazy" decoding="async" alt="Strawberry-flavored red gummy bears beside fresh strawberries">
+        <img src="/assets/velq-ready-gummies-only-20261217.webp" width="1000" height="510" loading="lazy" decoding="async" alt="Two red strawberry-flavored gummy bears, one upright and one lying sideways">
       </div>
       <div class="vq-ready-card-copy">
         <h2 id="vq-ready-heading">More nutrition.<span>Less hassle.</span></h2>
