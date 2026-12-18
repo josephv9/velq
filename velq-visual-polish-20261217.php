@@ -108,7 +108,8 @@ a.button.velq-product-cta,body .header a.button.nav-signup,
 </style>
 CSS;
     $html = substr_replace($html, $css, (int) strripos($html, '</head>'), 0);
-    return velq_offer_clarity_20261218($html, $name);
+    $html = velq_offer_clarity_20261218($html, $name);
+    return velq_cro_layout_20261218($html, $name);
 }
 
 
@@ -189,4 +190,91 @@ JS
 </style>
 CSS;
     return substr_replace($html, $css, (int)strripos($html, '</head>'), 0);
+}
+
+
+/** Conversion layout: less pre-purchase copy, real urgency immediately after the CTA. */
+function velq_cro_layout_20261218(string $html, string $name): string {
+    if (!in_array($name, ['home.html','product.html'], true) || strpos($html,'id="velq-cro-layout-20261218"') !== false) return $html;
+    $home = $name === 'home.html';
+    $original = $html;
+    $batch = '<p class="vq-conversion-batch"><strong>Limited first production batch</strong><span>Estimated dispatch January 11–17, 2027. Payment due at checkout. Cancel before dispatch for a full refund.</span></p>';
+    $newBatch = '<p class="vq-conversion-batch"><strong><span class="vq-cro-dot" aria-hidden="true"></span>Limited first production batch</strong><span>Estimated dispatch January 11–17, 2027. Payment due at checkout. Cancel before dispatch for a full refund.</span></p>';
+    if (substr_count($html,$batch)!==1) return $original;
+    if ($home) {
+        $trust = '<ul class="vq-sequence-trust" aria-label="Purchase benefits"><li>Secure checkout</li><li id="vq-offer-shipping">Free shipping on this pack</li><li><a href="/shipping/#refunds">30-day unopened returns</a></li></ul>';
+        $tagline = '<p class="vq-conversion-tagline">More nutrition. Less hassle. No mixing or shaker.</p>';
+        $from = '<div class="vq-conversion-assurance">'.$trust.$batch.'</div>';
+        if (substr_count($html,$from)!==1 || substr_count($html,$tagline)!==1) return $original;
+        $html = str_replace([$from,$tagline],['<div class="vq-conversion-assurance">'.$newBatch.$trust.'</div>',''],$html);
+    } else {
+        // Keep the approved purchase form and all of its IDs; relocate it into the
+        // original hero's copy column instead of a second, repeated product section.
+        $pattern = '~(<div class="velq-product-copy">\s*<p class="velq-product-eyebrow">STRAWBERRY · FOUNDING BATCH</p>\s*<h1 id="product-title">.*?</h1>)(.*?)\s*</div>\s*</section>\s*(<section id="velq-checkout" aria-labelledby="vq-checkout-heading">.*?</section>)(?=<dialog id="velq-ingredient-dialog")~s';
+        if (preg_match_all($pattern,$html,$m)!==1) return $original;
+        $oldCopy = $m[2][0];
+        if (strpos($oldCopy,'class="velq-product-disclosure"')===false || strpos($oldCopy,'class="velq-product-cta')===false) return $original;
+        $form = $m[3][0];
+        $oldHeading = '<h2 id="vq-checkout-heading">Velq Strawberry Gummies</h2>';
+        $oldIntro = '<p class="vq-intro">Choose your pack. Save up to 38% with flexible refills.</p>';
+        $facts = '<div class="vq-facts"><span>20g protein</span><span>10g prebiotic fiber</span><span>80mg caffeine</span><span>200mg L-theanine</span></div>';
+        $billing = '<p class="vq-subsmall">For subscriptions, your first payment is due at checkout and recurring billing follows the selected interval.</p>';
+        foreach ([$oldHeading,$oldIntro,$facts,$billing,$batch] as $anchor) {
+            if (substr_count($form,$anchor)!==1) return $original;
+        }
+        $newFacts = '<p class="vq-cro-flavor">Strawberry · Zero sugar</p><ul class="vq-cro-facts"><li><strong>20g</strong> whey protein</li><li><strong>10g</strong> prebiotic fiber</li><li><strong>80mg</strong> caffeine + <strong>200mg</strong> L-theanine</li></ul><p class="vq-cro-disclosure">Formula preview per 10-gummy packet. Refer to the finished label for nutrition and serving directions.</p>';
+        $form = str_replace(
+            [$oldHeading,$oldIntro,$facts,$billing,$batch,'aria-labelledby="vq-checkout-heading"','<div class="vq-bottom">'],
+            ['','',$newFacts,'',$newBatch,'aria-labelledby="product-title"','<p class="vq-subsmall" id="vq-cro-billing">For subscriptions, your first payment is due at checkout and recurring billing follows the selected interval.</p><div class="vq-bottom">'],
+            $form
+        );
+        // Preserve an explicit description for the quantity selector and the original
+        // price logic; the purchase button remains a full-width action.
+        $form = str_replace('<div class="vq-qty">','<div class="vq-qty" role="group" aria-label="Order quantity">',$form);
+        $copyHead = str_replace('<p class="velq-product-eyebrow">STRAWBERRY · FOUNDING BATCH</p>','',$m[1][0]);
+        $copyHead = str_replace('Velq Strawberry Protein + Fiber<br><em>Gummies.</em>','Protein, Fiber &amp; Energy Gummies',$copyHead);
+        // The existing detailed product-evidence section keeps the full verification
+        // qualifications and the site retains its ingredient dialog and wholesale page.
+        $html = str_replace($m[0][0],$copyHead.$form.'</div></section>',$html);
+        $draw = "byId('vq-frequency-wrap').hidden=state.plan!=='sub';";
+        if (substr_count($html,$draw)!==1) return $original;
+        $html = str_replace($draw,$draw."byId('vq-cro-billing').hidden=state.plan!=='sub';",$html);
+    }
+    $css = <<<'CSS'
+<style id="velq-cro-layout-20261218">
+#velq-checkout .vq-conversion-assurance .vq-conversion-batch,
+#products.vq-shop-top #velq-checkout .vq-conversion-assurance .vq-conversion-batch{display:grid;gap:3px;background:#f7f7f5!important;border:1px solid #e9e9e6!important;border-radius:8px!important;padding:10px 12px!important;text-align:center;margin:0!important;line-height:1.4}
+#velq-checkout .vq-conversion-batch strong{display:flex;align-items:center;justify-content:center;gap:7px;color:#222!important;font-weight:700}
+#velq-checkout .vq-cro-dot{width:7px;height:7px;border-radius:50%;background:#d6002a;display:inline-block;flex:none}
+#velq-checkout .vq-conversion-assurance ul{justify-content:center;gap:5px 12px;margin-top:0!important}
+.velq-product-detail .velq-product-hero .velq-product-copy #product-title{font:800 clamp(28px,3.4vw,46px)/1.04 Arial,sans-serif!important;letter-spacing:-.038em!important;margin:0 0 10px!important;color:#111}
+.velq-product-detail .velq-product-hero .velq-product-copy #velq-checkout{width:100%!important;margin:0!important;max-width:none!important;isolation:isolate}
+.velq-product-detail .velq-product-hero .velq-product-copy #velq-checkout .vq-frame{padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#velq-checkout .vq-cro-flavor{font:700 15px/1.35 Arial,sans-serif;color:#333;margin:0 0 9px}
+#velq-checkout .vq-cro-facts{display:grid;gap:5px;list-style:none;margin:0 0 10px;padding:0;font:400 14px/1.35 Arial,sans-serif;color:#222}
+#velq-checkout .vq-cro-facts li{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+#velq-checkout .vq-cro-facts li:before{content:'';display:inline-block;width:6px;height:6px;align-self:center;border-radius:50%;background:#d6002a;margin-right:3px}
+#velq-checkout .vq-cro-disclosure{font:400 11px/1.35 Arial,sans-serif;color:#555;margin:0 0 7px}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-title{margin:15px 0 8px!important}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-person{padding:24px 3px 10px!important;min-width:0!important}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-person b{font-size:22px!important;line-height:1.1}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-person i{top:5px!important;font-size:8px!important;padding:3px 5px!important}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-person small{font-size:14px!important;line-height:1.2}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-person .vq-offer-unit{font-size:10.5px!important;line-height:1.2}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-note{margin:6px 0 10px;font-size:11px}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-plans{gap:8px}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-plan .vq-plan-body{padding:10px!important;gap:8px!important}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-plan-detail strong{font-size:15px!important}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-plan-price b{font-size:21px!important}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-frequency{margin:10px 0 0!important}
+.velq-product-detail .velq-product-hero #velq-checkout #vq-cro-billing{margin:8px 0 0!important;text-align:left;font-size:11px;line-height:1.35}
+#velq-checkout #vq-cro-billing[hidden]{display:none!important}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-bottom{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 0}
+.velq-product-detail .velq-product-hero #velq-checkout .vq-qty{width:110px;min-height:34px;justify-self:start}
+.velq-product-detail .velq-product-hero #velq-checkout #vq-add{width:100%;min-height:52px;font-size:15px}
+@media(max-width:380px){.velq-product-detail .velq-product-hero #velq-checkout .vq-person .vq-offer-unit{font-size:10px!important}.velq-product-detail .velq-product-hero #velq-checkout .vq-plan-detail strong{font-size:14px!important}}
+</style>
+CSS;
+    if (stripos($html,'</head>')===false) return $original;
+    return substr_replace($html,$css,(int)strripos($html,'</head>'),0);
 }
