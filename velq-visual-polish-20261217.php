@@ -107,5 +107,86 @@ a.button.velq-product-cta,body .header a.button.nav-signup,
 @media(prefers-reduced-motion:reduce){#velq-subscribe .vqsav-berry-top{animation:none!important}}
 </style>
 CSS;
-    return substr_replace($html, $css, (int) strripos($html, '</head>'), 0);
+    $html = substr_replace($html, $css, (int) strripos($html, '</head>'), 0);
+    return velq_offer_clarity_20261218($html, $name);
+}
+
+
+/** Offer clarity only: preserve price tables, cart, checkout, analytics, and policies. */
+function velq_offer_clarity_20261218(string $html, string $name): string {
+    if (!in_array($name, ['home.html', 'product.html'], true) || strpos($html, 'id="velq-offer-clarity-20261218"') !== false) return $html;
+    $home = $name === 'home.html';
+    $changes = [];
+    $initial = ['$3.00', '$2.00', '$1.67'];
+    $totals = ['$29.99', '$39.99', '$49.99'];
+    for ($n = 1; $n <= 3; $n++) {
+        $unit = $initial[$n-1];
+        $total = $totals[$n-1];
+        if ($home) {
+            $changes['<strong data-unit="'.$n.'">'.$total.'</strong><small>total</small>'] =
+                '<strong data-unit="'.$n.'">'.$total.'</strong><small class="vq-offer-unit" data-vq-offer-unit="'.$n.'">'.$unit.' / packet</small>';
+            $changes['<small>'.($n*10).' servings</small>'] = '<small>'.($n*10).' packets</small>';
+        } else {
+            $changes['<small id="vq-pack-price-'.$n.'">'.$total.'</small>'] =
+                '<small id="vq-pack-price-'.$n.'">'.$total.'</small><small class="vq-offer-unit" data-vq-offer-unit="'.$n.'">'.$unit.' / packet</small>';
+        }
+    }
+    if ($home) {
+        $changes += [
+            '<p class="vq-conversion-tagline">All in one convenient gummy packet.</p>' => '<p class="vq-conversion-tagline">More nutrition. Less hassle. No mixing or shaker.</p>',
+            '<li>Free shipping on orders $49.99+</li></ul><p class="vq-conversion-batch">' => '<li id="vq-offer-shipping">Free shipping on this pack</li><li><a href="/shipping/#refunds">30-day unopened returns</a></li></ul><p class="vq-conversion-batch">',
+            <<<'JS'
+root.querySelector('[data-unit="'+n+'"]').textContent=money(price);
+JS
+            => <<<'JS'
+root.querySelector('[data-unit="'+n+'"]').textContent=money(price);root.querySelector('[data-vq-offer-unit="'+n+'"]').textContent=money(price/(n*10))+' / packet';
+JS
+            ,
+            'el(\'vqs-add-price\').textContent=money(price);' => 'el(\'vqs-add-price\').textContent=money(price);el(\'vq-offer-shipping\').textContent=price>=49.99?\'Free shipping on this pack\':\'Free shipping on orders $49.99+\';el(\'vqs-frequency\').value=String(state.freq);',
+            'draw();drawCart()})();' => 'draw();drawCart();window.addEventListener(\'pageshow\',()=>{draw();drawCart()})})();',
+            'Meet your new daily fuel — save up to 38% with subscription.' => 'Save up to 38% with subscription.',
+        ];
+    } else {
+        $changes += [
+            '<p class="vq-intro">Choose a pack and save up to 38% when you subscribe.</p>' => '<p class="vq-intro">Choose your pack. Save up to 38% with flexible refills.</p>',
+            '<li>Free shipping on eligible orders</li><li>Skip or cancel subscriptions anytime</li>' => '<li id="vq-offer-shipping">Free shipping on this order</li><li><a href="/shipping/#refunds">30-day unopened returns</a></li>',
+            <<<'JS'
+[1,2,3].forEach(function(n){byId('vq-pack-price-'+n).textContent=money(bundlePrice(prices[n],state.plan));});
+JS
+            => <<<'JS'
+[1,2,3].forEach(function(n){var pack=bundlePrice(prices[n],state.plan);byId('vq-pack-price-'+n).textContent=money(pack);root.querySelector('[data-vq-offer-unit="'+n+'"]').textContent=money(pack/(prices[n].packets*state.adults))+' / packet';});
+JS
+            ,
+            'byId(\'vq-add-price\').textContent=money(bundlePrice(c,state.plan)*state.qty);' => 'byId(\'vq-add-price\').textContent=money(bundlePrice(c,state.plan)*state.qty);byId(\'vq-offer-shipping\').textContent=bundlePrice(c,state.plan)*state.qty>=49.99?\'Free shipping on this order\':\'Free shipping on orders $49.99+\';byId(\'vq-frequency\').value=String(state.freq);',
+            'draw();drawBag();'."\n".'})();</script>' => 'draw();drawBag();window.addEventListener(\'pageshow\',function(){draw();drawBag();});'."\n".'})();</script>',
+        ];
+    }
+    $changes['<span>Estimated dispatch January 11–17, 2027. Payment due at checkout.</span>'] =
+        '<span>Estimated dispatch January 11–17, 2027. Payment due at checkout. Cancel before dispatch for a full refund.</span>';
+    $changes['<p>Get a lower price compared with a one-time purchase of the same pack.</p>'] =
+        '<p>From $1.67 per packet on the 30-packet subscription.</p>';
+    // Exact, unique anchors ensure a future layout/commerce change cannot be partly patched.
+    foreach ($changes as $from => $to) {
+        if (substr_count($html, $from) !== 1) {
+            error_log('Velq offer clarity: anchor changed in '.$name.' near '.substr($from, 0, 90));
+            return $html;
+        }
+    }
+    $head = strripos($html, '</head>');
+    if ($head === false) return $html;
+    $html = strtr($html, $changes);
+    $css = <<<'CSS'
+<style id="velq-offer-clarity-20261218">
+#products.vq-shop-top #velq-checkout .vqs-price .vq-offer-unit{font:600 11px/1.25 Arial,sans-serif!important;color:#555!important;white-space:nowrap}
+#products.vq-shop-top #velq-checkout .vqs-option{min-height:98px!important}
+#velq-checkout .vq-person .vq-offer-unit{font:600 11px/1.25 Arial,sans-serif!important;color:#555!important;white-space:nowrap;margin-top:3px}
+#velq-checkout .vq-conversion-assurance a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#velq-checkout .vq-conversion-assurance a:hover{color:var(--vq-action,#d6002a)}
+#products.vq-shop-top #velq-checkout .vq-conversion-assurance .vq-sequence-trust{gap:5px 12px;justify-content:center}
+@media(max-width:380px){
+  #products.vq-shop-top #velq-checkout .vqs-price .vq-offer-unit,#velq-checkout .vq-person .vq-offer-unit{font-size:10px!important}
+}
+</style>
+CSS;
+    return substr_replace($html, $css, (int)strripos($html, '</head>'), 0);
 }
