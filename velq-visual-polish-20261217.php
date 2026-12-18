@@ -30,6 +30,13 @@ function velq_visual_polish_20261217(string $html, string $name): string {
 <style id="velq-visual-polish-20261217">
 :root{--vq-action:#d6002a;--vq-action-hover:#b90024;--vq-option-radius:12px;--vq-action-radius:999px;--vq-selected:#fff6f7;--vq-line:#e3e3e3}
 
+/* Tiny, accessible, static announcement decorations. Keep the offer and click target unchanged. */
+#vq-offer-banner{flex-direction:row;gap:clamp(6px,2vw,12px)}
+#vq-offer-banner::before,#vq-offer-banner::after{content:"";display:block;width:clamp(14px,4.3vw,18px);height:clamp(14px,4.3vw,18px);flex:none;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
+#vq-offer-banner::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%208c-2.8%201.4-2.9%205-.3%208.5%202%202.7%204.4%205.1%206.3%205.1s4.5-2.8%206.5-5.7c2.3-3.4%201.8-6.5-.6-7.8%22%2F%3E%3Cpath%20d%3D%22M12%209C9%206%207.5%208%205%206c2.5-.1%204.5-1.7%205-3%20.1%202.4%201%203.5%202%204.3.9-2%202.7-3.1%205.1-3.2-.9%201.6-1.2%202.5-1.3%203.5%201.2-1%202.4-1.2%203.6-1.1-2.5%202.1-4.1%202.4-7.4%202.5Z%22%2F%3E%3Cpath%20d%3D%22m8.5%2012%20.25%201.1m6.1-1.6-.3%201.1m-2.3%202.1-.15%201.2%22%2F%3E%3C%2Fsvg%3E");transform:rotate(-12deg)}
+#vq-offer-banner::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202.8c.8%205.3%202.8%207.6%208.8%209.2-5.5%201.1-7.9%203.5-8.8%209.2C10.9%2015.8%208.8%2013.5%203.2%2012%208.9%2010.9%2011%208.4%2012%202.8Z%22%2F%3E%3C%2Fsvg%3E");transform:rotate(9deg)}
+@media(max-width:340px){#vq-offer-banner{gap:5px;padding-inline:8px}}
+
 /* The same primary CTA, including the sticky button, cart and welcome modal. */
 #products.vq-shop-top #velq-checkout :is(#vqs-add,#vqs-sticky-buy),
 #velq-checkout #vq-add,
