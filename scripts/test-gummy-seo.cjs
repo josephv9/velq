@@ -187,7 +187,8 @@ for (const route of newJournalRoutes) {
  assert.equal((html.match(/<h1\b/gi)||[]).length,1,route+' unique H1');
  assert(html.includes('rel="canonical" href="https://velqnutrition.com'+route+'"'),route+' canonical');
  assert(html.includes('https://www.fda.gov/food/nutrition-facts-label/'),route+' FDA reference missing');
- assert(html.includes('final label is pending'),route+' prelaunch disclosure');
+ assert(html.includes('Refer to the finished label; we have not independently tested its performance against other products.'),route+' label and independent-testing disclosure');
+ assert(html.includes('href="/products/strawberry-protein-fiber-gummies"'),route+' current product path missing');
  for (const xml of [staticSitemap,generatedSitemap]) assert.equal(xml.split('<loc>https://velqnutrition.com'+route+'</loc>').length-1,1,route+' exactly one sitemap entry');
 }
 assert(candyHub.includes('href="'+newJournalRoutes[0]+'"'),'Candy hub link missing');
