@@ -136,16 +136,16 @@ HTML;
     if ($path === '/blog/fiber-gummies-vs-psyllium-husk') {
         $html = velq_growth_snippet(
             $html,
-            'Fiber Gummies vs Psyllium Husk: Compare Labels | Velq',
-            'Compare fiber gummies and psyllium by fiber type, grams per serving, fluid directions, ingredients and price. Learn what to check on each label.'
+            'Fiber Gummies vs Psyllium Husk: Fiber Type & Cost | Velq',
+            'Compare fiber gummies with psyllium husk by fiber source, grams per serving, preparation directions and cost. Read the label before choosing.'
         );
         if (!str_contains($html, 'data-velq-query-answer="fiber-psyllium"')) {
             $answer = '<section data-velq-query-answer="fiber-psyllium" class="velq-search-answer" aria-labelledby="velq-fiber-psyllium-answer">'
                 . '<h2 id="velq-fiber-psyllium-answer">Fiber gummies or psyllium: what should you compare?</h2>'
                 . '<p>Start with the named fiber ingredient and the full labeled serving. Psyllium is a specific fiber with product directions that may require mixing with adequate fluid; gummy products can use other fibers and have different directions. Matching grams on two labels does not make the fibers interchangeable.</p>'
-                . '<p>For a fair price comparison, count the complete serving and use the <a href="/tools/nutrition-label-value-calculator">free label-value calculator</a>. Then compare the ingredient and directions directly. See also <a href="/blog/fiber-gummies-vs-fiber-powder">fiber gummies versus fiber powder</a>.</p>'
+                . '<p>For a fair price comparison, divide the package price by the number of complete servings; then compare the fiber grams in one serving. For example, a hypothetical $15 package with 30 servings costs 50 cents per serving. Use the <a href="/tools/nutrition-label-value-calculator">free label-value calculator</a> with real labels and prices. See also <a href="/blog/fiber-gummies-vs-fiber-powder">fiber gummies versus fiber powder</a>, or <a href="/blog/best-fiber-gummies-2026">compare fiber gummy labels</a>. Cost alone does not make two fibers interchangeable.</p>'
                 . '</section>';
-            $html = preg_replace('~</h1\s*>~i', '$0' . $answer, $html, 1) ?? $html;
+            $html = preg_replace_callback('~</h1\s*>~i', static fn(array $m): string => $m[0] . $answer, $html, 1) ?? $html;
         }
         return $html;
     }
@@ -183,13 +183,13 @@ HTML;
     if ($path === '/tools/protein-fiber-calculator') {
         $html = velq_growth_snippet(
             $html,
-            'Protein and Fiber Intake Calculator: Daily Targets | Velq',
-            'Estimate general daily protein and fiber reference ranges with a free calculator. See how estimates work, what they do not mean, and compare product labels.'
+            'Free Protein & Fiber Intake Calculator | Velq',
+            'Free protein and fiber calculator for adults. Estimate general daily reference ranges, see the calculation method and compare nutrition labels. No signup.'
         );
         if (!str_contains($html, 'data-velq-query-answer="protein-fiber-tools"')) {
             $section = '<section data-velq-query-answer="protein-fiber-tools" aria-labelledby="velq-calculator-next-steps">'
                 . '<h2 id="velq-calculator-next-steps">How to use these protein and fiber estimates</h2>'
-                . '<p>Use body weight and activity settings for a general protein reference range, and calorie intake for a general fiber estimate. Results are educational estimates, not personal medical targets or a recommendation to take a Velq serving. For product-to-product math, use the <a href="/tools/nutrition-label-value-calculator">cost-per-serving calculator</a>; for gummy serving examples, read the <a href="/blog/protein-gummies-with-fiber-comparison">protein and fiber gummy label comparison</a> and <a href="/blog/protein-gummies-vs-protein-bars">compare gummies with protein bars</a>.</p>'
+                . '<p>Use body weight and activity settings for a general protein reference range, and calorie intake for a general fiber estimate. Results are educational estimates, not personal medical targets or a recommendation to take a Velq serving. The calculator does not estimate calorie needs or recommend a diet.</p><p>Compare the nutrients in one complete serving using the <a href="/tools/nutrition-label-value-calculator">cost-per-serving calculator</a> and the <a href="/blog/protein-gummies-with-fiber-comparison">protein and fiber gummy label comparison</a>. Prefer a portable gummy? <a href="/products/strawberry-protein-fiber-gummies">See Velq product details, ingredients and current purchase options</a>. Refer to the finished package label, including caffeine and allergen information.</p>'
                 . '</section>';
             $html = preg_replace('~</h1\s*>~i', '$0' . $section, $html, 1) ?? $html;
         }
@@ -467,6 +467,14 @@ HTML;
         );
     }
     if ($path === '/blog/best-fiber-gummies-2026') {
+        // Add buyer criteria to the actual packed Journal route, not just its
+        // legacy standalone HTML copy. Keep the original dated comparison data.
+        if (!str_contains($html, 'id="velq-fiber-criteria"')) {
+            $criteria = <<<'HTML'
+<section id="velq-fiber-criteria" class="velq-search-answer"><h2>How to choose fiber gummies for adults</h2><p>Compare the named fiber ingredient, grams per complete serving, ingredient list, current price and directions. Check total sugar and added sugar separately. If you also want protein, compare both nutrients and look for other ingredients, including caffeine. Different fiber sources are not interchangeable.</p><p>See our <a href="/blog/fiber-gummies-vs-psyllium-husk">comparison of gummies and psyllium</a> and <a href="/blog/protein-gummies-with-fiber-comparison">protein and fiber gummy label comparison</a>.</p></section>
+HTML;
+            $html = preg_replace_callback('~</h1\s*>~i', static fn(array $m): string => $m[0] . $criteria, $html, 1) ?? $html;
+        }
         // The published Journal uses a compressed PHP content bundle. Normalize
         // Velq's packet size in that rendered version, not competitor servings.
         $html = str_replace('20 g protein / 6-gummy packet', '20 g protein / 10-gummy packet', $html);

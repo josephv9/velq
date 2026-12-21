@@ -145,7 +145,8 @@ assert.equal(new Set(entries.map(item => item.loc)).size, entries.length, 'Dupli
 for (const route of dispatcherRoutes) {
   const entry = entries.find(item => item.loc === 'https://velqnutrition.com' + route);
   assert(entry, 'New canonical URL absent from generated sitemap: ' + route);
-  assert.equal(entry.lastmod, '2026-10-20');
+  const releaseDate = route === '/blog/protein-gummies-with-fiber-comparison' ? '2026-12-21' : route === '/media' ? '2026-12-05' : '2026-10-20';
+  assert.equal(entry.lastmod, releaseDate);
 }
 // Sitemap lastmod must reflect the actual date each SEO page changed.
 const updatedSEO = new Set([
@@ -171,10 +172,28 @@ const november14SEO = new Set([
   'https://velqnutrition.com/compare',
   'https://velqnutrition.com/blog/protein-and-fiber-gummies-buying-guide'
 ]);
+const december21SEO = new Set([
+  '/blog/protein-gummies-with-fiber-comparison', '/blog/best-fiber-gummies-2026', '/blog/category/functional-gummies',
+  '/blog/high-protein-high-fiber-snacks-no-refrigeration', '/blog/caffeine-gummies-vs-energy-drinks',
+  '/blog/fiber-gummies-vs-psyllium-husk', '/tools/protein-fiber-calculator'
+].map(route => 'https://velqnutrition.com' + route));
+const december05SEO = new Set([
+  '/media', '/blog/caffeine-l-theanine-gummies-focus', '/blog/best-energy-gummies-work-travel',
+  '/blog/high-fiber-low-sugar-snacks', '/blog/protein-bar-alternatives',
+  '/products/strawberry-protein-fiber-gummies', '/wholesale/'
+].map(route => 'https://velqnutrition.com' + route));
 for (const entry of parseSitemap(originalSitemap)) {
   const actual = entries.find(item => item.loc === entry.loc);
+  if (/^https:\/\/(?:www\.)?velqnutrition\.com\/(?:our-story|about)\/?$/i.test(entry.loc)) {
+    assert(!actual, 'Redirected story URL must not remain in sitemap');
+    continue;
+  }
   assert(actual, 'Original sitemap URL lost');
-  if (updatedSEO.has(entry.loc)) {
+  if (december21SEO.has(entry.loc)) {
+    assert.equal(actual.lastmod, '2026-12-21', 'Catch-up SEO content must have its actual release date');
+  } else if (december05SEO.has(entry.loc)) {
+    assert.equal(actual.lastmod, '2026-12-05', 'Previous release date must remain accurate');
+  } else if (updatedSEO.has(entry.loc)) {
     assert.equal(actual.lastmod, november14SEO.has(entry.loc) ? '2026-11-14' : '2026-11-11', 'Modified SEO page must have its actual release date');
   } else if (november16SEO.has(entry.loc)) {
     assert.equal(actual.lastmod, '2026-11-16', 'Updated consumer page needs current sitemap date');

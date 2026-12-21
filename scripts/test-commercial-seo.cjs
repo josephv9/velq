@@ -32,7 +32,8 @@ for(const [route,links] of Object.entries(pages)){
  const rendered=render(route,seed);
  assert.equal((rendered.match(/id="velq-m2-related"/g)||[]).length,1,'Buyer links missing or duplicated: '+route);
  assert.equal((rendered.match(/velq-commercial-m2.css/g)||[]).length,1,'CSS link missing or duplicated: '+route);
- assert(rendered.includes('this is not a preorder'),'Prelaunch disclaimer missing: '+route);
+ assert(!rendered.includes('this is not a preorder'),'Retired waitlist disclaimer returned: '+route);
+ assert(rendered.includes('href="/products/strawberry-protein-fiber-gummies"') || rendered.includes('href="/#velq-checkout"'), 'Current product destination missing: '+route);
  for(const href of links){
   assert(rendered.includes('href="'+href+'"'),'Missing buyer link '+href+' on '+route);
  }

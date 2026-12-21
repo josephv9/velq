@@ -53,6 +53,8 @@ function velq_release_sitemap_dates(string $xml, string $path): string
         '/blog/category/functional-gummies',
         '/blog/high-protein-high-fiber-snacks-no-refrigeration',
         '/blog/caffeine-gummies-vs-energy-drinks',
+        '/blog/fiber-gummies-vs-psyllium-husk',
+        '/tools/protein-fiber-calculator',
     ] as $page) {
         $updated['https://velqnutrition.com' . $page] = '2026-12-21';
     }

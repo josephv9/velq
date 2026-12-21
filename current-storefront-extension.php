@@ -150,6 +150,41 @@ function velq_current_storefront_html(string $html, string $requestPath): string
         'Velq’s prelaunch status' => 'Velq’s published formula and label status',
         'Velq\'s prelaunch status' => 'Velq\'s published formula and label status',
     ]);
+
+    // Catch-up editorial release: retire misleading development/launch wording
+    // on the seven updated public content routes only. Preserve dated evidence,
+    // independent verification limits, and actual ordering/label warnings.
+    $catchupRoutes = [
+        '/blog/protein-gummies-with-fiber-comparison', '/blog/best-fiber-gummies-2026',
+        '/blog/category/functional-gummies', '/blog/high-protein-high-fiber-snacks-no-refrigeration',
+        '/blog/caffeine-gummies-vs-energy-drinks', '/blog/fiber-gummies-vs-psyllium-husk',
+        '/tools/protein-fiber-calculator'
+    ];
+    if (in_array($path, $catchupRoutes, true)) {
+        $html = strtr($html, [
+            'GET ON THE LIST. Be first to know when Velq launches.' => 'EXPLORE VELQ. Strawberry protein and fiber gummies.',
+            'Strawberry protein + fiber gummies are coming soon.' => 'Explore strawberry protein and fiber gummies.',
+            'Curious about a portable protein + fiber format? Velq’s strawberry gummies are in development. Join for launch news and your first chance to shop.' => 'Curious about a portable protein and fiber format? Explore Velq’s strawberry gummies, ingredient information and current purchase options.',
+            'Curious about a portable protein + fiber format? Velq&rsquo;s strawberry gummies are in development. Join for launch news and your first chance to shop.' => 'Curious about a portable protein and fiber format? Explore Velq’s strawberry gummies, ingredient information and current purchase options.',
+            'Velq is in development and not yet available to order.' => 'See Velq’s current product and ordering details.',
+            'Velq publishes this comparison and sells a forthcoming gummy product mentioned below.' => 'Velq publishes this comparison and has a commercial interest in its own gummy product mentioned below.',
+            'It is not an independent review site; we have not purchased or laboratory-tested these products, and Velq is not available for sale yet.' => 'It is not an independent review site; we have not purchased or laboratory-tested these products. Check current ordering information on the Velq storefront.',
+            'There is no final price or independent performance evidence, and it is not currently buyable.' => 'This analysis has no independent performance evidence. Refer to the storefront for current pricing and order information.',
+            'Velq is being developed as a different kind of protein-and-fiber combination.' => 'Velq describes a different protein-and-fiber combination on its current product page.',
+            'Velq\'s strawberry gummies are in development.' => 'See Velq’s current strawberry gummy product details.',
+            'Velq’s strawberry gummies are in development.' => 'See Velq’s current strawberry gummy product details.',
+            'Velq\'s site does not yet establish a finished retail price, confirmed product availability, independent laboratory results, or a meaningful base of verified customer reviews.' => 'This analysis does not establish independent laboratory results or a meaningful base of verified customer reviews. Check the current storefront price and order information.',
+            'adults who want updates about a future protein-and-fiber gummy with additional caffeine and L-theanine.' => 'adults comparing a protein-and-fiber gummy with additional caffeine and L-theanine.',
+            'It is not a buy-now recommendation; verify final ingredients, amounts, caffeine guidance, and pricing before purchasing.' => 'This is not an independently tested recommendation; verify ingredients, amounts, caffeine guidance and current pricing before purchasing.',
+            'Meet Velq &amp; SHOP VELQ' => 'Shop Velq',
+            'Meet Velq & SHOP VELQ' => 'Shop Velq',
+            'Velq uses a proposed formula' => 'Velq publishes a stated formula',
+        ]);
+        if ($path === '/tools/protein-fiber-calculator') {
+            $html = preg_replace('~(>\\s*)COMING SOON(\\s*<)~i', '$1PRODUCT DETAILS$2', $html) ?? $html;
+        }
+    }
+
     $html = str_replace(
         ['https://velqnutrition.com/assets/velq-strawberry-pouches-20261103.webp', '/assets/velq-strawberry-pouches-20261103.webp'],
         'https://velqnutrition.com/__velq_gallery_hero_20261216.webp',

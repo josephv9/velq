@@ -54,7 +54,8 @@ for (const route of ['serving-comparison-calculator', 'nutrition-label-value-cal
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   assert(html.includes('id="label-comparison-form"'));
   assert(html.includes('type="submit"'));
-  assert(html.includes('data-waitlist-cta="calculator"'));
+  assert(html.includes('href="/#velq-checkout"'), 'Calculator must link to the current storefront');
+  assert(!html.includes('href="/#waitlist"'), 'Calculator must not send readers to a retired waitlist anchor');
   assert(html.includes('id="calculator-status" role="status" aria-live="polite"'));
   assert(html.match(/<title>(.*?)<\/title>/)[1].replace(/&amp;/g, '&').length <= 60);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
