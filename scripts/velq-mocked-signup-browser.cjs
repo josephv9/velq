@@ -2,6 +2,8 @@
 // Never POSTs to the real waitlist and never sends test leads to Google Analytics.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const base=process.env.VELQ_QA_BASE||'http://127.0.0.1:8766';
+assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(base),'Legacy signup must use the local fallback');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
  const traffic=[];
@@ -9,7 +11,13 @@ const assert=require('node:assert/strict');
  try{
   const context=await browser.newContext({viewport:{width:390,height:844},userAgent:'Mozilla/5.0 (Linux; Android 12; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'});
   let interceptedPosts=0;
-  await context.route(/https:\/\/velqnutrition\.com\/api\/waitlist(?:\?|$)/,async route=>{
+  await context.route('**/*',async route=>{
+    const req=route.request(),url=new URL(req.url());
+    if(url.origin===base && req.method()==='GET')return route.continue();
+    if(url.hostname==='www.googletagmanager.com' && req.method()==='GET' && url.pathname.startsWith('/gtag/'))return route.continue();
+    return route.fulfill({status:200,body:''});
+  });
+  await context.route(base+'/api/waitlist*',async route=>{
     assert.equal(route.request().method(),'POST','The test must not intercept another method');
     interceptedPosts++;
     await route.fulfill({status:200,contentType:'application/json',
@@ -30,12 +38,12 @@ const assert=require('node:assert/strict');
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  // Velq has had occasional transient 404/500 and slow TLS responses.
+  // The local fallback may take a moment to start.
   // Retrying a GET is safe; POST requests are still always intercepted.
   let loaded=false;
   for(let attempt=0;attempt<3&&!loaded;attempt++){
     try{
-      const response=await page.goto('https://velqnutrition.com/',{waitUntil:'domcontentloaded',timeout:25000});
+      const response=await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:25000});
       loaded=response?.status()===200;
       if(!loaded)console.log('NAVIGATION_RETRY',JSON.stringify({attempt:attempt+1,status:response?.status()}));
     }catch(error){

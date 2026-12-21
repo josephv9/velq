@@ -183,22 +183,22 @@ for (const [route, record] of Object.entries(pages)) {
       assert.equal(afterAttrs[key], beforeAttrs[key], 'Homepage hero ' + key + ' changed');
     }
     assert.equal(afterAttrs.fetchpriority, 'high');
-    assert.equal(afterAttrs.src, 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173', 'Approved cover asset changed');
+    assert.equal(afterAttrs.src, 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/d3ef23e7cd30_ea07ba46-057d-481d-9a2f-74c7697b3dd7_1.jpg?v=1796438425', 'Approved cover asset changed');
     const desktopMedia = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
-    const desktopUrl = '/assets/velq-sunset-ride-desktop-20261201.webp';
+    const desktopUrl = afterAttrs.src; // packed fallback uses the same approved JPEG on both layouts
     const picture = body(output).match(/<picture\b[^>]*>(?:(?!<\/picture>)[\s\S])*<img\b[^>]*class="approved-cover-art"[^>]*>(?:(?!<\/picture>)[\s\S])*<\/picture>/i);
     assert(picture, 'Desktop hero picture missing');
     const source = attrs(picture[0].match(/<source\b[^>]*>/i)?.[0] || '');
     assert.equal(source.srcset, desktopUrl);
     assert.equal(source.media, desktopMedia);
-    assert.equal(source.type, 'image/webp');
+    assert.equal(source.type, 'image/jpeg');
     const preloads = (head(output).match(/<link\b[^>]*>/gi) || []).filter(tag => tag.includes('data-velq-responsive-preload')).map(attrs);
     assert.equal(preloads.length, 2, 'Exactly two device-exclusive hero preloads required');
-    const desktopPreload = preloads.find(tag => tag.href === desktopUrl);
-    const mobilePreload = preloads.find(tag => tag.href === afterAttrs.src);
+    const desktopPreload = preloads.find(tag => tag.href === desktopUrl && tag.media === desktopMedia);
+    const mobilePreload = preloads.find(tag => tag.href === afterAttrs.src && tag.media === 'not all and ' + desktopMedia);
     assert(desktopPreload && mobilePreload, 'Desktop and mobile hero preloads missing');
     assert.equal(desktopPreload.media, desktopMedia);
-    assert.equal(desktopPreload.type, 'image/webp');
+    assert.equal(desktopPreload.type, 'image/jpeg');
     assert.equal(mobilePreload.media, 'not all and ' + desktopMedia);
     assert.equal(desktopPreload.fetchpriority, 'high');
     assert.equal(mobilePreload.fetchpriority, 'high');

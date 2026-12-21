@@ -25,7 +25,7 @@ function render(route,source){
 const home=render('/',asset('/index.html'));
 assert(home.includes('<title>Protein Gummies with Fiber &amp; Caffeine | Velq</title>'), 'Current homepage title not rendered');
 assert(home.includes('Meet Velq strawberry protein gummies with prebiotic fiber, caffeine and L-theanine.'), 'Current homepage search description missing');
-assert(home.includes('id="hero-title">Strawberry Protein Gummies with Fiber &amp; Caffeine</h1>'), 'Product-focused homepage H1 missing');
+assert.match(home, /<h1 id="hero-title"><span class="cover-standard-title">Strawberry Protein \+ Fiber &amp; Energy Gummies<\/span>/, 'Product-focused legacy fallback H1 missing');
 assert(home.includes('href="/products/strawberry-protein-fiber-gummies"'), 'Homepage product detail path missing');
 assert(!home.includes('id="velq-seo-related"'), 'Removed homepage related resources returned');
 assert(!home.includes('/assets/velq-seo-related.css'), 'Unused homepage related-resources stylesheet returned');
@@ -55,8 +55,8 @@ assert(buyer.includes('How to compare protein and fiber gummies by complete serv
 assert(!buyer.includes('while PROTEDY lists 8 g protein and 4 g fiber across eight gummies'), 'Unverified PROTEDY quantities returned');
 assert(!buyer.includes('prebiotic fiber in six gummies'), 'Buyer guide still claims Velq six-gummy packet');
 const labels=render('/blog/protein-gummies-with-fiber-comparison',fs.readFileSync('blog/protein-gummies-with-fiber-comparison/index.html','utf8'));
-assert(labels.includes('Review Cutfruit, Kuma and OAKA label details with source notes.'),'Updated label-comparison snippet missing');
-assert(labels.includes('Velq'), 'Velq prelaunch context missing from comparison');
+assert.match(labels, /(?:Review Cutfruit, Kuma and OAKA label details with source notes|See Cutfruit, Kuma and OAKA label details and a shopping checklist)\./,'Updated label-comparison snippet missing');
+assert(labels.includes('Velq') && labels.includes('formula figures excluded from research calculations'), 'Velq formula must remain separate from research calculations');
 
 // Fiber-vs-powder readers now have direct paths to distinct buying intents.
 const fiberPowder = fs.readFileSync('blog/fiber-gummies-vs-fiber-powder/index.html','utf8');
@@ -73,7 +73,7 @@ assert(fiberPowder.includes('Velq is still in development; its formula is set, t
 
 // Guard against stale Velq packet quantities in commercial buying tables.
 const fiberShortlist = fs.readFileSync('blog/best-fiber-gummies-2026/index.html','utf8');
-const velqFiberRow = fiberShortlist.match(/<tr>\s*<td>Velq \(prelaunch\)<\/td>[\s\S]*?<\/tr>/i)?.[0] || '';
+const velqFiberRow = fiberShortlist.match(/<tr>\s*<td>Velq \(stated formula\)<\/td>[\s\S]*?<\/tr>/i)?.[0] || '';
 assert(velqFiberRow.includes('<td>10 per packet</td>'), 'Fiber shortlist must show 10 gummies per Velq packet');
 assert(!velqFiberRow.includes('<td>6 per packet</td>'), 'Stale six-gummy Velq table row');
 assert(fiberShortlist.includes('10-gummy packet'), 'Fiber shortlist must match the product packet format');
@@ -85,7 +85,7 @@ const outdatedTable = '<!doctype html><html><head><title>Fiber comparison</title
   + '<tr><td>Velq (prelaunch)</td><td>10 g proposed</td><td>6 per packet</td></tr>'
   + '</table></main></body></html>';
 const correctedTable = render('/blog/best-fiber-gummies-2026', outdatedTable);
-assert(correctedTable.includes('<td>Velq (prelaunch)</td><td>10 g proposed</td><td>10 per packet</td>'),
+assert(correctedTable.includes('<td>Velq (stated formula)</td><td>10 g proposed</td><td>10 per packet</td>'),
        'Test packed Journal normalization: rendered Velq table retains old packet count');
 assert(correctedTable.includes('<td>Nature Made</td><td>6 g</td><td>3</td>'),
        'Comparison must preserve competitor data');

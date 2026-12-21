@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/velq-live-seo-mobile-audit.yml'
       - 'image-patch.php'
+      - 'launch-release.php'
+      - 'current-storefront-extension.php'
       - '.htaccess'
       - 'seo-growth-extension.php'
       - 'discovery-extension.php'
@@ -139,35 +141,30 @@ jobs:
           for row in checks: print('IMAGE',json.dumps(row))
           assert len(checks)==6 and all(x.get('http')==200 for x in checks),'Responsive image assets are not all live.'
           req=urllib.request.Request(base+'/',headers={'Cache-Control':'no-cache'})
-          with urllib.request.urlopen(req,timeout=25) as res: html=res.read(250000).decode('utf-8','replace')
-          # The approved homepage hero now has mobile-width variants and matching
-          # preload srcset. Previous responsive assets remain live for older layouts.
-          current='/assets/velq-cover-cyan-stems-20261104.webp'
-          for relative in ['/assets/velq-cover-cyan-stems-20261104-480.webp',
-                           '/assets/velq-cover-cyan-stems-20261104-800.webp',
-                           '/assets/velq-gym-small-packet-20261104-480.webp',
-                           '/assets/velq-gym-small-packet-20261104-800.webp']:
-              req=urllib.request.Request(base+relative,headers={'Cache-Control':'no-cache'})
-              with urllib.request.urlopen(req,timeout=25) as response:
-                  content_type=response.headers.get('Content-Type','')
-                  size=len(response.read(200000))
-                  assert response.status==200 and 'image/webp' in content_type and size>10000,(relative,response.status,content_type,size)
-                  print('RESPONSIVE_ASSET',json.dumps({'asset':relative,'bytes':size,'status':response.status}))
-          with urllib.request.urlopen(base+current,timeout=25) as hero_response:
-              hero_status=hero_response.status
-              hero_type=hero_response.headers.get('Content-Type','')
-              hero_body=hero_response.read(350000)
-          assert hero_status==200 and 'image/webp' in hero_type and len(hero_body)>10000
-          hero_tag=re.search(r'<img[^>]*class="approved-cover-art"[^>]*>',html)
-          preload_tag=re.search(r'<link[^>]*data-velq-responsive-preload[^>]*>',html)
-          print('SERVER_HERO_TAG',(hero_tag.group(0) if hero_tag else 'NOT_FOUND')[:1200])
-          print('SERVER_PRELOAD_TAG',(preload_tag.group(0) if preload_tag else 'NOT_FOUND')[:1200])
-          content={'has_current_hero':current in html,
-                   'has_priority':bool(re.search(r'<img[^>]*class="approved-cover-art"[^>]*fetchpriority="high"',html)),
-                   'has_mobile_srcset':bool(re.search(r'<img[^>]*class="approved-cover-art"[^>]*srcset="[^"]*velq-cover-cyan-stems-20261104-480\.webp 480w',html)),
-                   'preload_matches_responsive_hero':bool(re.search(r'<link[^>]*data-velq-responsive-preload[^>]*href="/assets/velq-cover-cyan-stems-20261104-800\.webp"[^>]*imagesrcset="[^"]*velq-cover-cyan-stems-20261104-480\.webp 480w',html))}
-          print('HOMEPAGE_IMAGE_MARKUP',json.dumps(content))
-          assert all(content.values()),'Rendered homepage hero or responsive preload is missing.'
+          with urllib.request.urlopen(req,timeout=25) as res: html=res.read(3_000_000).decode('utf-8','replace')
+          # Check the actual launch product gallery, not the retired waitlist cover.
+          from html.parser import HTMLParser
+          class Storefront(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.images=[]; self.preloads=[]; self.ids=set()
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if 'id' in a:self.ids.add(a['id'])
+                  if tag=='img' and 'vt-main' in a.get('class','').split():self.images.append(a)
+                  if tag=='link' and a.get('rel')=='preload' and a.get('as')=='image':self.preloads.append(a)
+          page=Storefront();page.feed(html)
+          assert {'velq-checkout','vqs-add','vq-shop-title'}.issubset(page.ids),'Current purchase controls missing'
+          assert len(page.images)==1, 'Expected one visible main gallery image'
+          hero=page.images[0]
+          current='/__velq_gallery_hero_20261216.webp'
+          assert hero.get('src')==current and hero.get('fetchpriority')=='high','Current hero or priority missing'
+          assert int(hero.get('width',0))>0 and int(hero.get('height',0))>0 and hero.get('alt'),'Gallery dimensions or alternate text missing'
+          assert len([p for p in page.preloads if p.get('href')==current and p.get('fetchpriority')=='high'])==1,'Gallery preload missing or duplicated'
+          assert not any('data-velq-responsive-preload' in p for p in page.preloads),'Retired hero preload still present'
+          with urllib.request.urlopen(base+current,timeout=25) as response:
+              image=response.read(3_000_000)
+              assert response.status==200 and 'image/webp' in response.headers.get('Content-Type','') and len(image)>10000 and image[:4]==b'RIFF' and image[8:12]==b'WEBP'
+          print('PASS: active gallery, priority, dimensions, matching preload, WebP bytes and purchase controls; six legacy image variants retained.')
           PY
 
       - name: Install Lighthouse
@@ -178,14 +175,14 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          lighthouse 'https://velqnutrition.com/' --chrome-flags='--headless=new --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,seo --form-factor=mobile --screenEmulation.mobile=true --output=json --output-path="/tmp/velq-home-mobile.json" --quiet
+          timeout 210s lighthouse 'https://velqnutrition.com/' --chrome-flags='--headless=new --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,seo --form-factor=mobile --screenEmulation.mobile=true --output=json --output-path="/tmp/velq-home-mobile.json" --max-wait-for-load=45000 --max-wait-for-fcp=30000 --log-level=info
           node -e 'const r=require("/tmp/velq-home-mobile.json");const a=r.audits;console.log(JSON.stringify({url:r.finalUrl,device:"mobile",scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),labLCP:a["largest-contentful-paint"]?.displayValue,labCLS:a["cumulative-layout-shift"]?.displayValue,labTBT:a["total-blocking-time"]?.displayValue,labFCP:a["first-contentful-paint"]?.displayValue,ga4NetworkIDs:[...new Set((a["network-requests"]?.details?.items||[]).flatMap(x=>(x.url||"").match(/G-[A-Z0-9]{8,}/g)||[]))]},null,2));'
 
       - name: Mobile Lighthouse protein gummies comparison
         if: always()
         continue-on-error: true
         run: |
-          lighthouse 'https://velqnutrition.com/blog/protein-gummies-with-fiber-comparison' --chrome-flags='--headless=new --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,seo --form-factor=mobile --screenEmulation.mobile=true --output=json --output-path="/tmp/velq-comparison-mobile.json" --quiet
+          timeout 210s lighthouse 'https://velqnutrition.com/blog/protein-gummies-with-fiber-comparison' --chrome-flags='--headless=new --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,seo --form-factor=mobile --screenEmulation.mobile=true --output=json --output-path="/tmp/velq-comparison-mobile.json" --max-wait-for-load=45000 --max-wait-for-fcp=30000 --log-level=info
           node -e 'const r=require("/tmp/velq-comparison-mobile.json");const a=r.audits;console.log(JSON.stringify({url:r.finalUrl,device:"mobile",scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),labLCP:a["largest-contentful-paint"]?.displayValue,labCLS:a["cumulative-layout-shift"]?.displayValue,labTBT:a["total-blocking-time"]?.displayValue,labFCP:a["first-contentful-paint"]?.displayValue,ga4NetworkIDs:[...new Set((a["network-requests"]?.details?.items||[]).flatMap(x=>(x.url||"").match(/G-[A-Z0-9]{8,}/g)||[]))]},null,2));'
 
       - name: Field Core Web Vitals if PageSpeed API permits

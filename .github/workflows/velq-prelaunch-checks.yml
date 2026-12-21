@@ -1,4 +1,4 @@
-name: Velq prelaunch checks
+name: Velq packed site and editorial regression checks
 
 on:
   push:
@@ -7,6 +7,9 @@ on:
       - 'velq-site.php'
       - 'image-patch.php'
       - 'home-cover.php'
+      - 'launch-release.php'
+      - 'current-storefront-extension.php'
+      - 'scripts/test-launch-gallery-preload.php'
       - 'agent-readiness.php'
       - 'aeo-evidence-extension.php'
       - 'scripts/test-aeo-evidence.php'
@@ -72,6 +75,8 @@ jobs:
           php -l home-cover.php
           php -l seo-growth-extension.php
           php -l conversion-extension.php
+          php -l launch-release.php
+          php scripts/test-launch-gallery-preload.php
       - name: Validate agent readiness and public contact metadata
         run: |
           php -l agent-readiness.php

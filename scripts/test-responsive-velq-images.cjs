@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Inspect the current rendered production homepage and verify the older
+// Inspect the packed legacy fallback homepage and verify the older
 // responsive WebP variants remain valid files for pages still referencing them.
 // No live requests, customer signups or analytics events.
 const fs = require('node:fs');
@@ -28,29 +28,29 @@ function php(program) {
   return r.stdout;
 }
 const home = php('$_SERVER["REQUEST_URI"]="/";$_SERVER["HTTP_HOST"]="velqnutrition.com";$_SERVER["REQUEST_METHOD"]="GET"; require "image-patch.php"; require "velq-site.php";');
-const current='https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173';
+const current='https://cdn.shopify.com/s/files/1/0723/8372/5647/files/d3ef23e7cd30_ea07ba46-057d-481d-9a2f-74c7697b3dd7_1.jpg?v=1796438425';
 const hero=(home.match(/<img\b[^>]*class="approved-cover-art"[^>]*>/i)||[])[0];
 assert(hero && hero.includes('src="'+current+'"'),'Current approved homepage lifestyle hero not rendered');
 assert(hero.includes('fetchpriority="high"'),'Approved hero lost its high load priority');
-const desktop='/assets/velq-sunset-ride-desktop-20261201.webp';
-const desktopBytes = fs.readFileSync(desktop.slice(1)).subarray(0,12);
+const desktop=current;
+const desktopBytes = fs.readFileSync('assets/velq-sunset-ride-desktop-20261201.webp').subarray(0,12);
 assert.equal(desktopBytes.toString('ascii',0,4), 'RIFF', 'Invalid desktop hero RIFF');
 assert.equal(desktopBytes.toString('ascii',8,12), 'WEBP', 'Invalid desktop hero WebP');
 const desktopMedia='(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 const picture=(home.match(/<picture\b[^>]*>(?:(?!<\/picture>)[\s\S])*<img\b[^>]*class="approved-cover-art"[^>]*>(?:(?!<\/picture>)[\s\S])*<\/picture>/i)||[])[0];
-assert(picture && picture.includes('srcset="'+desktop+'"') && picture.includes('media="'+desktopMedia+'"') && picture.includes('type="image/webp"'),'Desktop image source missing or incorrectly scoped');
+assert(picture && picture.includes('srcset="'+desktop+'"') && picture.includes('media="'+desktopMedia+'"') && picture.includes('type="image/jpeg"'),'Desktop image source missing or incorrectly scoped');
 const preloads=(home.match(/<link\b[^>]*data-velq-responsive-preload[^>]*>/gi)||[]);
 assert.equal(preloads.length,2,'Two mutually exclusive hero preloads are required');
-const desktopPreload=preloads.find(tag=>tag.includes('href="'+desktop+'"'));
-const mobilePreload=preloads.find(tag=>tag.includes('href="'+current+'"'));
-assert(desktopPreload && desktopPreload.includes('media="'+desktopMedia+'"') && desktopPreload.includes('type="image/webp"') && desktopPreload.includes('fetchpriority="high"'),'Desktop preload must match the desktop source');
+const desktopPreload=preloads.find(tag=>tag.includes('href="'+desktop+'"') && tag.includes('media="'+desktopMedia+'"'));
+const mobilePreload=preloads.find(tag=>tag.includes('href="'+current+'"') && tag.includes('media="not all and '+desktopMedia+'"'));
+assert(desktopPreload && desktopPreload.includes('media="'+desktopMedia+'"') && desktopPreload.includes('type="image/jpeg"') && desktopPreload.includes('fetchpriority="high"'),'Desktop preload must match the desktop source');
 assert(mobilePreload && mobilePreload.includes('media="not all and '+desktopMedia+'"') && mobilePreload.includes('fetchpriority="high"'),'Original image preload must be exclusive to non-desktop devices');
 assert(home.includes('id="waitlist-form"'),'Current homepage waitlist form missing');
 const unrelatedInput=Buffer.from('<html><head></head><body><img src="/assets/unrelated.png" width="20" height="20"></body></html>').toString('base64');
 const unrelated=php('$_SERVER["REQUEST_URI"]="/compare";require "image-patch.php";echo base64_decode("'+unrelatedInput+'");');
 assert(unrelated.includes('src="/assets/unrelated.png"'),'Unrelated assets should not be rewritten');
 assert(!unrelated.includes('data-velq-responsive-preload'),'No homepage preload on unrelated pages');
-console.log('PASS: six valid responsive WebPs retained; current approved homepage hero, matching preload, priority and waitlist; unrelated images unchanged.');
+console.log('PASS: six valid responsive WebPs retained; legacy fallback hero, matching preload, priority and waitlist; unrelated images unchanged.');
 
 const auditInput=Buffer.from('<html><head><title>Fixture</title></head><body><main><a href="https://www.myplate.gov/web/web/eat-healthy/protein-foods">MyPlate</a><a href="/guides/">Guides</a></main></body></html>').toString('base64');
 const growth=(path)=>php('require "seo-growth-extension.php";echo velq_growth_response(base64_decode("'+auditInput+'"),'+JSON.stringify(path)+');');

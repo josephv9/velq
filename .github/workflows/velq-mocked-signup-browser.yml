@@ -8,6 +8,8 @@ on:
       - 'scripts/velq-mocked-signup-browser.cjs'
       - 'image-patch.php'
       - 'velq-analytics.js'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,4 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm install --no-save playwright@1.56.1
       - name: Simulated confirmed signup (mocked backend and GA4)
-        run: node scripts/velq-mocked-signup-browser.cjs
+        run: |
+          php -S 127.0.0.1:8766 scripts/conversion-qa-router.php >/tmp/velq-legacy-signup.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS http://127.0.0.1:8766/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8766/ >/dev/null
+          node scripts/velq-mocked-signup-browser.cjs

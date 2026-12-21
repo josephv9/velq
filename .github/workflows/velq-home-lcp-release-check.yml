@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/velq-home-lcp-release-check.yml'
       - 'image-patch.php'
+      - 'launch-release.php'
+      - 'current-storefront-extension.php'
   workflow_dispatch:
 
 permissions:
@@ -14,22 +16,24 @@ permissions:
 jobs:
   mobile-homepage:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: npm install --global lighthouse@12
       - name: Mobile homepage Lighthouse with bounded execution
         shell: bash
         run: |
-          timeout 130s lighthouse https://velqnutrition.com/ \
+          timeout 260s lighthouse https://velqnutrition.com/ \
             --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
             --only-categories=performance,seo \
             --form-factor=mobile \
-            --output=json --output-path=/tmp/velq-lcp-release.json --quiet
+            --max-wait-for-load=45000 --max-wait-for-fcp=30000 \
+            --output=json --output-path=/tmp/velq-lcp-release.json --log-level=info
       - name: Record performance, LCP and Google tag network
         run: |
           node - <<'JS'
           const r=require('/tmp/velq-lcp-release.json'),a=r.audits;
+          if (r.runtimeError || !Number.isFinite(a['largest-contentful-paint']?.numericValue) || !Number.isFinite(r.categories.performance?.score) || !Number.isFinite(r.categories.seo?.score)) throw new Error('Lighthouse did not produce usable metrics: '+JSON.stringify(r.runtimeError));
           const requests=a['network-requests']?.details?.items||[];
           console.log('VELQ_RELEASE_METRICS',JSON.stringify({
             performance:Math.round(r.categories.performance.score*100),

@@ -42,28 +42,16 @@ fs.mkdirSync(output, { recursive: true });
       response = await page.goto(base + '/blog/protein-and-fiber-gummies-buying-guide', { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200);
       assert.equal(await page.locator('#waitlist-form').count(), 0, 'Article expectation changed');
-      // Clicking an article CTA now opens the accessible on-page signup dialog.
-      // Verify the real visitor journey instead of waiting for a discontinued redirect.
-      const articleUrl = page.url();
-      await page.locator('a[data-waitlist-cta][href*="#waitlist"]').first().click();
-      await page.locator('#velq-early-access [role="dialog"]').waitFor({ state: 'visible' });
-      assert.equal(page.url(), articleUrl, 'Signup popup should keep the reader on the article');
-      await page.locator('#velq-lead-email').fill('local-simulation@example.invalid');
-      await page.locator('#velq-lead-form [name="consent"]').check();
-      await page.locator('#velq-lead-form button[type="submit"]').click();
-      await page.locator('#velq-lead-form .velq-lead-thanks').waitFor({ state: 'visible' });
-      const events = await page.evaluate(() => Array.from(window.dataLayer || []).filter(x => x && x[0] === 'event').map(x => ({ name: x[1], params: x[2] })));
-      assert.equal(signupPosts, 1, 'One valid form submission should send one initial request');
-      const successes = events.filter(x => x.name === 'waitlist_signup_success');
-      assert.equal(successes.length, 1, 'Expected exactly one canonical signup conversion');
-      assert.equal(successes[0].params.article_path, '/blog/protein-and-fiber-gummies-buying-guide');
-      assert.equal(successes[0].params.landing_page, '/products/strawberry-protein-fiber-gummies');
-      assert(!JSON.stringify(events).includes('@'), 'No email belongs in analytics');
-      assert.equal(await page.locator('.velq-lead-done').isVisible(), true, 'Confirmed dialog lacks a next step');
-      assert.equal(await page.locator('#velq-lead-form button[type="submit"]').count(), 0, 'Confirmed dialog must not re-submit');
-      await page.screenshot({ path: output + '/confirmed-' + width + '.png', fullPage: false });
+      // The live checkout target is private to the launch release. Verify the
+      // actual article link and its navigation; the local server renders the
+      // packed fallback, while a separate live probe verifies the checkout anchor.
+      const shop = page.locator('a[href="/#velq-checkout"]').first();
+      assert(await shop.count(), 'Article purchase CTA missing');
+      await Promise.all([page.waitForURL(base + '/#velq-checkout'), shop.click()]);
+      assert.equal(signupPosts, 0, 'Purchase CTA must not silently subscribe');
+      assert.equal(await page.locator('#velq-early-access [role="dialog"]').isVisible(), false, 'Retired lead dialog opened on purchase CTA');
       assert.equal(errors.length, 0, 'Page errors: ' + errors.join('; '));
-      results.push({ width, scriptsLoadedOnce: true, mockedSignups: signupPosts, canonicalConversions: successes.length, articleAttribution: true, productView: true, pageErrors: errors });
+      results.push({ width, scriptsLoadedOnce: true, mockedSignups: signupPosts, articlePurchaseNavigation: true, productView: true, pageErrors: errors });
       await context.close();
     }
     console.log(JSON.stringify({ status: 'PASS', results, screenshots: output, liveSignups: 0, externalAnalyticsRequests: 0 }, null, 2));
