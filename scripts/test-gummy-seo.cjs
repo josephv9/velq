@@ -25,7 +25,7 @@ function render(route,source){
 const home=render('/',asset('/index.html'));
 assert(home.includes('<title>Protein Gummies with Fiber &amp; Caffeine | Velq</title>'), 'Current homepage title not rendered');
 assert(home.includes('Meet Velq strawberry protein gummies with prebiotic fiber, caffeine and L-theanine.'), 'Current homepage search description missing');
-assert(home.includes('id="hero-title">Strawberry Protein Gummies with Fiber &amp; Caffeine</h1>'), 'Product-focused homepage H1 missing');
+assert.match(home, /<h1 id="hero-title"><span class="cover-standard-title">Strawberry Protein Gummies with Fiber &amp; Caffeine<\/span>/, 'Product-focused legacy fallback H1 missing');
 assert(home.includes('href="/products/strawberry-protein-fiber-gummies"'), 'Homepage product detail path missing');
 assert(!home.includes('id="velq-seo-related"'), 'Removed homepage related resources returned');
 assert(!home.includes('/assets/velq-seo-related.css'), 'Unused homepage related-resources stylesheet returned');
@@ -55,8 +55,8 @@ assert(buyer.includes('How to compare protein and fiber gummies by complete serv
 assert(!buyer.includes('while PROTEDY lists 8 g protein and 4 g fiber across eight gummies'), 'Unverified PROTEDY quantities returned');
 assert(!buyer.includes('prebiotic fiber in six gummies'), 'Buyer guide still claims Velq six-gummy packet');
 const labels=render('/blog/protein-gummies-with-fiber-comparison',fs.readFileSync('blog/protein-gummies-with-fiber-comparison/index.html','utf8'));
-assert(labels.includes('Review Cutfruit, Kuma and OAKA label details with source notes.'),'Updated label-comparison snippet missing');
-assert(labels.includes('Velq'), 'Velq prelaunch context missing from comparison');
+assert.match(labels, /(?:Review Cutfruit, Kuma and OAKA label details with source notes|See Cutfruit, Kuma and OAKA label details and a shopping checklist)\./,'Updated label-comparison snippet missing');
+assert(labels.includes('Velq') && labels.includes('formula figures excluded from research calculations'), 'Velq formula must remain separate from research calculations');
 
 // Fiber-vs-powder readers now have direct paths to distinct buying intents.
 const fiberPowder = fs.readFileSync('blog/fiber-gummies-vs-fiber-powder/index.html','utf8');
@@ -73,7 +73,7 @@ assert(fiberPowder.includes('Velq is still in development; its formula is set, t
 
 // Guard against stale Velq packet quantities in commercial buying tables.
 const fiberShortlist = fs.readFileSync('blog/best-fiber-gummies-2026/index.html','utf8');
-const velqFiberRow = fiberShortlist.match(/<tr>\s*<td>Velq \(prelaunch\)<\/td>[\s\S]*?<\/tr>/i)?.[0] || '';
+const velqFiberRow = fiberShortlist.match(/<tr>\s*<td>Velq \(stated formula\)<\/td>[\s\S]*?<\/tr>/i)?.[0] || '';
 assert(velqFiberRow.includes('<td>10 per packet</td>'), 'Fiber shortlist must show 10 gummies per Velq packet');
 assert(!velqFiberRow.includes('<td>6 per packet</td>'), 'Stale six-gummy Velq table row');
 assert(fiberShortlist.includes('10-gummy packet'), 'Fiber shortlist must match the product packet format');
@@ -85,7 +85,7 @@ const outdatedTable = '<!doctype html><html><head><title>Fiber comparison</title
   + '<tr><td>Velq (prelaunch)</td><td>10 g proposed</td><td>6 per packet</td></tr>'
   + '</table></main></body></html>';
 const correctedTable = render('/blog/best-fiber-gummies-2026', outdatedTable);
-assert(correctedTable.includes('<td>Velq (prelaunch)</td><td>10 g proposed</td><td>10 per packet</td>'),
+assert(correctedTable.includes('<td>Velq (stated formula)</td><td>10 g proposed</td><td>10 per packet</td>'),
        'Test packed Journal normalization: rendered Velq table retains old packet count');
 assert(correctedTable.includes('<td>Nature Made</td><td>6 g</td><td>3</td>'),
        'Comparison must preserve competitor data');
@@ -104,7 +104,7 @@ const demandRoutes = {
   '/blog/fiber-gummies-vs-psyllium-husk':'Psyllium gummies: are they the same as psyllium husk powder?',
   '/blog/caffeine-l-theanine-vs-caffeine':'L-theanine vs. caffeine: are they the same ingredient?',
   '/blog/how-much-fiber-do-you-need-every-day':'How many grams of fiber do adults need daily?',
-  '/blog/high-protein-high-fiber-snacks-no-refrigeration':'Non-perishable protein snacks: what to keep in your bag'
+  '/blog/high-protein-high-fiber-snacks-no-refrigeration':'What protein and fiber snacks can I carry without refrigeration?'
 };
 for(const [route, heading] of Object.entries(demandRoutes)){
   const result=spawnSync('php',['-d','display_errors=1','-r',
@@ -113,7 +113,8 @@ for(const [route, heading] of Object.entries(demandRoutes)){
   assert.equal(result.status,0,result.stderr||route);
   assert(!/Fatal error|Parse error/.test(result.stdout+result.stderr),route+' PHP error');
   assert(result.stdout.includes(heading),route+' missing query-specific answer');
-  assert.equal((result.stdout.match(/id="velq-ranking-answer"/g)||[]).length,1,route+' duplicate answer');
+  const expectedAnswer = route.endsWith("high-protein-high-fiber-snacks-no-refrigeration") ? /id="velq-portable-snacks"/g : /id="velq-ranking-answer"/g;
+  assert.equal((result.stdout.match(expectedAnswer)||[]).length,1,route+' missing or duplicate answer');
   assert.equal((result.stdout.match(/<h1\b/gi)||[]).length,1,route+' expected exactly one H1');
   assert(result.stdout.includes('https://velqnutrition.com'+route),route+' canonical missing');
 }
@@ -186,7 +187,8 @@ for (const route of newJournalRoutes) {
  assert.equal((html.match(/<h1\b/gi)||[]).length,1,route+' unique H1');
  assert(html.includes('rel="canonical" href="https://velqnutrition.com'+route+'"'),route+' canonical');
  assert(html.includes('https://www.fda.gov/food/nutrition-facts-label/'),route+' FDA reference missing');
- assert(html.includes('final label is pending'),route+' prelaunch disclosure');
+ assert(html.includes('Refer to the finished label; we have not independently tested its performance against other products.'),route+' label and independent-testing disclosure');
+ assert(html.includes('href="/products/strawberry-protein-fiber-gummies"'),route+' current product path missing');
  for (const xml of [staticSitemap,generatedSitemap]) assert.equal(xml.split('<loc>https://velqnutrition.com'+route+'</loc>').length-1,1,route+' exactly one sitemap entry');
 }
 assert(candyHub.includes('href="'+newJournalRoutes[0]+'"'),'Candy hub link missing');

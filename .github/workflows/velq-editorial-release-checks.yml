@@ -26,13 +26,19 @@ jobs:
           php -l image-patch.php
       - name: Render seven changed content routes and sitemap
         run: node scripts/test-dec21-seo-catchup.cjs
-      - name: Confirm launch storefront and checkout sources are unchanged
+      - name: Confirm checkout sources and storefront body are unchanged
         if: ${{ github.event_name == 'pull_request' }}
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git diff --name-only "$BASE_SHA" HEAD
-          git diff --exit-code "$BASE_SHA" HEAD -- .htaccess launch-release.php velq-site.php velq-cart-checkout.php 'velq-conversion-*.php' 'velq-visual-polish-*.php' 'velq-home-sequence-*.php' 'assets/velq-welcome*'
+          git diff --exit-code "$BASE_SHA" HEAD -- .htaccess velq-site.php velq-cart-checkout.php 'velq-conversion-*.php' 'velq-visual-polish-*.php' 'velq-home-sequence-*.php' 'assets/velq-welcome*'
+          # Only the tested gallery-head preload handoff may differ in launch-release.php.
+          if ! git diff --quiet "$BASE_SHA" HEAD -- launch-release.php; then
+            git show "$BASE_SHA:launch-release.php" | sed 's/^            echo velq_launch_navigation(\$html);$/            echo velq_launch_navigation(velq_launch_gallery_preload($html, $name));/' > /tmp/velq-expected-launch.php
+            cmp /tmp/velq-expected-launch.php launch-release.php
+            php scripts/test-launch-gallery-preload.php
+          fi
   legacy-baseline-diagnostics:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'pull_request' }}

@@ -22,10 +22,9 @@ function velq_discovery_images(): array
     };
     $page = static fn(array $primary, array $visible = []): array => ['primary' => $primary, 'images' => $visible ?: [$primary['url']]];
 
-    $hero = $image('https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173', 1122, 1402,
-        'Woman in a red top next to a cream bicycle at sunset holding a Velq strawberry protein, fiber and energy gummies packet');
-    $packshot = $image('/assets/velq-strawberry-pouches-20261103.webp', 1000, 1000,
-        'Current Velq strawberry gummies packaging preview with pouch and individual packets.');
+    $hero = $image('/__velq_gallery_hero_20261216.webp', 1254, 1254,
+        'Velq product gallery showing strawberry protein, fiber and caffeine gummies with ten pouches per bag.');
+    $packshot = $hero;
     $legacy = $packshot;
     $strawberry = $image('/assets/strawberry.webp', 1254, 1254,
         'Velq strawberry gummy package concept. Final product and label details may change.');

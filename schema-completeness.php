@@ -6,7 +6,7 @@ function velq_schema_completeness(string $html, string $requestPath): string {
     if (!preg_match('~^/(?:blog|guides|research)/~', $path) || stripos($html, '</head>') === false || stripos($html, '</main>') === false) return $html;
     $url = 'https://velqnutrition.com' . $path;
     $author = ['@type'=>'Organization','name'=>'Velq Editorial','url'=>'https://velqnutrition.com/blog/editorial-policy#velq-editorial-profile'];
-    $publisher = ['@type'=>'Organization','name'=>'Velq Nutrition LLC','url'=>'https://velqnutrition.com/','logo'=>['@type'=>'ImageObject','url'=>'https://velqnutrition.com/apple-touch-icon.png']];
+    $publisher = ['@type'=>'Organization','name'=>'Velq Nutrition LLC','url'=>'https://velqnutrition.com/','logo'=>['@type'=>'ImageObject','url'=>'https://velqnutrition.com/apple-touch-icon.png','width'=>180,'height'=>180]];
     $clean = static fn(string $s): string => trim(html_entity_decode(strip_tags($s), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     preg_match('~<h1\b[^>]*>(.*?)</h1>~is', $html, $heading);
     $title = $clean($heading[1] ?? '');

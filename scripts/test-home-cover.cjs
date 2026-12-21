@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Responsive smoke test for the CURRENT lifestyle-cover homepage.
+// Responsive smoke test for the packed legacy lifestyle-cover fallback, plus active Journal layouts.
 // No real signup submissions or external analytics calls.
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES
@@ -32,7 +32,7 @@ const { chromium } = require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES
         };
       });
       assert(m.cover?.width>0 && m.image?.width>0,'Current cover artwork missing at '+width);
-      assert(m.imageSrc === 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/velq-strawberry-bike-lifestyle-cover-20261122.jpg?v=1795384173','Missing approved lifestyle cover at '+width);
+      assert(m.imageSrc === 'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/d3ef23e7cd30_ea07ba46-057d-481d-9a2f-74c7697b3dd7_1.jpg?v=1796438425','Missing approved lifestyle cover at '+width);
       assert(m.heading?.includes('Strawberry Protein Gummies with Fiber & Caffeine'),'Product heading missing at '+width);
       assert(m.headingRect?.width>0,'Heading not visible at '+width);
       assert.equal(m.formCount,1,'Waitlist form must appear once at '+width);

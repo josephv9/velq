@@ -201,3 +201,17 @@ function velq_launch_navigation(string $html): string
     $html = preg_replace('~(<a\\b[^>]*href="/contact/"[^>]*>\\s*Contact(?: us)?\\s*</a>)~i', '$1<a href="/wholesale/">Wholesale</a>', $html) ?? $html;
     return $html;
 }
+
+/** Align the launch homepage's preload with its actual LCP gallery image. The
+ * private launch snapshot retains the old packed cover's preload tags. Do not
+ * touch unrelated image/style/font preloads, body content, or checkout scripts. */
+function velq_launch_gallery_preload(string $html, string $name): string
+{
+    if ($name !== 'home.html' || !preg_match('~<img\b[^>]*\bsrc="/__velq_gallery_hero_20261216\.webp"[^>]*\bfetchpriority="high"[^>]*>~i', $html)) return $html;
+    $headEnd = stripos($html, '</head>');
+    if ($headEnd === false) return $html;
+    $head = substr($html, 0, $headEnd);
+    $head = preg_replace('~<link\b(?=[^>]*\bdata-velq-responsive-preload\b)[^>]*>~i', '', $head) ?? $head;
+    $head = preg_replace('~<link\b(?=[^>]*\bdata-velq-launch-gallery-preload\b)[^>]*>~i', '', $head) ?? $head;
+    return $head . '<link data-velq-launch-gallery-preload rel="preload" as="image" href="/__velq_gallery_hero_20261216.webp" type="image/webp" fetchpriority="high">' . substr($html, $headEnd);
+}
