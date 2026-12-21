@@ -30,6 +30,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Wait briefly for launch deployment to be visible
+        run: |
+          python3 - <<'PY'
+          import time, urllib.request
+          from xml.etree import ElementTree as ET
+          origin='https://velqnutrition.com'
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','i':'http://www.google.com/schemas/sitemap-image/1.1'}
+          for i in range(12):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(origin+'/sitemap.xml',headers={'Cache-Control':'no-cache','User-Agent':'Velq-SEO-QA/1.0'}),timeout=15) as response:
+                      root=ET.fromstring(response.read(3_000_000))
+                  home=next(e for e in root.findall('s:url',ns) if e.findtext('s:loc',namespaces=ns)==origin+'/')
+                  images=[x.text for x in home.findall('i:image/i:loc',ns)]
+                  if images==[origin+'/__velq_gallery_hero_20261216.webp'] and len(home.findall('s:lastmod',ns))<=1: break
+              except Exception as e:
+                  print('Deployment readiness retry:',str(e))
+              if i==11: raise RuntimeError('Expected launch sitemap was not visible after retries')
+              time.sleep(5)
+          PY
+
       - name: Verify public robots and sitemap URL responses
         shell: bash
         run: |
@@ -58,6 +78,7 @@ jobs:
           urls=[el.text for el in root.findall('.//s:loc',ns)]
           assert len(urls)>=20, f'Only {len(urls)} sitemap URLs'
           assert len(urls)==len(set(urls)),'Duplicate sitemap URLs'
+          assert all(len(x.findall('s:lastmod',ns))<=1 for x in root.findall('s:url',ns)),'Duplicate lastmod values'
           assert all(u.startswith(base+'/') for u in urls),'Noncanonical host in sitemap'
           image_ns={'i':'http://www.google.com/schemas/sitemap-image/1.1'}
           homepage=next(el for el in root.findall('s:url',ns) if el.find('s:loc',ns).text==base+'/')
