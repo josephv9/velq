@@ -89,6 +89,54 @@ if ($method === 'GET') {
             $html = velq_home_sequence_20261217($html, $name);
             require_once __DIR__ . '/velq-visual-polish-20261217.php';
             $html = velq_visual_polish_20261217($html, $name);
+
+            // Explicit, optional cart upgrade: replace only a compatible 1- or 2-bag selection.
+            // Preserve the approved checkout handoff and the authoritative storefront prices.
+            $upgradeJs = <<<'VELQ_UPGRADE_JS'
+(function(items,isHome,price,redraw){
+  if(!items.length||!Number.isFinite(price)||price<=0)return;
+  var first=items[0], plan=first.plan, firstFreq=Number(first.freq);
+  if(!['once','sub'].includes(plan)||!items.every(function(x){return x.plan===plan&&(plan!=='sub'||Number(x.freq)===firstFreq)&&(isHome||x.adults===1)&&Number.isInteger(x.qty)&&x.qty>0}))return;
+  var bags=items.reduce(function(sum,x){return sum+(isHome?Number(x.n):Number(x.packets)/10)*x.qty;},0);
+  if(bags!==1&&bags!==2)return;
+  var freq=[30,60,90].includes(firstFreq)?firstFreq:30;
+  var block=document.createElement('section');block.className='vq-cart-best-value';block.setAttribute('aria-label','Best-value subscription offer');
+  var title=document.createElement('strong');title.textContent='Get more for your money';
+  var desc=document.createElement('p');desc.textContent='3 bags · 30 packets · '+money(price/30)+' per packet. Our lowest price per packet.';
+  var terms=document.createElement('p');terms.className='vq-cart-best-value-terms';
+  var button=document.createElement('button');button.type='button';button.className='vq-cart-best-value-btn';
+  function refresh(){terms.textContent=money(price)+' due today, then '+money(price)+' every '+freq+' days until canceled. Replaces your current bag selection.';button.textContent=plan==='sub'?'Upgrade to 3 bags — '+money(price):'Switch to 3-bag subscription — '+money(price);}
+  block.append(title,desc);
+  if(plan==='once'){
+    var label=document.createElement('label');label.textContent='Deliver every ';
+    var select=document.createElement('select');select.setAttribute('aria-label','Subscription delivery frequency');
+    [30,60,90].forEach(function(days){var option=document.createElement('option');option.value=String(days);option.textContent=days+' days';select.append(option);});
+    select.value=String(freq);select.addEventListener('change',function(){freq=Number(select.value);refresh();});label.append(select);block.append(label);
+  }
+  refresh();button.addEventListener('click',function(){
+    var next=isHome?{n:3,qty:1,plan:'sub',freq:freq,price:price}:{people:3,adults:1,packets:30,qty:1,plan:'sub',freq:freq,price:price};
+    items.splice(0,items.length,next);redraw(); 
+    var status=document.getElementById('vq-shop-status');if(status)status.textContent='Your bag has been updated to the 3-bag subscription.';
+  });
+  block.append(terms,button);list.append(block);
+})
+VELQ_UPGRADE_JS;
+            $upgradeMarker = $name === 'home.html'
+                ? "el('vq-cart-total').textContent=money(state.cart.reduce"
+                : "byId('vq-cart-total').textContent=money(total())";
+            $upgradeArguments = $name === 'home.html'
+                ? '(state.cart,true,p.sub[2],drawCart);'
+                : "(state.bag,false,prices[3].sub,drawBag);";
+            if (substr_count($html, $upgradeMarker) === 1) {
+                $html = str_replace($upgradeMarker, $upgradeJs . $upgradeArguments . $upgradeMarker, $html);
+                $upgradeStyle = <<<'VELQ_UPGRADE_CSS'
+<style id="velq-cart-best-value-style">#vq-cart-drawer .vq-cart-best-value{margin:14px 0 4px;padding:15px;border:1px solid #ead4d7;background:#fff5f5;border-radius:12px;color:#151515;display:grid;gap:9px}#vq-cart-drawer .vq-cart-best-value strong{font-size:16px;font-weight:750}#vq-cart-drawer .vq-cart-best-value p{margin:0;font-size:13px;line-height:1.45}#vq-cart-drawer .vq-cart-best-value .vq-cart-best-value-terms{font-size:12px;color:#555}#vq-cart-drawer .vq-cart-best-value label{font-size:13px;display:flex;align-items:center;gap:8px}#vq-cart-drawer .vq-cart-best-value select{flex:1;padding:8px;border:1px solid #bdbdbd;border-radius:6px;background:#fff;color:#111}#vq-cart-drawer .vq-cart-best-value button.vq-cart-best-value-btn{border:0;border-radius:8px;padding:13px 10px;color:#fff;background:#181818;font-size:14px;font-weight:700;text-decoration:none;min-height:44px;width:100%;cursor:pointer}#vq-cart-drawer .vq-cart-best-value button:focus-visible{outline:2px solid #a11c30;outline-offset:3px}</style>
+VELQ_UPGRADE_CSS;
+                $headEnd = strripos($html, '</head>');
+                if ($headEnd !== false) $html = substr_replace($html, $upgradeStyle, $headEnd, 0);
+            } else {
+                error_log('Velq cart upgrade: approved cart signature changed in ' . $name);
+            }
             echo velq_launch_navigation(velq_launch_gallery_preload($html, $name));
         } else {
             readfile($file);
