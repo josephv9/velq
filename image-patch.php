@@ -47,6 +47,15 @@ function velq_release_sitemap_dates(string $xml, string $path): string
         'https://velqnutrition.com/blog/category/functional-gummies',
         'https://velqnutrition.com/wholesale/',
     ], '2026-12-05');
+    foreach ([
+        '/blog/protein-gummies-with-fiber-comparison',
+        '/blog/best-fiber-gummies-2026',
+        '/blog/category/functional-gummies',
+        '/blog/high-protein-high-fiber-snacks-no-refrigeration',
+        '/blog/caffeine-gummies-vs-energy-drinks',
+    ] as $page) {
+        $updated['https://velqnutrition.com' . $page] = '2026-12-21';
+    }
     return preg_replace_callback('~<url(?:\s[^>]*)?>[\s\S]*?</url>~', static function (array $match) use ($updated): string {
         $entry = $match[0];
         if (!preg_match('~<loc>\s*([^<]+?)\s*</loc>~', $entry, $loc)) return $entry;
