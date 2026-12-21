@@ -291,6 +291,7 @@ function sitemapEntries(xml) {
     $result=[];
     foreach ($xml->xpath('/s:urlset/s:url') as $url) {
       $s=$url->children('http://www.sitemaps.org/schemas/sitemap/0.9');
+      if (count($s->lastmod) > 1) throw new RuntimeException('Duplicate lastmod at '.(string)$s->loc);
       $images=[];
       foreach ($url->children('http://www.google.com/schemas/sitemap-image/1.1')->image as $image) {
         $images[]=(string)$image->children('http://www.google.com/schemas/sitemap-image/1.1')->loc;
@@ -300,6 +301,9 @@ function sitemapEntries(xml) {
     echo json_encode($result);
   `, [], xml));
 }
+
+const duplicateDateFixture = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://velqnutrition.com/</loc><lastmod>2026-10-13</lastmod><lastmod>2026-11-14</lastmod></url></urlset>';
+assert.equal(sitemapEntries(filter('/sitemap.xml', duplicateDateFixture, true))[0].lastmod,'2026-11-14','Keep the latest existing homepage date, never duplicate or invent one');
 
 const baselineSitemap = renderRoute('/sitemap.xml', true), releaseSitemap = renderRoute('/sitemap.xml');
 assert(baselineSitemap.includes('xmlns:ns1="' + imageNamespace + '"'), 'Review the generated sitemap namespace fixture');

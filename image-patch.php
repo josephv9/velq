@@ -63,7 +63,20 @@ function velq_release_sitemap_dates(string $xml, string $path): string
         if (!preg_match('~<loc>\s*([^<]+?)\s*</loc>~', $entry, $loc)) return $entry;
         $url = trim($loc[1]);
         if (preg_match('~^https://(?:www\.)?velqnutrition\.com/(?:our-story|about)/?$~i', $url)) return '';
-        if (!isset($updated[$url])) return $entry;
+        // The packed homepage sitemap has two existing lastmod values. Keep
+        // the newest valid date rather than publishing an invalid duplicate or
+        // inventing a modification date; preserve entries with zero or one date.
+        if (!isset($updated[$url])) {
+            preg_match_all('~<lastmod>\s*([^<]+?)\s*</lastmod>~', $entry, $dates);
+            if (count($dates[1] ?? []) <= 1) return $entry;
+            $valid = array_filter($dates[1], static function (string $date): bool {
+                $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+                return $parsed !== false && $parsed->format('Y-m-d') === $date;
+            });
+            if (!$valid) return $entry;
+            $entry = preg_replace('~\s*<lastmod>[^<]*</lastmod>~', '', $entry) ?? $entry;
+            return preg_replace('~</loc>~', '</loc><lastmod>' . max($valid) . '</lastmod>', $entry, 1) ?? $entry;
+        }
         $entry = preg_replace('~\s*<lastmod>[^<]*</lastmod>~', '', $entry) ?? $entry;
         return preg_replace('~</loc>~', '</loc><lastmod>' . $updated[$url] . '</lastmod>', $entry, 1) ?? $entry;
     }, $xml) ?? $xml;
