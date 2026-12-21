@@ -226,8 +226,8 @@ VELQ_SHIPPING_JS;
                 $html = preg_replace('~(<h2\b[^>]*\bid="vqg-title"[^>]*>).*?(</h2>)~is', '$1Made for busy days.$2', $html, 1) ?? $html;
             } else {
                 $html = str_replace(
-                    ['READY TO MAKE VELQ YOUR ROUTINE?', 'All the good stuff, without the complicated routine. Just grab your strawberry gummies and go.'],
-                    ['More nutrition. Less hassle.', 'Protein, fiber and caffeine in a portable strawberry gummy packet. No mixing or shaker.'],
+                    ['READY TO MAKE <span>VELQ YOUR ROUTINE?</span>', 'All the good stuff, without the complicated routine. Just grab your strawberry gummies and go.'],
+                    ['More nutrition. <span>Less hassle.</span>', 'Protein, fiber and caffeine in a portable strawberry gummy packet. No mixing or shaker.'],
                     $html
                 );
             }
