@@ -167,7 +167,8 @@ for (const [route, record] of Object.entries(pages)) {
   assert.equal(canonical(output)[0]?.href, origin + route, `${route}: wrong canonical source`);
   // The standalone discovery filter deliberately overwrites the homepage social image;
   // the integrated pipeline below is the authoritative idempotence check for that route.
-  if (route !== '/') assert.equal(filter(route, output), output, `${route}: discovery pass is not idempotent`);
+  const discoveryOnce = filter(route, baseline);
+  assert.equal(filter(route, discoveryOnce), discoveryOnce, `${route}: standalone discovery pass is not idempotent`);
   // Production response filters run exactly once on raw routed content.
   // Reprocessing fully rendered HTML inserts duplicate metadata and CSS hooks,
   // which is not the site's contract. Standalone discovery idempotence is

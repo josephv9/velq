@@ -104,7 +104,7 @@ const demandRoutes = {
   '/blog/fiber-gummies-vs-psyllium-husk':'Psyllium gummies: are they the same as psyllium husk powder?',
   '/blog/caffeine-l-theanine-vs-caffeine':'L-theanine vs. caffeine: are they the same ingredient?',
   '/blog/how-much-fiber-do-you-need-every-day':'How many grams of fiber do adults need daily?',
-  '/blog/high-protein-high-fiber-snacks-no-refrigeration':'Non-perishable protein snacks: what to keep in your bag'
+  '/blog/high-protein-high-fiber-snacks-no-refrigeration':'What protein and fiber snacks can I carry without refrigeration?'
 };
 for(const [route, heading] of Object.entries(demandRoutes)){
   const result=spawnSync('php',['-d','display_errors=1','-r',
@@ -113,7 +113,8 @@ for(const [route, heading] of Object.entries(demandRoutes)){
   assert.equal(result.status,0,result.stderr||route);
   assert(!/Fatal error|Parse error/.test(result.stdout+result.stderr),route+' PHP error');
   assert(result.stdout.includes(heading),route+' missing query-specific answer');
-  assert.equal((result.stdout.match(/id="velq-ranking-answer"/g)||[]).length,1,route+' duplicate answer');
+  const expectedAnswer = route.endsWith("high-protein-high-fiber-snacks-no-refrigeration") ? /id="velq-portable-snacks"/g : /id="velq-ranking-answer"/g;
+  assert.equal((result.stdout.match(expectedAnswer)||[]).length,1,route+' missing or duplicate answer');
   assert.equal((result.stdout.match(/<h1\b/gi)||[]).length,1,route+' expected exactly one H1');
   assert(result.stdout.includes('https://velqnutrition.com'+route),route+' canonical missing');
 }
