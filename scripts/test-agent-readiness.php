@@ -33,6 +33,9 @@ check(velq_agent_home_response('{"ok":true}', '/api/waitlist') === '{"ok":true}'
 $base = dirname(__DIR__);
 check(str_contains(file_get_contents($base.'/robots.txt'), 'Content-Signal: search=yes, ai-input=yes, ai-train=no'), 'Missing signals');
 check(str_contains(file_get_contents($base.'/llms.txt'), 'https://velqnutrition.com/ai/home.md'), 'Missing resource');
-check(str_contains(file_get_contents($base.'/ai/home.md'), 'not verified retail nutrition facts'), 'Missing disclaimer');
+$agentHome = file_get_contents($base.'/ai/home.md');
+check(str_contains($agentHome, 'Refer to the finished package label for full nutrition facts'), 'Missing finished-label disclaimer');
+check(str_contains($agentHome, 'No medical or performance outcome is established by these figures.'), 'Missing performance limitation');
+check(str_contains($agentHome, 'https://velqnutrition.com/#velq-checkout'), 'Missing current storefront information');
 check(str_contains(file_get_contents($base.'/home-cover.php'), 'mailto:hello@velqnutrition.com'), 'Missing footer contact');
 echo "PASS: agent content negotiation, canonical entity facts, prelaunch price status, resources, isolation and idempotence.\n";

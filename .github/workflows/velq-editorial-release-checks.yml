@@ -1,0 +1,55 @@
+name: Velq editorial release checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'seo-growth-extension.php'
+      - 'current-storefront-extension.php'
+      - 'image-patch.php'
+      - 'blog/**'
+      - 'scripts/test-dec21-seo-catchup.cjs'
+      - '.github/workflows/velq-editorial-release-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-editorial-routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify scoped PHP syntax
+        run: |
+          php -l current-storefront-extension.php
+          php -l seo-growth-extension.php
+          php -l image-patch.php
+      - name: Render seven changed content routes and sitemap
+        run: node scripts/test-dec21-seo-catchup.cjs
+      - name: Confirm launch storefront and checkout sources are unchanged
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$BASE_SHA" HEAD
+          git diff --exit-code "$BASE_SHA" HEAD -- .htaccess launch-release.php velq-site.php velq-cart-checkout.php 'velq-conversion-*.php' 'velq-visual-polish-*.php' 'velq-home-sequence-*.php' 'assets/velq-welcome*'
+  legacy-baseline-diagnostics:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare legacy assertions against the existing main branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/velq-base" "$BASE_SHA"
+          for test in test-agent-readiness.php test-aeo-evidence.php test-research-calculators.cjs test-research-integration.cjs test-gummy-seo.cjs test-commercial-seo.cjs test-responsive-velq-images.cjs; do
+            runner=node
+            [[ "$test" == *.php ]] && runner=php
+            echo "=== BASE: $test ==="
+            (cd "$RUNNER_TEMP/velq-base" && timeout 120 "$runner" "scripts/$test") && echo "BASE PASS" || echo "BASE FAIL ($?)"
+            echo "=== PR: $test ==="
+            timeout 120 "$runner" "scripts/$test" && echo "PR PASS" || echo "PR FAIL ($?)"
+          done

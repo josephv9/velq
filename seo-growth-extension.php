@@ -136,16 +136,46 @@ HTML;
     if ($path === '/blog/fiber-gummies-vs-psyllium-husk') {
         $html = velq_growth_snippet(
             $html,
-            'Fiber Gummies vs Psyllium Husk: Compare Labels | Velq',
-            'Compare fiber gummies and psyllium by fiber type, grams per serving, fluid directions, ingredients and price. Learn what to check on each label.'
+            'Fiber Gummies vs Psyllium Husk: Fiber Type & Cost | Velq',
+            'Compare fiber gummies with psyllium husk by fiber source, grams per serving, preparation directions and cost. Read the label before choosing.'
         );
         if (!str_contains($html, 'data-velq-query-answer="fiber-psyllium"')) {
             $answer = '<section data-velq-query-answer="fiber-psyllium" class="velq-search-answer" aria-labelledby="velq-fiber-psyllium-answer">'
                 . '<h2 id="velq-fiber-psyllium-answer">Fiber gummies or psyllium: what should you compare?</h2>'
                 . '<p>Start with the named fiber ingredient and the full labeled serving. Psyllium is a specific fiber with product directions that may require mixing with adequate fluid; gummy products can use other fibers and have different directions. Matching grams on two labels does not make the fibers interchangeable.</p>'
-                . '<p>For a fair price comparison, count the complete serving and use the <a href="/tools/nutrition-label-value-calculator">free label-value calculator</a>. Then compare the ingredient and directions directly. See also <a href="/blog/fiber-gummies-vs-fiber-powder">fiber gummies versus fiber powder</a>.</p>'
+                . '<p>For a fair price comparison, divide the package price by the number of complete servings; then compare the fiber grams in one serving. For example, a hypothetical $15 package with 30 servings costs 50 cents per serving. Use the <a href="/tools/nutrition-label-value-calculator">free label-value calculator</a> with real labels and prices. See also <a href="/blog/fiber-gummies-vs-fiber-powder">fiber gummies versus fiber powder</a>, or <a href="/blog/best-fiber-gummies-2026">compare fiber gummy labels</a>. Cost alone does not make two fibers interchangeable.</p>'
                 . '</section>';
-            $html = preg_replace('~</h1\s*>~i', '$0' . $answer, $html, 1) ?? $html;
+            $html = preg_replace_callback('~</h1\s*>~i', static fn(array $m): string => $m[0] . $answer, $html, 1) ?? $html;
+        }
+        return $html;
+    }
+
+    if ($path === '/blog/high-protein-high-fiber-snacks-no-refrigeration') {
+        $html = velq_growth_snippet(
+            $html,
+            'High-Protein High-Fiber Snacks That Need No Refrigeration | Velq',
+            'Compare portable protein and fiber snacks for work, travel and the gym. Find shelf-stable combinations and learn how to read serving labels.'
+        );
+        if (!str_contains($html, 'data-velq-query-answer="portable-combination"')) {
+            $answer = <<<'HTML'
+<section data-velq-query-answer="portable-combination" class="velq-search-answer" aria-labelledby="velq-portable-answer"><h2 id="velq-portable-answer">What protein and fiber snacks can I carry without refrigeration?</h2><p>For an unopened, shelf-stable snack, compare options such as roasted edamame, chickpeas with seeds, a labeled shelf-stable protein bar or a packaged protein-and-fiber gummy. Choose a format that fits your routine, check the complete serving for both nutrients, and follow storage and use instructions on the package. A product that requires refrigeration should not be treated as shelf-stable.</p><p>If you prefer a ready-to-eat gummy, use our <a href="/blog/protein-gummies-with-fiber-comparison">protein and fiber gummy label comparisons</a>. For a broader view of ready-to-buy formats, see <a href="/blog/high-protein-snacks-to-buy">high-protein snacks to buy</a>.</p></section>
+HTML;
+            $html = preg_replace_callback('~</h1\s*>~i', static fn(array $m): string => $m[0] . $answer, $html, 1) ?? $html;
+        }
+        return $html;
+    }
+
+    if ($path === '/blog/caffeine-gummies-vs-energy-drinks') {
+        $html = velq_growth_snippet(
+            $html,
+            'Caffeine Gummies vs Energy Drinks: Compare Dose and Cost | Velq',
+            'Compare caffeine gummies and energy drinks by caffeine per serving, price, sugar, ingredients and portability. See what to check before buying.'
+        );
+        if (!str_contains($html, 'data-velq-query-answer="energy-value"')) {
+            $answer = <<<'HTML'
+<section data-velq-query-answer="energy-value" class="velq-search-answer" aria-labelledby="velq-energy-value"><h2 id="velq-energy-value">Are caffeine gummies cheaper than energy drinks?</h2><p>It depends on the current package price, complete labeled servings and caffeine amount. Compare the price per serving first, then check how much caffeine and what other ingredients are listed. For example, a hypothetical $12 pack with six labeled servings costs $2 per serving; a hypothetical $3 single-serving drink costs $3. That comparison is about price, not a recommendation to match or increase caffeine intake.</p><p>Use our <a href="/tools/nutrition-label-value-calculator">label value calculator</a> to compare the exact packages. If you are looking for a gummy with several nutritional ingredients, see the <a href="/blog/category/functional-gummies#protein-fiber-energy-combinations">functional gummy ingredient guide</a>.</p></section>
+HTML;
+            $html = preg_replace_callback('~</h1\s*>~i', static fn(array $m): string => $m[0] . $answer, $html, 1) ?? $html;
         }
         return $html;
     }
@@ -153,13 +183,13 @@ HTML;
     if ($path === '/tools/protein-fiber-calculator') {
         $html = velq_growth_snippet(
             $html,
-            'Protein and Fiber Intake Calculator: Daily Targets | Velq',
-            'Estimate general daily protein and fiber reference ranges with a free calculator. See how estimates work, what they do not mean, and compare product labels.'
+            'Free Protein & Fiber Intake Calculator | Velq',
+            'Free protein and fiber calculator for adults. Estimate general daily reference ranges, see the calculation method and compare nutrition labels. No signup.'
         );
         if (!str_contains($html, 'data-velq-query-answer="protein-fiber-tools"')) {
             $section = '<section data-velq-query-answer="protein-fiber-tools" aria-labelledby="velq-calculator-next-steps">'
                 . '<h2 id="velq-calculator-next-steps">How to use these protein and fiber estimates</h2>'
-                . '<p>Use body weight and activity settings for a general protein reference range, and calorie intake for a general fiber estimate. Results are educational estimates, not personal medical targets or a recommendation to take a Velq serving. For product-to-product math, use the <a href="/tools/nutrition-label-value-calculator">cost-per-serving calculator</a>; for gummy serving examples, read the <a href="/blog/protein-gummies-with-fiber-comparison">protein and fiber gummy label comparison</a> and <a href="/blog/protein-gummies-vs-protein-bars">compare gummies with protein bars</a>.</p>'
+                . '<p>Use body weight and activity settings for a general protein reference range, and calorie intake for a general fiber estimate. Results are educational estimates, not personal medical targets or a recommendation to take a Velq serving. The calculator does not estimate calorie needs or recommend a diet.</p><p>Compare the nutrients in one complete serving using the <a href="/tools/nutrition-label-value-calculator">cost-per-serving calculator</a> and the <a href="/blog/protein-gummies-with-fiber-comparison">protein and fiber gummy label comparison</a>. Prefer a portable gummy? <a href="/products/strawberry-protein-fiber-gummies">See Velq product details, ingredients and current purchase options</a>. Refer to the finished package label, including caffeine and allergen information.</p>'
                 . '</section>';
             $html = preg_replace('~</h1\s*>~i', '$0' . $section, $html, 1) ?? $html;
         }
@@ -437,6 +467,14 @@ HTML;
         );
     }
     if ($path === '/blog/best-fiber-gummies-2026') {
+        // Add buyer criteria to the actual packed Journal route, not just its
+        // legacy standalone HTML copy. Keep the original dated comparison data.
+        if (!str_contains($html, 'id="velq-fiber-criteria"')) {
+            $criteria = <<<'HTML'
+<section id="velq-fiber-criteria" class="velq-search-answer"><h2>How to choose fiber gummies for adults</h2><p>Compare the named fiber ingredient, grams per complete serving, ingredient list, current price and directions. Check total sugar and added sugar separately. If you also want protein, compare both nutrients and look for other ingredients, including caffeine. Different fiber sources are not interchangeable.</p><p>See our <a href="/blog/fiber-gummies-vs-psyllium-husk">comparison of gummies and psyllium</a> and <a href="/blog/protein-gummies-with-fiber-comparison">protein and fiber gummy label comparison</a>.</p></section>
+HTML;
+            $html = preg_replace_callback('~</h1\s*>~i', static fn(array $m): string => $m[0] . $criteria, $html, 1) ?? $html;
+        }
         // The published Journal uses a compressed PHP content bundle. Normalize
         // Velq's packet size in that rendered version, not competitor servings.
         $html = str_replace('20 g protein / 6-gummy packet', '20 g protein / 10-gummy packet', $html);
@@ -540,7 +578,7 @@ function velq_growth_ctr_pages(string $html, string $path): string
     $pages = [
         '/blog/best-fiber-gummies-2026' => [
             'Best Fiber Gummies for Adults: Compare 5 Options (2026) | Velq',
-            'Compare five fiber gummy options by fiber per serving, ingredients and cost. Learn how to read labels, check serving sizes and assess the Velq prelaunch concept.',
+            'Compare five fiber gummy options by fiber per serving, ingredients and cost. Read serving labels, compare sugar and see Velq\'s current product details.',
             'related-fiber-resources',
             '<section id="related-fiber-resources"><h2>More ways to compare fiber gummies</h2><p>Read the <a href="/blog/fiber-gummies-for-adults-guide">adult fiber gummy label guide</a> to understand fiber types and serving sizes, or see our <a href="/research/gummy-serving-study-2026">dated gummy label research</a> for the underlying serving-size methodology and downloadable data.</p></section>',
         ],
