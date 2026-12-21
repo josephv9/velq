@@ -25,7 +25,7 @@ function render(route,source){
 const home=render('/',asset('/index.html'));
 assert(home.includes('<title>Protein Gummies with Fiber &amp; Caffeine | Velq</title>'), 'Current homepage title not rendered');
 assert(home.includes('Meet Velq strawberry protein gummies with prebiotic fiber, caffeine and L-theanine.'), 'Current homepage search description missing');
-assert.match(home, /<h1 id="hero-title"><span class="cover-standard-title">Strawberry Protein \+ Fiber &amp; Energy Gummies<\/span>/, 'Product-focused legacy fallback H1 missing');
+assert.match(home, /<h1 id="hero-title"><span class="cover-standard-title">Strawberry Protein Gummies with Fiber &amp; Caffeine<\/span>/, 'Product-focused legacy fallback H1 missing');
 assert(home.includes('href="/products/strawberry-protein-fiber-gummies"'), 'Homepage product detail path missing');
 assert(!home.includes('id="velq-seo-related"'), 'Removed homepage related resources returned');
 assert(!home.includes('/assets/velq-seo-related.css'), 'Unused homepage related-resources stylesheet returned');
