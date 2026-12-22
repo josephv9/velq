@@ -11,6 +11,23 @@ php_value auto_prepend_file image-patch.php
   RewriteCond %{HTTP_HOST} ^www\.velqnutrition\.com$ [NC]
   RewriteRule ^ https://velqnutrition.com%{REQUEST_URI} [L,R=301]
 
+  # Social bio links: permanent account identifiers, temporary redirects to tracked homepage.
+  RewriteRule ^tiktok1/?$ https://velqnutrition.com/?utm_source=tiktok_01&utm_medium=social&utm_campaign=velq_social_tiktok_01&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^tiktok2/?$ https://velqnutrition.com/?utm_source=tiktok_02&utm_medium=social&utm_campaign=velq_social_tiktok_02&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^tiktok3/?$ https://velqnutrition.com/?utm_source=tiktok_03&utm_medium=social&utm_campaign=velq_social_tiktok_03&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^tiktok4/?$ https://velqnutrition.com/?utm_source=tiktok_04&utm_medium=social&utm_campaign=velq_social_tiktok_04&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^instagram1/?$ https://velqnutrition.com/?utm_source=instagram_01&utm_medium=social&utm_campaign=velq_social_instagram_01&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^instagram2/?$ https://velqnutrition.com/?utm_source=instagram_02&utm_medium=social&utm_campaign=velq_social_instagram_02&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^instagram3/?$ https://velqnutrition.com/?utm_source=instagram_03&utm_medium=social&utm_campaign=velq_social_instagram_03&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^instagram4/?$ https://velqnutrition.com/?utm_source=instagram_04&utm_medium=social&utm_campaign=velq_social_instagram_04&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^instagram5/?$ https://velqnutrition.com/?utm_source=instagram_05&utm_medium=social&utm_campaign=velq_social_instagram_05&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^youtube/?$ https://velqnutrition.com/?utm_source=youtube_01&utm_medium=social&utm_campaign=velq_social_youtube_01&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^linkedin/?$ https://velqnutrition.com/?utm_source=linkedin_01&utm_medium=social&utm_campaign=velq_social_linkedin_01&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^x1/?$ https://velqnutrition.com/?utm_source=x_01&utm_medium=social&utm_campaign=velq_social_x_01&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^x2/?$ https://velqnutrition.com/?utm_source=x_02&utm_medium=social&utm_campaign=velq_social_x_02&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^facebook1/?$ https://velqnutrition.com/?utm_source=facebook_01&utm_medium=social&utm_campaign=velq_social_facebook_01&utm_content=bio [R=302,L,NE,QSA]
+  RewriteRule ^facebook2/?$ https://velqnutrition.com/?utm_source=facebook_02&utm_medium=social&utm_campaign=velq_social_facebook_02&utm_content=bio [R=302,L,NE,QSA]
+
   # Retired brand story and legacy About alias.
   RewriteRule ^(?:our-story|about)(?:/index\.html)?/?$ / [R=301,L,NC]
 
