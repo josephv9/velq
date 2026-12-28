@@ -8,6 +8,7 @@ on:
       - 'image-patch.php'
       - 'blog/**'
       - 'scripts/test-dec21-seo-catchup.cjs'
+      - 'scripts/test-dec28-buyer-routes.php'
       - '.github/workflows/velq-editorial-release-checks.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +27,8 @@ jobs:
           php -l image-patch.php
       - name: Render seven changed content routes and sitemap
         run: node scripts/test-dec21-seo-catchup.cjs
+      - name: Verify December 28 buyer-route copy and isolation
+        run: php scripts/test-dec28-buyer-routes.php
       - name: Confirm checkout sources and storefront body are unchanged
         if: ${{ github.event_name == 'pull_request' }}
         env:
