@@ -23,6 +23,44 @@ function velq_current_storefront_html(string $html, string $requestPath): string
             }, $tag) ?? $tag;
         }, $html
     ) ?? $html;
+    // December 28: correct explicitly stale ordering language on distinct buyer routes.
+    // Do not replace historical competitor availability or insert unverified Velq nutrition values.
+    $dec28Routes = [
+        '/compare', '/blog/protein-gummies-for-adults', '/blog/protein-gummies-vs-protein-bars',
+        '/blog/caffeine-l-theanine-vs-caffeine', '/blog/protein-and-fiber-gummies-buying-guide'
+    ];
+    if (in_array($path, $dec28Routes, true)) {
+        $html = strtr($html, [
+            'GET ON THE LIST. Be first to know when Velq launches.' => 'EXPLORE VELQ. See current product and ordering details.',
+            'VELQ · COMING SOON' => 'VELQ · PRODUCT DETAILS',
+            'Curious about a portable protein + fiber format? Velq’s strawberry gummies are in development. Join for launch news and your first chance to shop.' => 'Curious about a portable protein and fiber format? See Velq’s current product and ordering information.',
+            'Curious about a portable protein + fiber format? Velq&rsquo;s strawberry gummies are in development. Join for launch news and your first chance to shop.' => 'Curious about a portable protein and fiber format? See Velq’s current product and ordering information.',
+            'The final product label and availability are not confirmed.' => 'Refer to the finished package label for serving and ingredient information, and check current order and dispatch information on the storefront.',
+            'Velq is in development; its proposed 20 g protein and zero-sugar packet are targets, not a finished label or a product currently on sale.' => 'Velq publishes its own product information separately. Refer to the finished label and current storefront for order and dispatch details.',
+            'Velq is prelaunch. Its planned 20g protein per packet is a provisional formula figure, not a verified final label; no purchase is available yet.' => 'Refer to Velq’s finished package for nutrition and serving information. The storefront displays current order and dispatch details.',
+            'Velq\'s final retail price and label have not been published; it is prelaunch.' => 'See Velq’s storefront for current pricing and order details; consult the finished package label before use.',
+            'See Velq’s prelaunch gummy packet' => 'See Velq’s product and ordering details',
+            'Velq publishes these guides and is developing its own gummy product.' => 'Velq publishes these guides and has a commercial interest in its own gummy product.',
+            'Velq’s development concept contains 10 strawberry gummies per packet with a proposed 20 g protein and 10 g prebiotic fiber. It also includes caffeine.' => 'Velq publishes a strawberry gummy formula that includes protein, fiber, caffeine and L-theanine.',
+            'Velq is developing strawberry protein + prebiotic fiber gummies in individual packets.' => 'Velq describes strawberry protein and fiber gummies in individual packets on its product page.',
+            'The commercial formula is still in development.' => 'Refer to the finished package for the complete formula and serving directions.',
+            'Velq\'s developing strawberry gummies are advertised as combining protein, prebiotic fiber, caffeine and L-theanine.' => 'Velq’s product page describes a combination of protein, fiber, caffeine and L-theanine.',
+        ]);
+        // Distinct decision support; reuse existing routes rather than making competing pages.
+        $sections = [
+            '/blog/protein-gummies-for-adults' => '<section class="growth-related" id="velq-dec28-protein-source"><h2>Compare protein sources, not just the headline grams</h2><p>Manufacturer pages checked December 28, 2026 illustrate why the named ingredient matters. <a href="https://powerfitfoods.com/products/protein-gummies">PowerFit</a> lists collagen and gelatin in a full 20 g protein serving, while <a href="https://bouncenutrition.com/products/protein-bites-20g-140-calories-v2">Bounce Protein Bites V2</a> lists rice protein and 20 g per bag. These are manufacturer descriptions, not independently tested or nutritionally interchangeable products. Check the exact flavor and version: a brand may sell more than one formula.</p><p>Compare full labeled servings with the <a href="/tools/serving-comparison-calculator">serving calculator</a>. For Velq’s own formula, label and current ordering information, see <a href="/products/strawberry-protein-fiber-gummies">product details</a>.</p></section>',
+            '/blog/caffeine-l-theanine-vs-caffeine' => '<section class="growth-related" id="velq-dec28-dose-disclosure"><h2>Per piece or per serving: how to compare a gummy label</h2><p>On December 28, 2026, <a href="https://entertheworkflow.com/formula">Workflow</a> stated 20 mg caffeine and 40 mg L-theanine per gummy; <a href="https://properwild.com/blogs/blog/best-l-theanine-gummies-for-energy-and-focus">Proper Wild</a> stated 100 mg caffeine and 120 mg L-theanine per four-gummy serving. These manufacturer statements illustrate different disclosure units, not equivalent effects or a recommendation to take multiple servings. A blend total is not the individual amount of every ingredient.</p><p>Read the actual package directions and count caffeine from other sources; see the <a href="https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much">FDA caffeine overview</a>. If you are comparing additional protein and fiber ingredients, start with the <a href="/blog/category/functional-gummies">functional gummy guide</a>.</p></section>',
+            '/compare' => '<section class="growth-related" id="velq-dec28-choice-map"><h2>Choose a comparison based on what you need</h2><p>If you are replacing a bar or shake, start with <a href="/blog/protein-gummies-vs-protein-bars">protein gummies versus bars</a>. If your priority is dietary fiber, use the <a href="/blog/best-fiber-gummies-2026">fiber gummy buying guide</a>. If you also want caffeine, compare disclosed amounts and warnings in the <a href="/blog/caffeine-l-theanine-vs-caffeine">caffeine and L-theanine guide</a>. For any format, verify the complete serving and actual price before deciding. See <a href="/products/strawberry-protein-fiber-gummies">Velq product and ordering information</a>; an order option does not establish inventory on hand.</p></section>',
+        ];
+        if (isset($sections[$path]) && stripos($html, '</main>') !== false) {
+            $section = $sections[$path];
+            preg_match('~id="([^"]+)"~', $section, $sectionId);
+            if (!str_contains($html, 'id="' . $sectionId[1] . '"')) {
+                $html = preg_replace_callback('~</main>~i', static fn(array $m): string => $section . $m[0], $html, 1) ?? $html;
+            }
+        }
+    }
+
     $html = strtr($html, [
         'Velq gummies are prelaunch; retail labeling, pricing and availability are not yet published.' => 'Explore Velq’s current product details and checkout for pricing and availability.',
         ' — this is not a preorder.' => '',
