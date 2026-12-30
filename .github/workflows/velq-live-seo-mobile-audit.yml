@@ -180,7 +180,7 @@ jobs:
           assert {'velq-checkout','vqs-add','vq-shop-title'}.issubset(page.ids),'Current purchase controls missing'
           assert len(page.images)==1, 'Expected one visible main gallery image'
           hero=page.images[0]
-          current='/__velq_gallery_hero_20261216.webp'
+          current='/assets/velq-gallery-hero-20261229-6684f507.webp'
           assert hero.get('src')==current and hero.get('fetchpriority')=='high','Current hero or priority missing'
           assert int(hero.get('width',0))>0 and int(hero.get('height',0))>0 and hero.get('alt'),'Gallery dimensions or alternate text missing'
           assert len([p for p in page.preloads if p.get('href')==current and p.get('fetchpriority')=='high'])==1,'Gallery preload missing or duplicated'

@@ -40,6 +40,22 @@ if ($name === '') {
 }
 $release = dirname(__DIR__) . '/private/launch-release-20261216';
 $file = $release . '/' . $name;
+// Preserve the legacy photo routes for other pages and bookmarks while using
+// fresh URLs for the current product gallery to avoid stale browser caches.
+$galleryHero = '/assets/velq-gallery-hero-20261229-6684f507.webp';
+$galleryBag = '/assets/velq-gallery-bag-20261229-279e6100.webp';
+$galleryPouch = '/assets/velq-gallery-pouch-20261229-395acf8a.webp';
+$galleryReplacements = [
+    '/__velq_gallery_hero_20261216.webp' => $galleryHero,
+    '/__velq_gallery_bag_20261216.webp' => $galleryBag,
+    'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/IMG_5278.png?v=1797288249&amp;width=160' => $galleryPouch,
+    'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/IMG_5278.png?v=1797288249&width=160' => $galleryPouch,
+    'https://cdn.shopify.com/s/files/1/0723/8372/5647/files/IMG_5278.png?v=1797288249' => $galleryPouch,
+];
+if ($isImage && isset($galleryReplacements[$path])) {
+    $replacement = __DIR__ . $galleryReplacements[$path];
+    if (is_file($replacement) && is_readable($replacement)) $file = $replacement;
+}
 if (!is_file($file) || !is_readable($file)) {
     http_response_code(503);
     header('Cache-Control: no-store');
@@ -268,7 +284,7 @@ VELQ_CRO_CSS;
             $headEnd = strripos($html, '</head>');
             if ($headEnd !== false) $html = substr_replace($html, $croStyle, $headEnd, 0);
 
-            echo velq_launch_navigation(velq_launch_gallery_preload($html, $name));
+            echo strtr(velq_launch_navigation(velq_launch_gallery_preload($html, $name)), $galleryReplacements);
         } else {
             readfile($file);
         }
